@@ -1,0 +1,110 @@
+"""Uncertainty estimates and analytical models for evaluation results."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+import numpy as np
+import numpy.typing as npt
+
+from fvbench.metrics import ScoreSet
+
+__all__ = ["ConfidenceInterval", "bootstrap_ci", "expected_identification_far"]
+
+Statistic = Callable[[ScoreSet], float]
+
+
+@dataclass(frozen=True)
+class ConfidenceInterval:
+    """Point estimate with a two-sided percentile confidence interval."""
+
+    estimate: float
+    low: float
+    high: float
+    confidence: float
+
+
+def bootstrap_ci(
+    scores: ScoreSet,
+    statistic: Statistic,
+    *,
+    n_resamples: int = 1000,
+    confidence: float = 0.95,
+    seed: int | None = None,
+) -> ConfidenceInterval:
+    """Percentile bootstrap confidence interval for any score-based metric.
+
+    Genuine and impostor scores are resampled independently with replacement.
+    This assumes comparisons are independent. When several comparisons share
+    a subject, resampling subjects instead gives wider, more honest intervals.
+    With very few scores the interval can collapse to a single value, which
+    signals too little data rather than certainty.
+
+    Args:
+        scores: Observed genuine and impostor scores.
+        statistic: Function of a ``ScoreSet`` returning a number, e.g.
+            ``roc_auc`` or ``lambda s: eer(s).far``.
+        n_resamples: Number of bootstrap resamples.
+        confidence: Coverage of the interval, strictly between 0 and 1.
+        seed: Seed for reproducible results.
+
+    Returns:
+        The statistic on the original data and its confidence interval.
+
+    Raises:
+        ValueError: If ``n_resamples`` or ``confidence`` is out of range.
+    """
+    if n_resamples < 1:
+        raise ValueError(f"n_resamples must be positive, got {n_resamples}")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError(f"confidence must be strictly between 0 and 1, got {confidence}")
+
+    rng = np.random.default_rng(seed)
+    n_genuine, n_impostor = scores.genuine.size, scores.impostor.size
+    replicates = np.empty(n_resamples, dtype=np.float64)
+    for i in range(n_resamples):
+        resample = ScoreSet(
+            genuine=scores.genuine[rng.integers(0, n_genuine, n_genuine)],
+            impostor=scores.impostor[rng.integers(0, n_impostor, n_impostor)],
+        )
+        replicates[i] = statistic(resample)
+
+    tail = (1.0 - confidence) / 2.0
+    low, high = np.quantile(replicates, [tail, 1.0 - tail])
+    return ConfidenceInterval(
+        estimate=float(statistic(scores)),
+        low=float(low),
+        high=float(high),
+        confidence=confidence,
+    )
+
+
+def expected_identification_far(
+    single_far: float, gallery_size: int | npt.NDArray[np.integer]
+) -> float | npt.NDArray[np.float64]:
+    """Expected false-alarm rate of a 1:N search, given the 1:1 FAR.
+
+    An impostor probe raises a false alarm if it matches *any* of ``N``
+    gallery entries. Treating comparisons as independent:
+    ``FAR_N = 1 - (1 - FAR_1) ** N``, which is close to ``N * FAR_1`` while
+    the product is small. Real galleries often deviate from this model
+    (look-alikes, duplicates, demographic clustering), which is exactly what
+    an empirical FAR(N) experiment should check.
+
+    Raises:
+        ValueError: If ``single_far`` is outside [0, 1] or a gallery size is < 1.
+    """
+    if not 0.0 <= single_far <= 1.0:
+        raise ValueError(f"single_far must be within [0, 1], got {single_far}")
+    sizes = np.asarray(gallery_size)
+    if not np.issubdtype(sizes.dtype, np.integer):
+        raise ValueError(f"gallery_size must be an integer, got dtype {sizes.dtype}")
+    if np.any(sizes < 1):
+        raise ValueError("gallery_size must be at least 1")
+    if single_far == 1.0:
+        far = np.ones(sizes.shape, dtype=np.float64)
+    else:
+        # log1p/expm1 keep precision when single_far is tiny.
+        far = -np.expm1(sizes * np.log1p(-single_far))
+    return float(far) if far.ndim == 0 else far.astype(np.float64)
