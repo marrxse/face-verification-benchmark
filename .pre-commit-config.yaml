@@ -3,7 +3,7 @@ repos:
     rev: v4.6.0
     hooks:
       - id: check-added-large-files
-        args: ["--maxkb=500"]
+        args: ["--maxkb=1024"]  # per-pair score tables are ~550 KB
       - id: detect-private-key
       - id: check-yaml
       - id: check-toml

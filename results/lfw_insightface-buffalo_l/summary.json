@@ -1,0 +1,215 @@
+{
+  "engine": "insightface-buffalo_l",
+  "dataset": "LFW View 2 (pairs.txt, 10 folds)",
+  "images": {
+    "embedded": 7701,
+    "no_face_detected": [
+      "Chan_Gailey/Chan_Gailey_0001.jpg",
+      "Geno_Auriemma/Geno_Auriemma_0001.jpg",
+      "Grady_Little/Grady_Little_0001.jpg",
+      "John_Bolton/John_Bolton_0016.jpg",
+      "Lisa_Raymond/Lisa_Raymond_0002.jpg",
+      "Morgan_Freeman/Morgan_Freeman_0002.jpg",
+      "Nobuyuki_Idei/Nobuyuki_Idei_0001.jpg",
+      "Padraig_Harrington/Padraig_Harrington_0004.jpg",
+      "Roseanne_Barr/Roseanne_Barr_0002.jpg",
+      "Stan_Heath/Stan_Heath_0001.jpg",
+      "Tiger_Woods/Tiger_Woods_0023.jpg"
+    ]
+  },
+  "pairs": {
+    "protocol": 6000,
+    "scored_genuine": 2989,
+    "scored_impostor": 2994,
+    "failed_to_acquire": [
+      [
+        "Chan_Gailey/Chan_Gailey_0001.jpg",
+        "Chan_Gailey/Chan_Gailey_0002.jpg",
+        true
+      ],
+      [
+        "Claire_Leger/Claire_Leger_0001.jpg",
+        "Nobuyuki_Idei/Nobuyuki_Idei_0001.jpg",
+        false
+      ],
+      [
+        "Dick_Cheney/Dick_Cheney_0008.jpg",
+        "Nobuyuki_Idei/Nobuyuki_Idei_0001.jpg",
+        false
+      ],
+      [
+        "Morgan_Freeman/Morgan_Freeman_0001.jpg",
+        "Morgan_Freeman/Morgan_Freeman_0002.jpg",
+        true
+      ],
+      [
+        "Roseanne_Barr/Roseanne_Barr_0001.jpg",
+        "Roseanne_Barr/Roseanne_Barr_0002.jpg",
+        true
+      ],
+      [
+        "Roseanne_Barr/Roseanne_Barr_0002.jpg",
+        "Roseanne_Barr/Roseanne_Barr_0003.jpg",
+        true
+      ],
+      [
+        "Stan_Heath/Stan_Heath_0001.jpg",
+        "Stan_Heath/Stan_Heath_0002.jpg",
+        true
+      ],
+      [
+        "Garry_Alejano/Garry_Alejano_0001.jpg",
+        "Morgan_Freeman/Morgan_Freeman_0002.jpg",
+        false
+      ],
+      [
+        "German_Khan/German_Khan_0001.jpg",
+        "Morgan_Freeman/Morgan_Freeman_0002.jpg",
+        false
+      ],
+      [
+        "Grady_Little/Grady_Little_0001.jpg",
+        "Robert_Morvillo/Robert_Morvillo_0001.jpg",
+        false
+      ],
+      [
+        "Pete_Sampras/Pete_Sampras_0010.jpg",
+        "Stan_Heath/Stan_Heath_0001.jpg",
+        false
+      ],
+      [
+        "Tiger_Woods/Tiger_Woods_0009.jpg",
+        "Tiger_Woods/Tiger_Woods_0023.jpg",
+        true
+      ],
+      [
+        "Padraig_Harrington/Padraig_Harrington_0001.jpg",
+        "Padraig_Harrington/Padraig_Harrington_0004.jpg",
+        true
+      ],
+      [
+        "Padraig_Harrington/Padraig_Harrington_0002.jpg",
+        "Padraig_Harrington/Padraig_Harrington_0004.jpg",
+        true
+      ],
+      [
+        "Geno_Auriemma/Geno_Auriemma_0001.jpg",
+        "Geno_Auriemma/Geno_Auriemma_0002.jpg",
+        true
+      ],
+      [
+        "John_Bolton/John_Bolton_0011.jpg",
+        "John_Bolton/John_Bolton_0016.jpg",
+        true
+      ],
+      [
+        "Lisa_Raymond/Lisa_Raymond_0001.jpg",
+        "Lisa_Raymond/Lisa_Raymond_0002.jpg",
+        true
+      ]
+    ],
+    "failure_rate": 0.0028333333333333335
+  },
+  "eer": {
+    "estimate": 0.003011040481766477,
+    "ci95_low": 0.0013382402141184342,
+    "ci95_high": 0.00468384074941452,
+    "threshold": 0.18220437198666908
+  },
+  "auc": {
+    "estimate": 0.9993888747719595,
+    "ci95_low": 0.9987539286222719,
+    "ci95_high": 0.9998506464250012
+  },
+  "frr_at_far": {
+    "0.01": {
+      "estimate": 0.00234192037470726,
+      "ci95_low": 0.0009953161592505932,
+      "ci95_high": 0.004014720642355303,
+      "threshold": 0.14254226483318538
+    },
+    "0.001": {
+      "estimate": 0.003011040481766477,
+      "ci95_low": 0.0013382402141184342,
+      "ci95_high": 0.005018400802944129,
+      "threshold": 0.22855512452655596
+    }
+  },
+  "lfw_10fold_accuracy": {
+    "mean": 0.9981627421689355,
+    "std": 0.0018941064659831136,
+    "per_fold": [
+      0.995,
+      1.0,
+      1.0,
+      0.9983108108108109,
+      0.994991652754591,
+      1.0,
+      0.9966666666666667,
+      1.0,
+      0.9983333333333333,
+      0.998324958123953
+    ]
+  },
+  "far_resolution": 0.00033400133600534405,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0
+  },
+  "hardest_pairs": {
+    "lowest_genuine": [
+      {
+        "a": "Cristina_Fernandez/Cristina_Fernandez_0001.jpg",
+        "b": "Cristina_Fernandez/Cristina_Fernandez_0002.jpg",
+        "score": 0.005532700056593579
+      },
+      {
+        "a": "Elisabeth_Schumacher/Elisabeth_Schumacher_0001.jpg",
+        "b": "Elisabeth_Schumacher/Elisabeth_Schumacher_0002.jpg",
+        "score": 0.01368212542232068
+      },
+      {
+        "a": "Jim_OBrien/Jim_OBrien_0001.jpg",
+        "b": "Jim_OBrien/Jim_OBrien_0003.jpg",
+        "score": 0.01589970705972197
+      },
+      {
+        "a": "Jim_OBrien/Jim_OBrien_0001.jpg",
+        "b": "Jim_OBrien/Jim_OBrien_0002.jpg",
+        "score": 0.02894239290008531
+      },
+      {
+        "a": "Nabil_Shaath/Nabil_Shaath_0002.jpg",
+        "b": "Nabil_Shaath/Nabil_Shaath_0003.jpg",
+        "score": 0.07214448958790627
+      }
+    ],
+    "highest_impostor": [
+      {
+        "a": "Franklin_Brown/Franklin_Brown_0001.jpg",
+        "b": "Michael_Jackson/Michael_Jackson_0010.jpg",
+        "score": 0.24489893487903264
+      },
+      {
+        "a": "Cha_Yung-gu/Cha_Yung-gu_0001.jpg",
+        "b": "Takeo_Hiranuma/Takeo_Hiranuma_0001.jpg",
+        "score": 0.22855512452655596
+      },
+      {
+        "a": "Janela_Jara/Janela_Jara_0001.jpg",
+        "b": "Pa_Kou_Hang/Pa_Kou_Hang_0001.jpg",
+        "score": 0.22610803411770727
+      },
+      {
+        "a": "Colleen_OClair/Colleen_OClair_0001.jpg",
+        "b": "Tom_Hanusik/Tom_Hanusik_0001.jpg",
+        "score": 0.21687758633171986
+      },
+      {
+        "a": "Anette_Hosoi/Anette_Hosoi_0001.jpg",
+        "b": "Sheila_Taormina/Sheila_Taormina_0001.jpg",
+        "score": 0.20042303157715274
+      }
+    ]
+  }
+}
