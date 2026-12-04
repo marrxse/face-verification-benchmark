@@ -8,9 +8,9 @@ secrets/
 credentials*
 
 # --- Data and results: images of people and raw scores stay local -------
-data/
-datasets/
-results/raw/
+/data/
+/datasets/
+/results/raw/
 *.zip
 *.tar
 *.tar.gz
