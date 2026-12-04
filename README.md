@@ -71,8 +71,8 @@ What the numbers say:
   and are candidates for manual review: a wrong face picked in a crowded photo,
   extreme pose, or a labelling error.
 - **Failures to acquire are reported, not hidden.** The detector found no face in 11 of 7701
-  images (listed in `summary.json`), which removes 17 pairs. Published LFW numbers use pre-
-  aligned crops, where detection cannot fail, so they skip this step.
+  images (listed in `summary.json`), which removes 17 pairs. Published LFW numbers use
+  pre-aligned crops, where detection cannot fail, so they skip this step.
 - **FAR targets have a resolution limit.** With 2994 impostor pairs the smallest non-zero FAR
   is 0.033 %, so "FRR at FAR = 0.1 %" allows at most 2 impostor pairs above the threshold.
 
