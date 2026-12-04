@@ -21,10 +21,12 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Recognition",
     "Typing :: Typed",
 ]
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "pillow>=10"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8"]
+# InsightFace code is MIT; its pretrained model packs are for non-commercial research only.
+insightface = ["insightface>=0.7.3", "onnxruntime>=1.17", "opencv-python-headless>=4.8"]
 dev = [
     "fvbench[plot]",
     "pytest>=8",
@@ -60,6 +62,7 @@ select = [
     "NPY",           # numpy-specific
     "PT",            # pytest style
     "D",             # docstrings
+    "S",             # security (bandit)
 ]
 ignore = ["D105", "D107"]
 
@@ -67,17 +70,17 @@ ignore = ["D105", "D107"]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D"]
+"tests/**" = ["D", "S101"]  # asserts are how pytest checks
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
 python_version = "3.10"
 strict = true
 warn_unreachable = true
-files = ["src", "tests", "examples"]
+files = ["src", "tests", "examples", "experiments"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*"]
+module = ["sklearn.*", "insightface.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
