@@ -12,8 +12,13 @@ erode accuracy.
 The goal is an engine-agnostic benchmark: open models (ArcFace, FaceNet) and vendor REST APIs
 behind one interface, evaluated on public datasets so that every published number can be reproduced.
 
-> **Status:** early development. The metrics core is done and fully tested;
+> **Status:** early development. Metrics and plots are done and fully tested;
 > engines, datasets and experiments are in progress (see the [roadmap](#roadmap)).
+
+![Standard plots on synthetic scores](docs/img/synthetic_demo.png)
+
+*The four standard plots, drawn on synthetic scores (not a real model) by
+[`examples/synthetic_demo.py`](examples/synthetic_demo.py).*
 
 ## Why this exists
 
@@ -64,6 +69,18 @@ print(f"AUC = {ci.estimate:.4f}, 95 % CI [{ci.low:.4f}, {ci.high:.4f}]")
 # AUC = 0.9998, 95 % CI [0.9995, 0.9999]
 ```
 
+Plots draw on any matplotlib axes and return them:
+
+```python
+import matplotlib.pyplot as plt
+from fvbench.plotting import plot_det, plot_error_rates
+
+fig, (left, right) = plt.subplots(1, 2, figsize=(12, 4.5))
+plot_error_rates(scores, ax=left)
+plot_det({"My system": scores}, ax=right)
+fig.savefig("evaluation.png", dpi=150)
+```
+
 ## Conventions
 
 | Term | Meaning |
@@ -86,13 +103,17 @@ print(f"AUC = {ci.estimate:.4f}, 95 % CI [{ci.low:.4f}, {ci.high:.4f}]")
 | `frr_at_far`, `operating_point` | Accuracy at a fixed FAR budget or a fixed threshold |
 | `bootstrap_ci` | Percentile bootstrap confidence interval for any metric |
 | `expected_identification_far` | Theoretical 1:N false-alarm rate, `1 - (1 - FAR_1)^N` |
+| `plotting.plot_error_rates` | FAR and FRR against the threshold, EER marked |
+| `plotting.plot_det` | DET curves on probit axes for comparing systems |
+| `plotting.plot_roc` | ROC curves on a log FAR axis, AUC in the legend |
+| `plotting.plot_score_distributions` | Genuine and impostor score histograms with an optional threshold |
 
 ## Roadmap
 
 - [x] Metrics core: FAR/FRR, DET, EER, AUC, FRR@FAR, bootstrap CI, FAR(N) model
 - [x] Tooling: tests with property-based checks, strict typing, linting, CI, secret scanning
 - [ ] Sanity checks: warn on degenerate or suspicious score distributions
-- [ ] Plots: FAR/FRR vs threshold, DET on probit axes, score distributions
+- [x] Plots: FAR/FRR vs threshold, DET on probit axes, ROC, score distributions
 - [ ] Engine interface and adapters: InsightFace ArcFace (ONNX), FaceNet, generic REST API
 - [ ] Dataset loaders and protocols: LFW, CFP-FP (frontal vs profile)
 - [ ] Experiment 1: verification accuracy with confidence intervals
