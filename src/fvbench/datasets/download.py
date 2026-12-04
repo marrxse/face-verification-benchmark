@@ -61,13 +61,13 @@ def download(remote: RemoteFile, directory: Path) -> Path:
     with tempfile.NamedTemporaryFile(dir=directory, delete=False) as tmp:
         partial = Path(tmp.name)
     try:
-        with urllib.request.urlopen(remote.url, timeout=_TIMEOUT_SECONDS) as response, partial.open("wb") as out:  # noqa: S310 - scheme checked above
+        # The URL scheme was checked above, so S310 (arbitrary scheme) does not apply.
+        response = urllib.request.urlopen(remote.url, timeout=_TIMEOUT_SECONDS)  # noqa: S310
+        with response, partial.open("wb") as out:
             shutil.copyfileobj(response, out, _CHUNK_BYTES)
         actual = _sha256(partial)
         if actual != remote.sha256:
-            raise ChecksumError(
-                f"{remote.filename}: expected sha256 {remote.sha256}, got {actual}"
-            )
+            raise ChecksumError(f"{remote.filename}: expected sha256 {remote.sha256}, got {actual}")
         partial.replace(target)
     finally:
         partial.unlink(missing_ok=True)
