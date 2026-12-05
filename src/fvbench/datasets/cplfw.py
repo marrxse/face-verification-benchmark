@@ -128,7 +128,8 @@ def prepare_cplfw(data_dir: Path) -> list[Pair]:  # pragma: no cover - needs the
         ChecksumError: If the archive is not the published one.
     """
     pairs_file = data_dir / "cplfw" / PAIRS_NAME
-    if not pairs_file.exists():
+    marker = data_dir / ".cplfw-extracted"  # written last, so a partial extraction is redone
+    if not marker.exists():
         archive = data_dir / ARCHIVE_NAME
         if not archive.exists():
             raise FileNotFoundError(
@@ -138,4 +139,5 @@ def prepare_cplfw(data_dir: Path) -> list[Pair]:  # pragma: no cover - needs the
         if actual != ARCHIVE_SHA256:
             raise ChecksumError(f"{ARCHIVE_NAME}: expected sha256 {ARCHIVE_SHA256}, got {actual}")
         extract_cplfw(archive, data_dir)
+        marker.touch()
     return parse_cplfw_pairs(pairs_file.read_text(encoding="utf-8"), data_dir / "cplfw" / "images")

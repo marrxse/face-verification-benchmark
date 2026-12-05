@@ -83,7 +83,9 @@ def _eer(scores: ScoreSet) -> float:
 def _frr_counting_lost(summary: dict[str, Any]) -> float:
     """FRR at FAR 0.1 % on the engine's own scored pairs, plus genuine pairs it could not score.
 
-    A genuine pair lost because no face was found is a rejected person in practice.
+    A genuine pair lost because no face was found is a rejected person in practice. This
+    is an approximation: the threshold still comes from the scored pairs only, and lost
+    impostor pairs (correct rejections in practice) are left out of the FAR.
     """
     scored = summary["pairs"]["scored_genuine"]
     lost = sum(1 for _, _, genuine in summary["pairs"]["failed_to_acquire"] if genuine)

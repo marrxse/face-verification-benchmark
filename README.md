@@ -248,7 +248,7 @@ with harder impostors and is not a pure pose effect.
 |---|---|---|---|---|
 | 10-fold accuracy | 99.82 % ± 0.19 | **96.31 % ± 0.96** | 99.35 % ± 0.37 | **85.10 % ± 1.70** |
 | EER, 95 % CI | 0.30 % (0.13 to 0.47) | **4.59 %** (3.87 to 5.18) | 0.80 % (0.47 to 1.03) | **16.96 %** (15.69 to 17.92) |
-| FRR at FAR 0.1 % | 0.30 % | 15.50 % | 1.50 % | 53.28 % |
+| FRR at FAR 0.1 %, 95 % CI | 0.30 % (0.1 to 0.5) | 15.50 % (8.9 to 24.5) | 1.50 % (0.8 to 2.7) | 53.28 % (49.0 to 61.0) |
 | the same, counting genuine pairs lost to the detector | 0.67 % | **17.83 %** | 1.50 % | **53.73 %** |
 | Photos without a detected face | 11 of 7701 | 94 of 5984 | 0 of 7701 | 33 of 5984 |
 
@@ -257,16 +257,20 @@ Per-pair scores and failures are in `results/cplfw_<engine>/`, the paired compar
 
 What the numbers say:
 
-- **Pose is the hardest condition in this benchmark.** ArcFace's EER grows fifteen times,
+- **Pose (with harder impostors) is the hardest condition in this benchmark.** ArcFace's EER
+  grows fifteen times,
   from 0.30 % to 4.59 %, far beyond any of the sixteen synthetic defects (the worst, a
   15 px motion blur, reached 1.14 %). SFace's grows more than twenty times, to 16.96 %.
 - **At a strict operating point the effect is dramatic.** With FAR held at 0.1 %, ArcFace
   rejects about one genuine cross-pose pair in six (17.8 % counting pairs its detector
-  lost), and SFace more than half (53.7 %). A system enrolled with frontal photos and fed
+  lost), and SFace more than half (53.7 %). The interval is wide (8.9 % to 24.5 % for
+  ArcFace) because at FAR 0.1 % only about three impostor pairs set the threshold. A system enrolled with frontal photos and fed
   by cameras that see faces at an angle should expect this.
-- **The newer ArcFace model holds up better than the original paper's.** The CPLFW report
-  lists 92.08 % for ArcFace in 2018; the `buffalo_l` model reaches 96.31 % here. This is a
-  different, newer model, so it is a comparison rather than a reproduction.
+- **The newer ArcFace model scores higher than the one in the original paper.** The CPLFW
+  report lists 92.08 % for ArcFace in 2018; `buffalo_l` reaches 96.31 % here. The two are
+  not like for like: this is a newer model with other training data and another detector,
+  and 96.31 % is measured on the 5833 pairs the detector could score. Counting the 83 lost
+  genuine pairs as errors would lower it by about 1.4 points.
 - **On profiles the detectors swap places.** On LFW ArcFace's detector missed 11 photos and
   YuNet none; on CPLFW ArcFace's misses 94 (1.6 %) and YuNet 33. Counting those lost pairs
   as rejections changes ArcFace's FRR noticeably (15.5 % to 17.8 %), which is why both
@@ -480,8 +484,8 @@ fig.savefig("evaluation.png", dpi=150)
 ## Data and privacy
 
 Face images are personal data. This repository contains **no images, no credentials
-and no access tokens**: datasets are downloaded by the user from their official sources (CPLFW by hand, then
-verified by checksum),
+and no access tokens**: datasets are downloaded by the user from their official sources (CPLFW by hand,
+then verified by checksum),
 API keys are read from environment variables, and `.gitignore` plus a secret scanner
 in CI and pre-commit keep them out of version control.
 
