@@ -1,0 +1,117 @@
+{
+  "engine": "opencv-sface",
+  "dataset": "LFW View 2 (pairs.txt, 10 folds)",
+  "images": {
+    "embedded": 7701,
+    "no_face_detected": []
+  },
+  "pairs": {
+    "protocol": 6000,
+    "scored_genuine": 3000,
+    "scored_impostor": 3000,
+    "failed_to_acquire": [],
+    "failure_rate": 0.0
+  },
+  "eer": {
+    "estimate": 0.008,
+    "ci95_low": 0.004666666666666708,
+    "ci95_high": 0.010333333333333333,
+    "threshold": 0.3003931530395497
+  },
+  "auc": {
+    "estimate": 0.9987672222222223,
+    "ci95_low": 0.9979584222222222,
+    "ci95_high": 0.9994684722222222
+  },
+  "frr_at_far": {
+    "0.01": {
+      "estimate": 0.007333333333333333,
+      "ci95_low": 0.004333333333333333,
+      "ci95_high": 0.010666666666666666,
+      "threshold": 0.2935855435884644
+    },
+    "0.001": {
+      "estimate": 0.015,
+      "ci95_low": 0.007666666666666666,
+      "ci95_high": 0.02666666666666667,
+      "threshold": 0.36003425595655736
+    }
+  },
+  "lfw_10fold_accuracy": {
+    "mean": 0.9934999999999998,
+    "std": 0.003685557397916015,
+    "per_fold": [
+      0.9933333333333333,
+      1.0,
+      0.9883333333333333,
+      0.9883333333333333,
+      0.9916666666666667,
+      0.995,
+      0.99,
+      0.9966666666666667,
+      0.9966666666666667,
+      0.995
+    ]
+  },
+  "far_resolution": 0.0003333333333333333,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0
+  },
+  "hardest_pairs": {
+    "lowest_genuine": [
+      {
+        "a": "Cristina_Fernandez/Cristina_Fernandez_0001.jpg",
+        "b": "Cristina_Fernandez/Cristina_Fernandez_0002.jpg",
+        "score": 0.04542245806213745
+      },
+      {
+        "a": "Jim_OBrien/Jim_OBrien_0001.jpg",
+        "b": "Jim_OBrien/Jim_OBrien_0003.jpg",
+        "score": 0.050382119166976526
+      },
+      {
+        "a": "Jim_OBrien/Jim_OBrien_0001.jpg",
+        "b": "Jim_OBrien/Jim_OBrien_0002.jpg",
+        "score": 0.10996055859403933
+      },
+      {
+        "a": "Colin_Montgomerie/Colin_Montgomerie_0001.jpg",
+        "b": "Colin_Montgomerie/Colin_Montgomerie_0004.jpg",
+        "score": 0.12021961598357153
+      },
+      {
+        "a": "Colin_Montgomerie/Colin_Montgomerie_0004.jpg",
+        "b": "Colin_Montgomerie/Colin_Montgomerie_0005.jpg",
+        "score": 0.13007304716723736
+      }
+    ],
+    "highest_impostor": [
+      {
+        "a": "Lennox_Lewis/Lennox_Lewis_0003.jpg",
+        "b": "Monte_Kiffin/Monte_Kiffin_0001.jpg",
+        "score": 0.4051402881451994
+      },
+      {
+        "a": "Janela_Jara/Janela_Jara_0001.jpg",
+        "b": "Pa_Kou_Hang/Pa_Kou_Hang_0001.jpg",
+        "score": 0.3662651373062147
+      },
+      {
+        "a": "Alan_Dreher/Alan_Dreher_0001.jpg",
+        "b": "Francisco_Santos/Francisco_Santos_0001.jpg",
+        "score": 0.3591558309626251
+      },
+      {
+        "a": "Andrew_Sabey/Andrew_Sabey_0001.jpg",
+        "b": "Greg_Rusedski/Greg_Rusedski_0001.jpg",
+        "score": 0.3423053762429446
+      },
+      {
+        "a": "Rolf_Eckrodt/Rolf_Eckrodt_0002.jpg",
+        "b": "Teresa_Heinz_Kerry/Teresa_Heinz_Kerry_0001.jpg",
+        "score": 0.3382081258122363
+      }
+    ]
+  }
+}

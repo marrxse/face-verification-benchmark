@@ -85,7 +85,7 @@ warn_unreachable = true
 files = ["src", "tests", "examples", "experiments"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "insightface.*", "skimage.*"]
+module = ["sklearn.*", "insightface.*", "skimage.*", "cv2.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest

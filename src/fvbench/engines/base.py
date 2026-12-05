@@ -7,7 +7,16 @@ from typing import Protocol, runtime_checkable
 import numpy as np
 import numpy.typing as npt
 
-__all__ = ["Embedding", "FaceEngine", "RgbImage", "cosine_similarity"]
+__all__ = [
+    "Embedding",
+    "FaceEngine",
+    "RgbImage",
+    "cosine_similarity",
+    "select_central_face",
+    "validate_rgb",
+]
+
+RGB_CHANNELS = 3
 
 RgbImage = npt.NDArray[np.uint8]
 """An ``(height, width, 3)`` array of 8-bit RGB pixels."""
@@ -54,3 +63,35 @@ def cosine_similarity(a: npt.ArrayLike, b: npt.ArrayLike) -> float:
     if norms == 0.0:
         raise ValueError("cannot compare a zero-length embedding")
     return float(np.dot(first, second) / norms)
+
+
+def validate_rgb(image: RgbImage) -> None:
+    """Check that ``image`` is an ``(h, w, 3)`` uint8 RGB array.
+
+    Raises:
+        ValueError: If it is not.
+    """
+    if image.ndim != 3 or image.shape[2] != RGB_CHANNELS or image.dtype != np.uint8:
+        raise ValueError(f"expected an (h, w, 3) uint8 RGB image, got {image.shape} {image.dtype}")
+
+
+def select_central_face(boxes: npt.NDArray[np.float64], image_shape: tuple[int, ...]) -> int:
+    """Index of the detected face whose box centre is nearest the image centre.
+
+    Benchmark photos such as LFW are cropped around the subject but often
+    contain other people, so "largest face" can pick a bystander; "most central"
+    follows the dataset's own convention.
+
+    Args:
+        boxes: ``(n, 4)`` array of ``x1, y1, x2, y2`` boxes.
+        image_shape: Shape of the image the boxes refer to.
+
+    Raises:
+        ValueError: If ``boxes`` is empty.
+    """
+    if len(boxes) == 0:
+        raise ValueError("no faces to choose from")
+    height, width = image_shape[:2]
+    centres = (boxes[:, :2] + boxes[:, 2:4]) / 2
+    distances = np.hypot(centres[:, 0] - width / 2, centres[:, 1] - height / 2)
+    return int(np.argmin(distances))

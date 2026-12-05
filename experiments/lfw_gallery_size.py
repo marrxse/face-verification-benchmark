@@ -51,8 +51,9 @@ from matplotlib.lines import Line2D
 
 from fvbench import expected_identification_far
 from fvbench.datasets.lfw import prepare_lfw
+from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding
-from fvbench.engines.insightface_engine import ArcFaceEngine
+from fvbench.engines.registry import DEFAULT_ENGINE, ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import embed_images, load_embeddings, save_embeddings
 from fvbench.identification import (
     best_other_running_max,
@@ -147,7 +148,7 @@ class Threshold:
 
 
 def all_embeddings(
-    image_root: Path, engine: ArcFaceEngine, cache: Path
+    image_root: Path, engine: FaceEngine, cache: Path
 ) -> dict[Path, Embedding | None]:
     """Embeddings of every LFW image, computed once with checkpoints and cached."""
     images = sorted(image_root.glob("*/*.jpg"))
@@ -512,7 +513,7 @@ def plot(summary: dict[str, Any], thresholds: list[Threshold], path: Path) -> No
     _plot_fpir(fpir_ax, summary["grid"], thresholds)
     _plot_required_threshold(threshold_ax, summary["required_threshold"], thresholds[0])
     _plot_fnir(fnir_ax, summary["required_threshold"])
-    fig.suptitle("ArcFace (buffalo_l) on LFW: open-set 1:N search", fontsize=14)
+    fig.suptitle(f"{engine_label(summary['engine'])} on LFW: open-set 1:N search", fontsize=14)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=110)
@@ -553,14 +554,15 @@ def write_table(summary: dict[str, Any], path: Path) -> None:
 
 def main() -> None:
     """Embed every LFW image, run the repeated draws, analyse and plot."""
-    parser = argparse.ArgumentParser(description="ArcFace false alarms vs gallery size on LFW")
+    parser = argparse.ArgumentParser(description="False alarms vs gallery size on LFW")
     parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default=DEFAULT_ENGINE)
     parser.add_argument("--repeats", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()
 
-    engine = ArcFaceEngine()
+    engine = create_engine(args.engine)
     prepare_lfw(args.data_dir)
     cache = Path("results/raw") / f"lfw_all_{engine.name}_embeddings.npz"
     embeddings = all_embeddings(args.data_dir / "lfw", engine, cache)
