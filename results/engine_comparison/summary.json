@@ -2,39 +2,82 @@
   "reference": "insightface-buffalo_l",
   "challenger": "opencv-sface",
   "verification": {
-    "common_pairs": 5983,
-    "engines": {
-      "insightface-buffalo_l": {
-        "lfw_10fold_accuracy": 0.9981627421689355,
-        "pairs_failed_to_acquire": 17,
-        "images_without_face": 11,
-        "eer_on_common_pairs": 0.003011040481766477,
-        "frr_at_far_0.1%_on_common_pairs": 0.003011040481766477
+    "lfw": {
+      "common_pairs": 5983,
+      "engines": {
+        "insightface-buffalo_l": {
+          "tenfold_accuracy": 0.9981627421689355,
+          "pairs_failed_to_acquire": 17,
+          "images_without_face": 11,
+          "eer_on_common_pairs": 0.003011040481766477,
+          "frr_at_far_0.1%_on_common_pairs": 0.003011040481766477,
+          "frr_at_far_0.1%_counting_lost_genuine_pairs": 0.006666666666666667
+        },
+        "opencv-sface": {
+          "tenfold_accuracy": 0.9934999999999998,
+          "pairs_failed_to_acquire": 0,
+          "images_without_face": 0,
+          "eer_on_common_pairs": 0.008029441284710606,
+          "frr_at_far_0.1%_on_common_pairs": 0.015055202408832385,
+          "frr_at_far_0.1%_counting_lost_genuine_pairs": 0.015
+        }
       },
-      "opencv-sface": {
-        "lfw_10fold_accuracy": 0.9934999999999998,
-        "pairs_failed_to_acquire": 0,
-        "images_without_face": 0,
-        "eer_on_common_pairs": 0.008029441284710606,
-        "frr_at_far_0.1%_on_common_pairs": 0.015055202408832385
+      "opencv-sface_minus_insightface-buffalo_l": {
+        "eer": {
+          "estimate": 0.005018400802944129,
+          "ci95": [
+            0.0026764804282368685,
+            0.007360321177651388
+          ],
+          "significant": true
+        },
+        "frr_at_far_0.1%": {
+          "estimate": 0.012044161927065908,
+          "ci95": [
+            0.005679156908665112,
+            0.022758447641351615
+          ],
+          "significant": true
+        }
       }
     },
-    "opencv-sface_minus_insightface-buffalo_l": {
-      "eer": {
-        "estimate": 0.005018400802944129,
-        "ci95": [
-          0.0026764804282368685,
-          0.007360321177651388
-        ],
-        "significant": true
+    "cplfw": {
+      "common_pairs": 5803,
+      "engines": {
+        "insightface-buffalo_l": {
+          "tenfold_accuracy": 0.9630683508624273,
+          "pairs_failed_to_acquire": 167,
+          "images_without_face": 94,
+          "eer_on_common_pairs": 0.04584625991037573,
+          "frr_at_far_0.1%_on_common_pairs": 0.15270596346087556,
+          "frr_at_far_0.1%_counting_lost_genuine_pairs": 0.17833333333333334
+        },
+        "opencv-sface": {
+          "tenfold_accuracy": 0.8509932407929206,
+          "pairs_failed_to_acquire": 65,
+          "images_without_face": 33,
+          "eer_on_common_pairs": 0.16402481047553408,
+          "frr_at_far_0.1%_on_common_pairs": 0.5298173043778007,
+          "frr_at_far_0.1%_counting_lost_genuine_pairs": 0.5373333333333333
+        }
       },
-      "frr_at_far_0.1%": {
-        "estimate": 0.012044161927065908,
-        "ci95": [
-          0.005679156908665112,
-          0.022758447641351615
-        ],
-        "significant": true
+      "opencv-sface_minus_insightface-buffalo_l": {
+        "eer": {
+          "estimate": 0.11817855056515834,
+          "ci95": [
+            0.10961737331954499,
+            0.12892145368727867
+          ],
+          "significant": true
+        },
+        "frr_at_far_0.1%": {
+          "estimate": 0.37711134091692516,
+          "ci95": [
+            0.28713374698379873,
+            0.47432781799379514
+          ],
+          "significant": true
+        }
       }
     }
   },

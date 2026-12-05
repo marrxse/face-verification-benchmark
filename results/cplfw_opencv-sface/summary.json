@@ -1,0 +1,477 @@
+{
+  "engine": "opencv-sface",
+  "dataset": "Cross-Pose LFW (pairs_CPLFW.txt, 10 folds with LFW's identities)",
+  "images": {
+    "embedded": 5984,
+    "no_face_detected": [
+      "Adrian_Murrell_2.jpg",
+      "Alfonso_Soriano_3.jpg",
+      "Barry_Bonds_2.jpg",
+      "Chris_Kolanas_3.jpg",
+      "Claudette_Robinson_3.jpg",
+      "Damon_van_Dam_2.jpg",
+      "Diana_Krall_3.jpg",
+      "Francisco_Garcia_2.jpg",
+      "Gerald_Riley_3.jpg",
+      "Idi_Amin_2.jpg",
+      "Jamir_Miller_3.jpg",
+      "Janet_Leigh_2.jpg",
+      "Javier_Bardem_3.jpg",
+      "Jessica_Biel_3.jpg",
+      "Joe_Mantello_2.jpg",
+      "Joshua_Gracin_3.jpg",
+      "LeBron_James_3.jpg",
+      "Liza_Minnelli_3.jpg",
+      "Micah_Knorr_3.jpg",
+      "Michel_Kratochvil_2.jpg",
+      "Nancy_Sinatra_3.jpg",
+      "Natasha_Henstridge_2.jpg",
+      "Nikki_Teasley_3.jpg",
+      "Oracene_Williams_3.jpg",
+      "Orlando_Bloom_3.jpg",
+      "Pascal_Quignard_2.jpg",
+      "Patrick_Leahy_3.jpg",
+      "Paula_Abdul_2.jpg",
+      "Rachel_Griffiths_2.jpg",
+      "Sarah_Michelle_Gellar_3.jpg",
+      "Ted_Washington_2.jpg",
+      "Tom_Brady_2.jpg",
+      "Troy_Aikman_2.jpg"
+    ]
+  },
+  "pairs": {
+    "protocol": 6000,
+    "scored_genuine": 2971,
+    "scored_impostor": 2964,
+    "failed_to_acquire": [
+      [
+        "Barry_Bonds_1.jpg",
+        "Barry_Bonds_2.jpg",
+        true
+      ],
+      [
+        "Micah_Knorr_2.jpg",
+        "Micah_Knorr_3.jpg",
+        true
+      ],
+      [
+        "Janet_Leigh_2.jpg",
+        "Janet_Leigh_3.jpg",
+        true
+      ],
+      [
+        "Micah_Knorr_1.jpg",
+        "Micah_Knorr_3.jpg",
+        true
+      ],
+      [
+        "Damon_van_Dam_1.jpg",
+        "Damon_van_Dam_2.jpg",
+        true
+      ],
+      [
+        "Chris_Kolanas_1.jpg",
+        "Chris_Kolanas_3.jpg",
+        true
+      ],
+      [
+        "Gerald_Riley_1.jpg",
+        "Gerald_Riley_3.jpg",
+        true
+      ],
+      [
+        "Liza_Minnelli_2.jpg",
+        "Liza_Minnelli_3.jpg",
+        true
+      ],
+      [
+        "Oracene_Williams_2.jpg",
+        "Oracene_Williams_3.jpg",
+        true
+      ],
+      [
+        "Adrian_Murrell_1.jpg",
+        "Adrian_Murrell_2.jpg",
+        true
+      ],
+      [
+        "Troy_Aikman_2.jpg",
+        "Troy_Aikman_3.jpg",
+        true
+      ],
+      [
+        "Idi_Amin_2.jpg",
+        "Idi_Amin_3.jpg",
+        true
+      ],
+      [
+        "Diana_Krall_2.jpg",
+        "Diana_Krall_3.jpg",
+        true
+      ],
+      [
+        "Idi_Amin_1.jpg",
+        "Idi_Amin_2.jpg",
+        true
+      ],
+      [
+        "Diana_Krall_1.jpg",
+        "Diana_Krall_3.jpg",
+        true
+      ],
+      [
+        "Nancy_Sinatra_1.jpg",
+        "Nancy_Sinatra_3.jpg",
+        true
+      ],
+      [
+        "Nancy_Sinatra_2.jpg",
+        "Nancy_Sinatra_3.jpg",
+        true
+      ],
+      [
+        "Pascal_Quignard_1.jpg",
+        "Pascal_Quignard_2.jpg",
+        true
+      ],
+      [
+        "LeBron_James_2.jpg",
+        "LeBron_James_3.jpg",
+        true
+      ],
+      [
+        "LeBron_James_1.jpg",
+        "LeBron_James_3.jpg",
+        true
+      ],
+      [
+        "Ted_Washington_1.jpg",
+        "Ted_Washington_2.jpg",
+        true
+      ],
+      [
+        "Sarah_Michelle_Gellar_1.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        true
+      ],
+      [
+        "Joe_Mantello_2.jpg",
+        "Joe_Mantello_3.jpg",
+        true
+      ],
+      [
+        "Nikki_Teasley_2.jpg",
+        "Nikki_Teasley_3.jpg",
+        true
+      ],
+      [
+        "Natasha_Henstridge_1.jpg",
+        "Natasha_Henstridge_2.jpg",
+        true
+      ],
+      [
+        "Claudette_Robinson_1.jpg",
+        "Claudette_Robinson_3.jpg",
+        true
+      ],
+      [
+        "Claudette_Robinson_2.jpg",
+        "Claudette_Robinson_3.jpg",
+        true
+      ],
+      [
+        "Javier_Bardem_2.jpg",
+        "Javier_Bardem_3.jpg",
+        true
+      ],
+      [
+        "Jessica_Biel_1.jpg",
+        "Jessica_Biel_3.jpg",
+        true
+      ],
+      [
+        "Francisco_Garcia_2.jpg",
+        "Grant_Hackett_3.jpg",
+        false
+      ],
+      [
+        "Alfonso_Soriano_3.jpg",
+        "Dwayne_Wade_2.jpg",
+        false
+      ],
+      [
+        "Alfonso_Soriano_3.jpg",
+        "Isaiah_Washington_3.jpg",
+        false
+      ],
+      [
+        "Alfonso_Soriano_3.jpg",
+        "Isaiah_Washington_2.jpg",
+        false
+      ],
+      [
+        "Alfonso_Soriano_3.jpg",
+        "Calbert_Cheaney_2.jpg",
+        false
+      ],
+      [
+        "Francisco_Garcia_2.jpg",
+        "Grant_Hackett_2.jpg",
+        false
+      ],
+      [
+        "Michel_Kratochvil_2.jpg",
+        "Mikhail_Youzhny_1.jpg",
+        false
+      ],
+      [
+        "Juan_Ignacio_Chela_3.jpg",
+        "Michel_Kratochvil_2.jpg",
+        false
+      ],
+      [
+        "Daniel_Bruehl_3.jpg",
+        "Joshua_Gracin_3.jpg",
+        false
+      ],
+      [
+        "Daniel_Bruehl_1.jpg",
+        "Joshua_Gracin_3.jpg",
+        false
+      ],
+      [
+        "Damon_van_Dam_2.jpg",
+        "Rick_Wagoner_2.jpg",
+        false
+      ],
+      [
+        "Santiago_Botero_1.jpg",
+        "Tom_Brady_2.jpg",
+        false
+      ],
+      [
+        "Cass_Ballenger_2.jpg",
+        "Patrick_Leahy_3.jpg",
+        false
+      ],
+      [
+        "Adrian_Murrell_2.jpg",
+        "Carlton_Dotson_1.jpg",
+        false
+      ],
+      [
+        "Eddie_Jordan_2.jpg",
+        "Jamir_Miller_3.jpg",
+        false
+      ],
+      [
+        "Eddie_Jordan_1.jpg",
+        "Jamir_Miller_3.jpg",
+        false
+      ],
+      [
+        "Eddie_Jordan_3.jpg",
+        "Jamir_Miller_3.jpg",
+        false
+      ],
+      [
+        "Adrian_Murrell_2.jpg",
+        "Carlton_Dotson_3.jpg",
+        false
+      ],
+      [
+        "Diana_Krall_3.jpg",
+        "Misty_Dawn_Clymer_3.jpg",
+        false
+      ],
+      [
+        "Franz_Beckenbauer_3.jpg",
+        "Pascal_Quignard_2.jpg",
+        false
+      ],
+      [
+        "Olivia_Newton-John_2.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "Julianne_Moore_1.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "LeBron_James_3.jpg",
+        "Shane_Mosley_1.jpg",
+        false
+      ],
+      [
+        "Paula_Abdul_2.jpg",
+        "Sadie_Frost_3.jpg",
+        false
+      ],
+      [
+        "Nikki_Reed_3.jpg",
+        "Paula_Abdul_2.jpg",
+        false
+      ],
+      [
+        "Franz_Beckenbauer_2.jpg",
+        "Pascal_Quignard_2.jpg",
+        false
+      ],
+      [
+        "Olivia_Newton-John_3.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "Amanda_Beard_1.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "Olivia_Newton-John_1.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "Cameron_Diaz_3.jpg",
+        "Sarah_Michelle_Gellar_3.jpg",
+        false
+      ],
+      [
+        "Michelle_Pfeiffer_2.jpg",
+        "Natasha_Henstridge_2.jpg",
+        false
+      ],
+      [
+        "Gwyneth_Paltrow_2.jpg",
+        "Natasha_Henstridge_2.jpg",
+        false
+      ],
+      [
+        "Jo_Dee_Messina_2.jpg",
+        "Natasha_Henstridge_2.jpg",
+        false
+      ],
+      [
+        "Kate_Capshaw_1.jpg",
+        "Rachel_Griffiths_2.jpg",
+        false
+      ],
+      [
+        "Goldie_Hawn_2.jpg",
+        "Natasha_Henstridge_2.jpg",
+        false
+      ],
+      [
+        "Orlando_Bloom_3.jpg",
+        "Prince_Felipe_1.jpg",
+        false
+      ]
+    ],
+    "failure_rate": 0.010833333333333334
+  },
+  "eer": {
+    "estimate": 0.1696398519017166,
+    "ci95_low": 0.15688176495597797,
+    "ci95_high": 0.1791560745097345,
+    "threshold": 0.2540580201628202
+  },
+  "auc": {
+    "estimate": 0.9041325480544953,
+    "ci95_low": 0.8961158324895946,
+    "ci95_high": 0.9127583396131111
+  },
+  "frr_at_far": {
+    "0.01": {
+      "estimate": 0.3766408616627398,
+      "ci95_low": 0.33052002692696064,
+      "ci95_high": 0.41972399865365195,
+      "threshold": 0.39164993300022183
+    },
+    "0.001": {
+      "estimate": 0.5328172332547964,
+      "ci95_low": 0.4897256815886907,
+      "ci95_high": 0.6098956580276002,
+      "threshold": 0.45564636246650225
+    }
+  },
+  "lfw_10fold_accuracy": {
+    "mean": 0.8509932407929206,
+    "std": 0.01701878793017009,
+    "per_fold": [
+      0.8619528619528619,
+      0.8779264214046822,
+      0.8557046979865772,
+      0.8263069139966274,
+      0.8254237288135593,
+      0.8756302521008403,
+      0.8528428093645485,
+      0.8424657534246576,
+      0.8496621621621622,
+      0.8420168067226891
+    ]
+  },
+  "far_resolution": 0.00033738191632928474,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0
+  },
+  "hardest_pairs": {
+    "lowest_genuine": [
+      {
+        "a": "Sasha_Cohen_1.jpg",
+        "b": "Sasha_Cohen_2.jpg",
+        "score": -0.11215223764696486
+      },
+      {
+        "a": "Julia_Tymoshenko_2.jpg",
+        "b": "Julia_Tymoshenko_3.jpg",
+        "score": -0.08679257377348516
+      },
+      {
+        "a": "Natalie_Stewart_1.jpg",
+        "b": "Natalie_Stewart_2.jpg",
+        "score": -0.08528667228446271
+      },
+      {
+        "a": "Liu_Ye_2.jpg",
+        "b": "Liu_Ye_3.jpg",
+        "score": -0.08379334287278122
+      },
+      {
+        "a": "Steve_Nesbitt_1.jpg",
+        "b": "Steve_Nesbitt_2.jpg",
+        "score": -0.08123396203470437
+      }
+    ],
+    "highest_impostor": [
+      {
+        "a": "Padraig_Harrington_2.jpg",
+        "b": "Ricky_Ponting_2.jpg",
+        "score": 0.4897916193450201
+      },
+      {
+        "a": "Olivia_Newton-John_1.jpg",
+        "b": "Suzanne_Somers_1.jpg",
+        "score": 0.45940285335519665
+      },
+      {
+        "a": "Bartosz_Kizierowski_2.jpg",
+        "b": "Mike_Bryan_1.jpg",
+        "score": 0.4555003127268611
+      },
+      {
+        "a": "Serena_Williams_1.jpg",
+        "b": "Venus_Williams_1.jpg",
+        "score": 0.45513990814023236
+      },
+      {
+        "a": "Dianne_Feinstein_2.jpg",
+        "b": "Gloria_Allred_3.jpg",
+        "score": 0.4502801333368576
+      }
+    ]
+  }
+}
