@@ -105,7 +105,18 @@ class TestScorePairs:
 
         assert result.failed_pairs == (pairs[1],)
         assert result.failure_rate == pytest.approx(1 / 3)
+        assert result.scored_index == (0, 2)
         assert result.pairs.scores.size == 2
+
+    def test_uses_probe_embeddings_for_second_image_when_given(self) -> None:
+        pairs = [Pair(A, B, genuine=True, fold=0), Pair(B, A, genuine=False, fold=0)]
+        clean = {A: VECTORS[A], B: VECTORS[B]}
+        degraded = {A: VECTORS[C], B: VECTORS[A]}  # what each file looks like after a defect
+
+        result = score_pairs(pairs, clean, probe_embeddings=degraded)
+
+        # pair 1: clean A vs degraded B (= A) -> 1.0; pair 2: clean B vs degraded A (= C) -> 0.6
+        assert result.pairs.scores.tolist() == pytest.approx([1.0, 0.6])
 
     def test_rejects_pairs_whose_images_were_never_embedded(self) -> None:
         with pytest.raises(KeyError, match="c.jpg"):

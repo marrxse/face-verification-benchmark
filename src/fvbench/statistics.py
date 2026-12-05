@@ -10,7 +10,12 @@ import numpy.typing as npt
 
 from fvbench.metrics import ScoreSet
 
-__all__ = ["ConfidenceInterval", "bootstrap_ci", "expected_identification_far"]
+__all__ = [
+    "ConfidenceInterval",
+    "bootstrap_ci",
+    "expected_identification_far",
+    "paired_bootstrap_difference",
+]
 
 Statistic = Callable[[ScoreSet], float]
 
@@ -108,3 +113,78 @@ def expected_identification_far(
         # log1p/expm1 keep precision when single_far is tiny.
         far = -np.expm1(sizes * np.log1p(-single_far))
     return float(far) if far.ndim == 0 else far.astype(np.float64)
+
+
+def paired_bootstrap_difference(
+    genuine: npt.ArrayLike,
+    first: npt.ArrayLike,
+    second: npt.ArrayLike,
+    statistic: Statistic,
+    *,
+    n_resamples: int = 1000,
+    confidence: float = 0.95,
+    seed: int | None = None,
+) -> ConfidenceInterval:
+    """Confidence interval for ``statistic(second) - statistic(first)`` on the same pairs.
+
+    Use it to ask whether a change (an image defect, another model, a new
+    threshold policy) really moves a metric, or whether the difference is
+    sampling noise. Both conditions score the *same* pairs, so each bootstrap
+    resample draws pair indices once and applies them to both conditions.
+    Pair-to-pair variation then cancels out, which gives much narrower
+    intervals than comparing two independent intervals. Resampling is
+    stratified: genuine and impostor pairs are drawn separately.
+
+    If the interval excludes zero, the difference is unlikely to be noise at the
+    chosen confidence level.
+
+    Args:
+        genuine: Boolean ground truth per pair.
+        first: Scores per pair in the reference condition.
+        second: Scores per pair in the compared condition, aligned with ``first``.
+        statistic: Metric of a ``ScoreSet``, e.g. ``lambda s: eer(s).far``.
+        n_resamples: Number of bootstrap resamples.
+        confidence: Coverage of the interval, strictly between 0 and 1.
+        seed: Seed for reproducible results.
+
+    Raises:
+        ValueError: If the arrays differ in length or the parameters are out of range.
+    """
+    labels = np.asarray(genuine, dtype=bool)
+    reference = np.asarray(first, dtype=np.float64)
+    compared = np.asarray(second, dtype=np.float64)
+    if not labels.shape == reference.shape == compared.shape:
+        raise ValueError("genuine, first and second must have the same length")
+    if n_resamples < 1:
+        raise ValueError(f"n_resamples must be positive, got {n_resamples}")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError(f"confidence must be strictly between 0 and 1, got {confidence}")
+
+    def difference(index: npt.NDArray[np.intp]) -> float:
+        mask = labels[index]
+        before = ScoreSet(reference[index][mask], reference[index][~mask])
+        after = ScoreSet(compared[index][mask], compared[index][~mask])
+        return statistic(after) - statistic(before)
+
+    genuine_index = np.flatnonzero(labels)
+    impostor_index = np.flatnonzero(~labels)
+    rng = np.random.default_rng(seed)
+    replicates = np.empty(n_resamples, dtype=np.float64)
+    for i in range(n_resamples):
+        index = np.concatenate(
+            [
+                rng.choice(genuine_index, genuine_index.size),
+                rng.choice(impostor_index, impostor_index.size),
+            ]
+        )
+        replicates[i] = difference(index)
+
+    tail = (1.0 - confidence) / 2.0
+    low, high = np.quantile(replicates, [tail, 1.0 - tail])
+    everything = np.arange(labels.size)
+    return ConfidenceInterval(
+        estimate=float(difference(everything)),
+        low=float(low),
+        high=float(high),
+        confidence=confidence,
+    )
