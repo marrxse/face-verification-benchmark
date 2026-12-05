@@ -1,4 +1,4 @@
-"""Experiment 3: how image defects change ArcFace verification on LFW.
+"""Experiment 3: how image defects change face verification on LFW.
 
 For each of 16 defect conditions the second photo of every LFW View 2 pair is
 degraded, while the first stays clean (a clean enrolment photo against a
@@ -43,8 +43,9 @@ from fvbench import ScoreSet, bootstrap_ci, eer, operating_point
 from fvbench.datasets.images import load_rgb
 from fvbench.datasets.lfw import Pair, prepare_lfw
 from fvbench.degradations import Degradation, standard_conditions
+from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding, RgbImage
-from fvbench.engines.insightface_engine import ArcFaceEngine
+from fvbench.engines.registry import ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import (
     VerificationResult,
     embed_images,
@@ -85,7 +86,7 @@ def image_seed(path: Path, root: Path) -> int:
 
 def degraded_embeddings(
     probes: list[Path],
-    engine: ArcFaceEngine,
+    engine: FaceEngine,
     condition: Degradation,
     image_root: Path,
     cache_dir: Path,
@@ -190,7 +191,7 @@ def analyse(
     }
 
 
-def plot_results(rows: list[dict[str, Any]], path: Path) -> None:
+def plot_results(rows: list[dict[str, Any]], label: str, path: Path) -> None:
     """EER change with paired intervals, and fixed-threshold error rates, per condition."""
     labels = [row["condition"] for row in rows]
     positions = np.arange(len(rows))[::-1]
@@ -245,7 +246,7 @@ def plot_results(rows: list[dict[str, Any]], path: Path) -> None:
     right.legend(loc="upper right")
     right.grid(axis="x", alpha=0.3)
 
-    fig.suptitle("ArcFace (buffalo_l) on LFW: robustness to image defects", fontsize=14)
+    fig.suptitle(f"{label} on LFW: robustness to image defects", fontsize=14)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=110)
@@ -319,18 +320,20 @@ def write_table(rows: list[dict[str, Any]], path: Path) -> None:
 
 def main() -> None:
     """Run every condition, then analyse and plot."""
-    parser = argparse.ArgumentParser(description="ArcFace robustness to image defects on LFW")
+    parser = argparse.ArgumentParser(description="Face engine robustness to image defects on LFW")
     parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument(
         "--max-pairs", type=int, default=None, help="use N pairs, half of each class (smoke test)"
     )
-    parser.add_argument("--cache-dir", type=Path, default=Path("results/raw/robustness"))
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default="insightface-buffalo_l")
+    parser.add_argument("--cache-dir", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()
 
-    engine = ArcFaceEngine()
+    engine = create_engine(args.engine)
+    cache_dir = args.cache_dir or Path("results/raw/robustness") / engine.name
     pairs: list[Pair] = prepare_lfw(args.data_dir)
     if args.max_pairs:  # smoke test: the first pairs of each class
         half = args.max_pairs // 2
@@ -350,9 +353,7 @@ def main() -> None:
         if condition.family == "baseline":
             probe_embeddings: Embeddings = {path: clean[path] for path in probes}
         else:
-            probe_embeddings = degraded_embeddings(
-                probes, engine, condition, image_root, args.cache_dir
-            )
+            probe_embeddings = degraded_embeddings(probes, engine, condition, image_root, cache_dir)
         result = score_pairs(pairs, clean, probe_embeddings=probe_embeddings)
         rows.append(
             analyse(
@@ -376,7 +377,7 @@ def main() -> None:
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     write_table(rows, out_dir / "table.csv")
     figures = out_dir if args.max_pairs else Path("docs/img")
-    plot_results(rows, figures / f"lfw_robustness_{engine.name}.png")
+    plot_results(rows, engine_label(engine.name), figures / f"lfw_robustness_{engine.name}.png")
     plot_examples(conditions, figures / "degradation_examples.png")
     print(f"Results written to {out_dir}")
 

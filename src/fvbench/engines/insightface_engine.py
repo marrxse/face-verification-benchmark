@@ -14,13 +14,12 @@ from typing import Any, Protocol
 import numpy as np
 import numpy.typing as npt
 
-from fvbench.engines.base import Embedding, RgbImage
+from fvbench.engines.base import Embedding, RgbImage, select_central_face, validate_rgb
 
 __all__ = ["ArcFaceEngine", "select_central_face"]
 
 DEFAULT_MODEL_PACK = "buffalo_l"
 DETECTION_SIZE = (640, 640)
-RGB_CHANNELS = 3
 
 
 class _DetectedFace(Protocol):
@@ -53,28 +52,6 @@ def _load_insightface(model_pack: str) -> _FaceAnalysis:  # pragma: no cover - n
     return face_analysis
 
 
-def select_central_face(boxes: npt.NDArray[np.float64], image_shape: tuple[int, ...]) -> int:
-    """Index of the detected face whose box centre is nearest the image centre.
-
-    Benchmark photos such as LFW are cropped around the subject but often
-    contain other people, so "largest face" can pick a bystander; "most central"
-    follows the dataset's own convention.
-
-    Args:
-        boxes: ``(n, 4)`` array of ``x1, y1, x2, y2`` boxes.
-        image_shape: Shape of the image the boxes refer to.
-
-    Raises:
-        ValueError: If ``boxes`` is empty.
-    """
-    if len(boxes) == 0:
-        raise ValueError("no faces to choose from")
-    height, width = image_shape[:2]
-    centres = (boxes[:, :2] + boxes[:, 2:4]) / 2
-    distances = np.hypot(centres[:, 0] - width / 2, centres[:, 1] - height / 2)
-    return int(np.argmin(distances))
-
-
 class ArcFaceEngine:
     """Face detection, alignment and ArcFace embedding from an InsightFace model pack.
 
@@ -104,10 +81,7 @@ class ArcFaceEngine:
         Raises:
             ValueError: If ``image`` is not an ``(h, w, 3)`` uint8 RGB array.
         """
-        if image.ndim != 3 or image.shape[2] != RGB_CHANNELS or image.dtype != np.uint8:
-            raise ValueError(
-                f"expected an (h, w, 3) uint8 RGB image, got {image.shape} {image.dtype}"
-            )
+        validate_rgb(image)
         if self._analysis is None:
             self._analysis = self._loader(self._model_pack)
 

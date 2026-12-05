@@ -1,4 +1,4 @@
-"""Experiment 1: ArcFace verification accuracy on the LFW View 2 protocol.
+"""Experiment 1: verification accuracy of a face engine on the LFW View 2 protocol.
 
 Downloads LFW (checksum-verified), embeds every protocol image with an
 InsightFace model pack, scores the 6000 pairs and writes:
@@ -30,8 +30,9 @@ import matplotlib.pyplot as plt
 
 from fvbench import ScoreSet, bootstrap_ci, eer, frr_at_far, roc_auc
 from fvbench.datasets.lfw import Pair, prepare_lfw
+from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding
-from fvbench.engines.insightface_engine import ArcFaceEngine
+from fvbench.engines.registry import ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import (
     VerificationResult,
     embed_images,
@@ -51,9 +52,7 @@ def _relative(path: Path, root: Path) -> str:
     return path.relative_to(root).as_posix()
 
 
-def _embeddings(
-    pairs: list[Pair], engine: ArcFaceEngine, cache: Path
-) -> dict[Path, Embedding | None]:
+def _embeddings(pairs: list[Pair], engine: FaceEngine, cache: Path) -> dict[Path, Embedding | None]:
     if cache.exists():
         embeddings, cached_engine = load_embeddings(cache)
         needed = {path for pair in pairs for path in (pair.image_a, pair.image_b)}
@@ -180,14 +179,14 @@ def plot(scores: ScoreSet, title: str, path: Path) -> None:
 
 def main() -> None:
     """Run the experiment end to end."""
-    parser = argparse.ArgumentParser(description="ArcFace on LFW View 2")
+    parser = argparse.ArgumentParser(description="Face engine accuracy on LFW View 2")
     parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
-    parser.add_argument("--model-pack", default="buffalo_l")
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default="insightface-buffalo_l")
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    engine = ArcFaceEngine(args.model_pack)
+    engine = create_engine(args.engine)
     tag = f"lfw_{engine.name}"
     pairs = prepare_lfw(args.data_dir)
     image_root = args.data_dir / "lfw"
@@ -214,7 +213,7 @@ def main() -> None:
     write_scores(out_dir / "scores.csv", pairs, result, image_root)
     plot(
         result.pairs.score_set(),
-        f"ArcFace ({args.model_pack}) on LFW",
+        f"{engine_label(engine.name)} on LFW",
         Path("docs/img") / f"{tag}.png",
     )
 

@@ -1,0 +1,1551 @@
+{
+  "engine": "opencv-sface",
+  "dataset": "LFW, all images; identities split into non-mated probes and gallery",
+  "images": {
+    "total": 13233,
+    "no_face_detected": 0,
+    "people": 5749,
+    "people_with_two_or_more_photos": 1680
+  },
+  "protocol": {
+    "repeats": 100,
+    "seed": 0,
+    "nonmated_probes_per_draw": 1000,
+    "gallery_sizes": [
+      1,
+      3,
+      10,
+      30,
+      100,
+      300,
+      1000,
+      3000
+    ],
+    "nonmated_comparisons": 300000000,
+    "intervals": "95 % bootstrap over people (clusters), 1000 resamples"
+  },
+  "grid": [
+    {
+      "gallery_size": 1,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.00717,
+        "ci95_low": 0.006630290696544624,
+        "ci95_high": 0.0077311471945369255
+      },
+      "fpir_predicted": 0.0073110499999999995,
+      "fpir_ratio_to_predicted": 0.9807072855472198,
+      "fnir": 0.0,
+      "mated_probes": 28,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.03007,
+        "ci95_low": 0.028953219278941525,
+        "ci95_high": 0.031177345635032005
+      },
+      "fpir_predicted": 0.030904803333333335,
+      "fpir_ratio_to_predicted": 0.9729879098621238,
+      "fnir": 0.0,
+      "mated_probes": 28,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.00725,
+        "ci95_low": 0.006741410724680987,
+        "ci95_high": 0.00782110951859713
+      },
+      "fpir_predicted": 0.007405223333333333,
+      "fpir_ratio_to_predicted": 0.9790386695517174,
+      "fnir": 0.0,
+      "mated_probes": 28,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.0016,
+        "ci95_low": 0.001350594261475049,
+        "ci95_high": 0.00186258488910514
+      },
+      "fpir_predicted": 0.0013383833333333334,
+      "fpir_ratio_to_predicted": 1.1954721492347733,
+      "fnir": 0.0,
+      "mated_probes": 28,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.02233,
+        "ci95_low": 0.021374812910245563,
+        "ci95_high": 0.023376851413669943
+      },
+      "fpir_predicted": 0.021773186429931392,
+      "fpir_ratio_to_predicted": 1.0255733616143183,
+      "fnir": 0.0,
+      "mated_probes": 86,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.09012,
+        "ci95_low": 0.08819007080069707,
+        "ci95_high": 0.09201598662662146
+      },
+      "fpir_predicted": 0.08987860678273496,
+      "fpir_ratio_to_predicted": 1.0026857694606746,
+      "fnir": 0.0,
+      "mated_probes": 86,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.02259,
+        "ci95_low": 0.02165245418068829,
+        "ci95_high": 0.023626080397776437
+      },
+      "fpir_predicted": 0.022051564084845397,
+      "fpir_ratio_to_predicted": 1.0244171303714749,
+      "fnir": 0.0,
+      "mated_probes": 86,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.00448,
+        "ci95_low": 0.004062504725703844,
+        "ci95_high": 0.004966977619732429
+      },
+      "fpir_predicted": 0.004009778587565009,
+      "fpir_ratio_to_predicted": 1.1172686726128034,
+      "fnir": 0.0,
+      "mated_probes": 86,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.06955,
+        "ci95_low": 0.06779356290035504,
+        "ci95_high": 0.0714510220234656
+      },
+      "fpir_predicted": 0.07075148425379395,
+      "fpir_ratio_to_predicted": 0.9830182466634328,
+      "fnir": 0.0033783783783783994,
+      "mated_probes": 296,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.26294,
+        "ci95_low": 0.2592525321477527,
+        "ci95_high": 0.2668146958158293
+      },
+      "fpir_predicted": 0.26942566757760544,
+      "fpir_ratio_to_predicted": 0.9759278036279253,
+      "fnir": 0.0,
+      "mated_probes": 296,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.07037,
+        "ci95_low": 0.06861838259989206,
+        "ci95_high": 0.07229190414309024
+      },
+      "fpir_predicted": 0.07163265736822863,
+      "fpir_ratio_to_predicted": 0.9823731603067869,
+      "fnir": 0.0033783783783783994,
+      "mated_probes": 296,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.01331,
+        "ci95_low": 0.01256492339039933,
+        "ci95_high": 0.01406807437242662
+      },
+      "fpir_predicted": 0.013303513201686832,
+      "fpir_ratio_to_predicted": 1.000487600396589,
+      "fnir": 0.006756756756756799,
+      "mated_probes": 296,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.19033,
+        "ci95_low": 0.18684486086724722,
+        "ci95_high": 0.19416125935510495
+      },
+      "fpir_predicted": 0.19759130102495526,
+      "fpir_ratio_to_predicted": 0.963250907366422,
+      "fnir": 0.0034762456546929554,
+      "mated_probes": 863,
+      "fpir_from_scores_above_suspicious": 0.0001
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.57493,
+        "ci95_low": 0.5701944319808818,
+        "ci95_high": 0.5801475600864138
+      },
+      "fpir_predicted": 0.610064092178438,
+      "fpir_ratio_to_predicted": 0.942409178594695,
+      "fnir": 0.0034762456546929554,
+      "mated_probes": 863,
+      "fpir_from_scores_above_suspicious": 0.0001
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.19236,
+        "ci95_low": 0.18885437838801944,
+        "ci95_high": 0.19616655582499168
+      },
+      "fpir_predicted": 0.1998718234847766,
+      "fpir_ratio_to_predicted": 0.9624167961556185,
+      "fnir": 0.0034762456546929554,
+      "mated_probes": 863,
+      "fpir_from_scores_above_suspicious": 0.0001
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.03919,
+        "ci95_low": 0.03780698442620519,
+        "ci95_high": 0.040566120461493445
+      },
+      "fpir_predicted": 0.039381943716381373,
+      "fpir_ratio_to_predicted": 0.9951260984535527,
+      "fnir": 0.005793742757821518,
+      "mated_probes": 863,
+      "fpir_from_scores_above_suspicious": 0.0001
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.48195,
+        "ci95_low": 0.4763630748968516,
+        "ci95_high": 0.4876450650495184
+      },
+      "fpir_predicted": 0.5199143102304602,
+      "fpir_ratio_to_predicted": 0.9269796782211439,
+      "fnir": 0.011466296038915913,
+      "mated_probes": 2878,
+      "fpir_from_scores_above_suspicious": 0.00029
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.90432,
+        "ci95_low": 0.9010659557418182,
+        "ci95_high": 0.9075601961483372
+      },
+      "fpir_predicted": 0.9566844235010369,
+      "fpir_ratio_to_predicted": 0.9452646847646934,
+      "fnir": 0.010076441973592809,
+      "mated_probes": 2878,
+      "fpir_from_scores_above_suspicious": 0.00029
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.48594,
+        "ci95_low": 0.4802599982839664,
+        "ci95_high": 0.4916649502503278
+      },
+      "fpir_predicted": 0.5244474137745516,
+      "fpir_ratio_to_predicted": 0.9265752623367781,
+      "fnir": 0.011466296038915913,
+      "mated_probes": 2878,
+      "fpir_from_scores_above_suspicious": 0.00029
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.12058,
+        "ci95_low": 0.11802190987068402,
+        "ci95_high": 0.12337403443852538
+      },
+      "fpir_predicted": 0.12534694237451044,
+      "fpir_ratio_to_predicted": 0.9619700147111063,
+      "fnir": 0.013551077136900624,
+      "mated_probes": 2878,
+      "fpir_from_scores_above_suspicious": 0.00029
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.80732,
+        "ci95_low": 0.8023116864185151,
+        "ci95_high": 0.8125544619478442
+      },
+      "fpir_predicted": 0.8893487606571242,
+      "fpir_ratio_to_predicted": 0.907765362379867,
+      "fnir": 0.012937507219591082,
+      "mated_probes": 8657,
+      "fpir_from_scores_above_suspicious": 0.00106
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.99235,
+        "ci95_low": 0.9914418851018332,
+        "ci95_high": 0.9931737064027727
+      },
+      "fpir_predicted": 0.9999187296188126,
+      "fpir_ratio_to_predicted": 0.9924306552176516,
+      "fnir": 0.012359939933002217,
+      "mated_probes": 8657,
+      "fpir_from_scores_above_suspicious": 0.00106
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.81072,
+        "ci95_low": 0.805719595040764,
+        "ci95_high": 0.8157641928194704
+      },
+      "fpir_predicted": 0.8924536579039769,
+      "fpir_ratio_to_predicted": 0.9084169164638339,
+      "fnir": 0.012937507219591082,
+      "mated_probes": 8657,
+      "fpir_from_scores_above_suspicious": 0.00106
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.30712,
+        "ci95_low": 0.3022030099250402,
+        "ci95_high": 0.3120299989357256
+      },
+      "fpir_predicted": 0.33087469233956024,
+      "fpir_ratio_to_predicted": 0.9282063787605068,
+      "fnir": 0.014554695622039926,
+      "mated_probes": 8657,
+      "fpir_from_scores_above_suspicious": 0.00106
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.9745,
+        "ci95_low": 0.9725668270119256,
+        "ci95_high": 0.9764761453935372
+      },
+      "fpir_predicted": 0.9993495894028606,
+      "fpir_ratio_to_predicted": 0.9751342376417957,
+      "fnir": 0.016053009085320036,
+      "mated_probes": 29278,
+      "fpir_from_scores_above_suspicious": 0.00343
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 0.99984,
+        "ci95_low": 0.9995899692440929,
+        "ci95_high": 0.99997006018651
+      },
+      "fpir_predicted": 0.9999999999999768,
+      "fpir_ratio_to_predicted": 0.9998400000000232,
+      "fnir": 0.015984698408361253,
+      "mated_probes": 29278,
+      "fpir_from_scores_above_suspicious": 0.00343
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.97531,
+        "ci95_low": 0.973482027493641,
+        "ci95_high": 0.9772159872345427
+      },
+      "fpir_predicted": 0.9994084581453153,
+      "fpir_ratio_to_predicted": 0.9758872781704921,
+      "fnir": 0.016053009085320036,
+      "mated_probes": 29278,
+      "fpir_from_scores_above_suspicious": 0.00343
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.64471,
+        "ci95_low": 0.6380092725324975,
+        "ci95_high": 0.6517766336050279
+      },
+      "fpir_predicted": 0.7379656739238772,
+      "fpir_ratio_to_predicted": 0.8736314205130674,
+      "fnir": 0.016770271193387476,
+      "mated_probes": 29278,
+      "fpir_from_scores_above_suspicious": 0.00343
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "1:1 EER threshold 0.300",
+      "threshold": 0.3003931530395497,
+      "fmr_1to1": 0.00731105,
+      "fpir": {
+        "mean": 0.99833,
+        "ci95_low": 0.9975323202794176,
+        "ci95_high": 0.9989592221659602
+      },
+      "fpir_predicted": 0.9999999997248542,
+      "fpir_ratio_to_predicted": 0.9983300002746863,
+      "fnir": 0.023614221084860443,
+      "mated_probes": 87532,
+      "fpir_from_scores_above_suspicious": 0.01013
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.030904803333333335,
+      "fpir": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "fpir_predicted": 1.0,
+      "fpir_ratio_to_predicted": 1.0,
+      "fnir": 0.023602796691495675,
+      "mated_probes": 87532,
+      "fpir_from_scores_above_suspicious": 0.01013
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 0.007405223333333333,
+      "fpir": {
+        "mean": 0.99839,
+        "ci95_low": 0.9975815188370213,
+        "ci95_high": 0.9990118853203479
+      },
+      "fpir_predicted": 0.9999999997930066,
+      "fpir_ratio_to_predicted": 0.9983900002066601,
+      "fnir": 0.023614221084860443,
+      "mated_probes": 87532,
+      "fpir_from_scores_above_suspicious": 0.01013
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 0.0013383833333333334,
+      "fpir": {
+        "mean": 0.89691,
+        "ci95_low": 0.891957958947484,
+        "ci95_high": 0.902374837690421
+      },
+      "fpir_predicted": 0.9820082022363238,
+      "fpir_ratio_to_predicted": 0.9133426767286363,
+      "fnir": 0.02379701137869583,
+      "mated_probes": 87532,
+      "fpir_from_scores_above_suspicious": 0.01013
+    }
+  ],
+  "fpir_target": 0.01,
+  "required_threshold": [
+    {
+      "gallery_size": 1,
+      "threshold": 0.28875535726547247,
+      "threshold_range_over_draws95": [
+        0.23813347816467287,
+        0.3214301019906998
+      ],
+      "fnir": 0.0,
+      "fnir_ci95": [
+        0.0,
+        0.0
+      ],
+      "mated_probes": 28,
+      "mated_people": 28
+    },
+    {
+      "gallery_size": 3,
+      "threshold": 0.325632929801941,
+      "threshold_range_over_draws95": [
+        0.2984711505472661,
+        0.35077754557132723
+      ],
+      "fnir": 0.0,
+      "fnir_ci95": [
+        0.0,
+        0.0
+      ],
+      "mated_probes": 86,
+      "mated_people": 85
+    },
+    {
+      "gallery_size": 10,
+      "threshold": 0.3577634692192078,
+      "threshold_range_over_draws95": [
+        0.33662986606359485,
+        0.37610011920332914
+      ],
+      "fnir": 0.013513513513513514,
+      "fnir_ci95": [
+        0.0033222591362126247,
+        0.027782634032634028
+      ],
+      "mated_probes": 296,
+      "mated_people": 267
+    },
+    {
+      "gallery_size": 30,
+      "threshold": 0.38567554950714117,
+      "threshold_range_over_draws95": [
+        0.3720902264118195,
+        0.4009590938687325
+      ],
+      "fnir": 0.011587485515643106,
+      "fnir_ci95": [
+        0.004618804456981815,
+        0.01851959267852539
+      ],
+      "mated_probes": 863,
+      "mated_people": 674
+    },
+    {
+      "gallery_size": 100,
+      "threshold": 0.41331219673156744,
+      "threshold_range_over_draws95": [
+        0.39492549076676375,
+        0.42650097161531453
+      ],
+      "fnir": 0.023974982626824185,
+      "fnir_ci95": [
+        0.016849818602087993,
+        0.031978452987865204
+      ],
+      "mated_probes": 2878,
+      "mated_people": 1378
+    },
+    {
+      "gallery_size": 300,
+      "threshold": 0.4379269480705262,
+      "threshold_range_over_draws95": [
+        0.42322934642434124,
+        0.4481840699911118
+      ],
+      "fnir": 0.037888414000231026,
+      "fnir_ci95": [
+        0.029682497659499364,
+        0.04680555384644976
+      ],
+      "mated_probes": 8657,
+      "mated_people": 1674
+    },
+    {
+      "gallery_size": 1000,
+      "threshold": 0.4659489989280701,
+      "threshold_range_over_draws95": [
+        0.4512510649859906,
+        0.4822745524346829
+      ],
+      "fnir": 0.051130541703668285,
+      "fnir_ci95": [
+        0.04293385168393687,
+        0.05980843276688717
+      ],
+      "mated_probes": 29278,
+      "mated_people": 1680
+    },
+    {
+      "gallery_size": 3000,
+      "threshold": 0.500200390815735,
+      "threshold_range_over_draws95": [
+        0.48049834370613104,
+        0.5651421099901199
+      ],
+      "fnir": 0.08027921217383358,
+      "fnir_ci95": [
+        0.07024106382159367,
+        0.09122959755188668
+      ],
+      "mated_probes": 87532,
+      "mated_people": 1680
+    }
+  ],
+  "sanity_check": {
+    "suspicious_score": 0.5,
+    "different_identity_pairs_at_or_above": [
+      {
+        "image_a": "Bart_Hendricks_0001.jpg",
+        "image_b": "Ricky_Ray_0001.jpg",
+        "best_score": 1.0,
+        "category": "same file under two names"
+      },
+      {
+        "image_a": "Carlos_Beltran_0001.jpg",
+        "image_b": "Raul_Ibanez_0001.jpg",
+        "best_score": 1.0,
+        "category": "same file under two names"
+      },
+      {
+        "image_a": "Emmy_Rossum_0001.jpg",
+        "image_b": "Eva_Amurri_0001.jpg",
+        "best_score": 0.9726687073707581,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Gabrielle_Rose_0001.jpg",
+        "image_b": "Martha_Bowen_0002.jpg",
+        "best_score": 0.933603823184967,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Andrew_Caldecott_0001.jpg",
+        "image_b": "Andrew_Gilligan_0001.jpg",
+        "best_score": 0.9144467115402222,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Shinya_Taniguchi_0001.jpg",
+        "image_b": "Takahiro_Mori_0001.jpg",
+        "best_score": 0.8488962650299072,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Choi_Sung-hong_0005.jpg",
+        "image_b": "Sung_Hong_Choi_0001.jpg",
+        "best_score": 0.8461167216300964,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Abdullah_Gul_0012.jpg",
+        "image_b": "Recep_Tayyip_Erdogan_0004.jpg",
+        "best_score": 0.8288876414299011,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Noer_Moeis_0001.jpg",
+        "image_b": "Noer_Muis_0001.jpg",
+        "best_score": 0.816582441329956,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Carlos_Ruckauf_0001.jpg",
+        "image_b": "Eduardo_Duhalde_0004.jpg",
+        "best_score": 0.7960361242294312,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Harold_Scott_0001.jpg",
+        "image_b": "Jeff_Roehm_0001.jpg",
+        "best_score": 0.7712607979774475,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Bison_Dele_0001.jpg",
+        "image_b": "Brian_Williams_0001.jpg",
+        "best_score": 0.7700989246368408,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Diana_Taurasi_0002.jpg",
+        "image_b": "Shavon_Earp_0001.jpg",
+        "best_score": 0.7692222595214844,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carolina_Moraes_0002.jpg",
+        "image_b": "Isabela_Moraes_0001.jpg",
+        "best_score": 0.7645931243896484,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hasan_Wirayuda_0001.jpg",
+        "image_b": "Hassan_Wirajuda_0002.jpg",
+        "best_score": 0.7512147426605225,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "John_Barnett_0001.jpg",
+        "image_b": "John_Burnett_0001.jpg",
+        "best_score": 0.7440324425697327,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jason_Kapono_0001.jpg",
+        "image_b": "Ray_Young_0001.jpg",
+        "best_score": 0.7343167066574097,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Nan_Wang_0003.jpg",
+        "image_b": "Wang_Nan_0001.jpg",
+        "best_score": 0.7307995557785034,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Tamara_Mowry_0001.jpg",
+        "image_b": "Tia_Mowry_0001.jpg",
+        "best_score": 0.7230783700942993,
+        "category": "twins or siblings"
+      },
+      {
+        "image_a": "Doc_Rivers_0001.jpg",
+        "image_b": "Glenn_Rivers_0001.jpg",
+        "best_score": 0.7204787135124207,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Michael_Schumacher_0008.jpg",
+        "image_b": "Rubens_Barrichello_0007.jpg",
+        "best_score": 0.7178618907928467,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Joseph_Blatter_0001.jpg",
+        "image_b": "Sepp_Blatter_0003.jpg",
+        "best_score": 0.7014530897140503,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Mireya_Elisa_Moscoso_Rodriguez_0001.jpg",
+        "image_b": "Mireya_Moscoso_0005.jpg",
+        "best_score": 0.6845738291740417,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Claire_Hentzen_0001.jpg",
+        "image_b": "Morgan_Hentzen_0001.jpg",
+        "best_score": 0.6823387145996094,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Chyung_Dai-chul_0001.jpg",
+        "image_b": "Dai_Chul_Chyung_0001.jpg",
+        "best_score": 0.6700856685638428,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Wang_Yingfan_0001.jpg",
+        "image_b": "Yingfan_Wang_0001.jpg",
+        "best_score": 0.6692271828651428,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Ruano_Pascual_0001.jpg",
+        "image_b": "Virgina_Ruano_Pascal_0001.jpg",
+        "best_score": 0.6690689325332642,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Ashley_Olsen_0001.jpg",
+        "image_b": "Mary-Kate_Olsen_0003.jpg",
+        "best_score": 0.659087061882019,
+        "category": "twins or siblings"
+      },
+      {
+        "image_a": "Anja_Paerson_0001.jpg",
+        "image_b": "Janica_Kostelic_0002.jpg",
+        "best_score": 0.6497835516929626,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Felipe_De_Borbon_0001.jpg",
+        "image_b": "Prince_Felipe_0001.jpg",
+        "best_score": 0.6315224170684814,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Cristina_Fernandez_0002.jpg",
+        "image_b": "Cristina_Kirchner_0001.jpg",
+        "best_score": 0.6298741698265076,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Flor_Montulo_0002.jpg",
+        "image_b": "Nora_Bendijo_0001.jpg",
+        "best_score": 0.6279973387718201,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "John_Gruden_0001.jpg",
+        "image_b": "Jon_Gruden_0004.jpg",
+        "best_score": 0.6109594702720642,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Odai_Hussein_0001.jpg",
+        "image_b": "Uday_Hussein_0001.jpg",
+        "best_score": 0.6063217520713806,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "George_W_Bush_0409.jpg",
+        "image_b": "Jeb_Bush_0008.jpg",
+        "best_score": 0.6051925420761108,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "James_Phelps_0001.jpg",
+        "image_b": "Oliver_Phelps_0001.jpg",
+        "best_score": 0.5974346399307251,
+        "category": "twins or siblings"
+      },
+      {
+        "image_a": "Talisa_Bratt_0001.jpg",
+        "image_b": "Talisa_Soto_0001.jpg",
+        "best_score": 0.5944836139678955,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Lynn_Redgrave_0001.jpg",
+        "image_b": "Mireya_Moscoso_0003.jpg",
+        "best_score": 0.586023211479187,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Serena_Williams_0011.jpg",
+        "image_b": "Venus_Williams_0012.jpg",
+        "best_score": 0.5846787691116333,
+        "category": "twins or siblings"
+      },
+      {
+        "image_a": "Faisal_Saleh_Hayat_0001.jpg",
+        "image_b": "Rashid_Qureshi_0001.jpg",
+        "best_score": 0.5746116638183594,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Laura_Flessel_0001.jpg",
+        "image_b": "Tyra_Banks_0002.jpg",
+        "best_score": 0.5744740962982178,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Allyson_Felix_0001.jpg",
+        "image_b": "Serena_Williams_0008.jpg",
+        "best_score": 0.572101354598999,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hamad_Bin_Isa_al-Khalifa_0001.jpg",
+        "image_b": "Mahmoud_Abbas_0012.jpg",
+        "best_score": 0.5711307525634766,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Bill_Pryor_0001.jpg",
+        "image_b": "William_Pryor_Jr_0001.jpg",
+        "best_score": 0.5677852034568787,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Angelica_Romero_0001.jpg",
+        "image_b": "Jenny_Romero_0001.jpg",
+        "best_score": 0.5624892711639404,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jaqueline_Godoy_0001.jpg",
+        "image_b": "Kelly_Santos_0001.jpg",
+        "best_score": 0.5603188276290894,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jeff_Bridges_0001.jpg",
+        "image_b": "Kurt_Russell_0001.jpg",
+        "best_score": 0.5597019195556641,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Keith_Bogans_0001.jpg",
+        "image_b": "Lawrence_Roberts_0001.jpg",
+        "best_score": 0.5456397533416748,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jeanne_Moreau_0002.jpg",
+        "image_b": "Melanie_Griffith_0001.jpg",
+        "best_score": 0.5444592237472534,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Ahmed_Ibrahim_Bilal_0001.jpg",
+        "image_b": "Muhammad_Ibrahim_Bilal_0001.jpg",
+        "best_score": 0.5432941913604736,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Ann_Godbehere_0001.jpg",
+        "image_b": "Janet_Thorpe_0002.jpg",
+        "best_score": 0.5420339703559875,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Arantxa_Sanchez-Vicario_0001.jpg",
+        "image_b": "Jennifer_Capriati_0017.jpg",
+        "best_score": 0.5403673648834229,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Nicole_Kidman_0007.jpg",
+        "image_b": "Renee_Zellweger_0015.jpg",
+        "best_score": 0.5376556515693665,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Paul_Bremer_0019.jpg",
+        "image_b": "Tim_Floyd_0001.jpg",
+        "best_score": 0.5372584462165833,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Elena_Bovina_0001.jpg",
+        "image_b": "Nadia_Petrova_0001.jpg",
+        "best_score": 0.5371942520141602,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Tom_Craddick_0003.jpg",
+        "image_b": "Trent_Lott_0005.jpg",
+        "best_score": 0.5362308025360107,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Herb_Sendek_0002.jpg",
+        "image_b": "Roy_Moore_0003.jpg",
+        "best_score": 0.5357941389083862,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jia_Qinglin_0002.jpg",
+        "image_b": "Roh_Moo-hyun_0027.jpg",
+        "best_score": 0.5349611043930054,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Gerhard_Schroeder_0085.jpg",
+        "image_b": "Steve_Backley_0002.jpg",
+        "best_score": 0.5346641540527344,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Ann_Landers_0001.jpg",
+        "image_b": "Pauline_Phillips_0001.jpg",
+        "best_score": 0.5346091389656067,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Elena_Tihomirova_0001.jpg",
+        "image_b": "Yekaterina_Guseva_0001.jpg",
+        "best_score": 0.5326228141784668,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Brad_Miller_0001.jpg",
+        "image_b": "Scott_Peterson_0001.jpg",
+        "best_score": 0.5310639142990112,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Ben_Howland_0003.jpg",
+        "image_b": "Robert_Vowler_0001.jpg",
+        "best_score": 0.529639482498169,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Dai_Bachtiar_0002.jpg",
+        "image_b": "Susilo_Bambang_Yudhoyono_0003.jpg",
+        "best_score": 0.5295982360839844,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Mark_Wahlberg_0002.jpg",
+        "image_b": "Tim_Henman_0010.jpg",
+        "best_score": 0.529545783996582,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Fernando_Gonzalez_0003.jpg",
+        "image_b": "Pete_Sampras_0004.jpg",
+        "best_score": 0.5284156799316406,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Eliane_Karp_0004.jpg",
+        "image_b": "Hillary_Clinton_0006.jpg",
+        "best_score": 0.5278897285461426,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Catherine_Woodard_0001.jpg",
+        "image_b": "Kathleen_Abernathy_0001.jpg",
+        "best_score": 0.5267553329467773,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Monica_Vergara_0001.jpg",
+        "image_b": "Rita_Grande_0003.jpg",
+        "best_score": 0.5265910029411316,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_W_Bush_0477.jpg",
+        "image_b": "Vaclav_Havel_0004.jpg",
+        "best_score": 0.5262985229492188,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hu_Jintao_0005.jpg",
+        "image_b": "Wen_Jiabao_0008.jpg",
+        "best_score": 0.5261117219924927,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Gordon_Brown_0006.jpg",
+        "image_b": "Vicente_Fox_0005.jpg",
+        "best_score": 0.5252055525779724,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Melissa_Etheridge_0002.jpg",
+        "image_b": "Meryl_Streep_0001.jpg",
+        "best_score": 0.5251405835151672,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Dennis_Hastert_0001.jpg",
+        "image_b": "John_Taylor_0001.jpg",
+        "best_score": 0.5229912400245667,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carlos_Moya_0015.jpg",
+        "image_b": "Paul_Kariya_0001.jpg",
+        "best_score": 0.5225222110748291,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Ann_Veneman_0001.jpg",
+        "image_b": "Lynne_Slepian_0001.jpg",
+        "best_score": 0.5222309827804565,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Azra_Akin_0004.jpg",
+        "image_b": "Jennifer_Garner_0004.jpg",
+        "best_score": 0.5196900367736816,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Brian_Williams_0001.jpg",
+        "image_b": "Felix_Sanchez_0001.jpg",
+        "best_score": 0.5194575786590576,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Lopez_0013.jpg",
+        "image_b": "Kate_Hudson_0007.jpg",
+        "best_score": 0.5191530585289001,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Abdullah_Gul_0011.jpg",
+        "image_b": "Hamid_Karzai_0003.jpg",
+        "best_score": 0.5187817811965942,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Christine_Baumgartner_0001.jpg",
+        "image_b": "Gwyneth_Paltrow_0003.jpg",
+        "best_score": 0.5186165571212769,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Kenneth_Bowersox_0002.jpg",
+        "image_b": "Tom_Osborne_0001.jpg",
+        "best_score": 0.5181936025619507,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Anne_McLellan_0002.jpg",
+        "image_b": "Rose_Linkins_0001.jpg",
+        "best_score": 0.5181915163993835,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Rick_Carlisle_0002.jpg",
+        "image_b": "Rick_Pitino_0004.jpg",
+        "best_score": 0.5179035663604736,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Alvaro_Uribe_0023.jpg",
+        "image_b": "Sergey_Lavrov_0007.jpg",
+        "best_score": 0.5178847908973694,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "John_Abizaid_0001.jpg",
+        "image_b": "Paul_Murphy_0001.jpg",
+        "best_score": 0.5170138478279114,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Condoleezza_Rice_0007.jpg",
+        "image_b": "Yolanda_King_0001.jpg",
+        "best_score": 0.5155527591705322,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Aniston_0018.jpg",
+        "image_b": "Margaret_Caruso_0001.jpg",
+        "best_score": 0.5153313279151917,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Janet_Napolitano_0001.jpg",
+        "image_b": "Leslie_Caldwell_0001.jpg",
+        "best_score": 0.5151469707489014,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_W_Bush_0145.jpg",
+        "image_b": "Thomas_Bjorn_0001.jpg",
+        "best_score": 0.5150789022445679,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Anders_Fogh_Rasmussen_0003.jpg",
+        "image_b": "Rick_Perry_0003.jpg",
+        "best_score": 0.514525294303894,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "John_Howard_0007.jpg",
+        "image_b": "Richard_Fine_0001.jpg",
+        "best_score": 0.5131911635398865,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Elisha_Cuthbert_0001.jpg",
+        "image_b": "Jeanne_Anne_Schroeder_0001.jpg",
+        "best_score": 0.5123490691184998,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Clara_Harris_0003.jpg",
+        "image_b": "Maura_Tierney_0001.jpg",
+        "best_score": 0.5120594501495361,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "James_Blake_0013.jpg",
+        "image_b": "Lenny_Kravitz_0001.jpg",
+        "best_score": 0.5117018818855286,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Andy_Roddick_0003.jpg",
+        "image_b": "Geovani_Lapentti_0001.jpg",
+        "best_score": 0.5115125775337219,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Lawrence_Roberts_0001.jpg",
+        "image_b": "Ray_Allen_0002.jpg",
+        "best_score": 0.5114314556121826,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Galen_Rowell_0001.jpg",
+        "image_b": "Mark_Shapiro_0001.jpg",
+        "best_score": 0.5114214420318604,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Bode_Miller_0002.jpg",
+        "image_b": "Lance_Armstrong_0006.jpg",
+        "best_score": 0.5113682746887207,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Joseph_Blatter_0001.jpg",
+        "image_b": "Rodrigo_Rato_0001.jpg",
+        "best_score": 0.5111680626869202,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_HW_Bush_0005.jpg",
+        "image_b": "George_W_Bush_0358.jpg",
+        "best_score": 0.5110843181610107,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Donald_Rumsfeld_0047.jpg",
+        "image_b": "Larry_Tanenbaum_0001.jpg",
+        "best_score": 0.511025071144104,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_W_Bush_0216.jpg",
+        "image_b": "Jim_Tressel_0001.jpg",
+        "best_score": 0.5105465650558472,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Capriati_0019.jpg",
+        "image_b": "Monica_Seles_0006.jpg",
+        "best_score": 0.5104147791862488,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Gordon_Brown_0010.jpg",
+        "image_b": "Michael_Piuze_0001.jpg",
+        "best_score": 0.509696364402771,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Michael_Schumacher_0010.jpg",
+        "image_b": "Phil_Mickelson_0001.jpg",
+        "best_score": 0.5092812180519104,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Lane_Bryant_0001.jpg",
+        "image_b": "Roseanne_Barr_0002.jpg",
+        "best_score": 0.5087599754333496,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Kim_Ryong-sung_0004.jpg",
+        "image_b": "Zhu_Rongji_0005.jpg",
+        "best_score": 0.5078593492507935,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Mariana_Pollack_0001.jpg",
+        "image_b": "Martha_Beatriz_Roque_0001.jpg",
+        "best_score": 0.5075446963310242,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "James_Traficant_0003.jpg",
+        "image_b": "Mikhail_Kasyanov_0002.jpg",
+        "best_score": 0.5074239373207092,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Eduardo_Duhalde_0004.jpg",
+        "image_b": "Fernando_Henrique_Cardoso_0008.jpg",
+        "best_score": 0.5071343183517456,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Charlene_Barshefsky_0001.jpg",
+        "image_b": "Linda_Lingle_0001.jpg",
+        "best_score": 0.5068835020065308,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Kenneth_Carlsen_0001.jpg",
+        "image_b": "Wayne_Ferreira_0004.jpg",
+        "best_score": 0.5065165758132935,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_HW_Bush_0005.jpg",
+        "image_b": "Patrick_McEnroe_0001.jpg",
+        "best_score": 0.50635826587677,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hosni_Mubarak_0004.jpg",
+        "image_b": "Meghann_Shaughnessy_0002.jpg",
+        "best_score": 0.5060039758682251,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "George_HW_Bush_0005.jpg",
+        "image_b": "Jack_LaLanne_0001.jpg",
+        "best_score": 0.5059754252433777,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carla_Sullivan_0001.jpg",
+        "image_b": "Oracene_Williams_0001.jpg",
+        "best_score": 0.505793571472168,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jean-Francois_Pontal_0003.jpg",
+        "image_b": "Yves_Brodeur_0001.jpg",
+        "best_score": 0.5056852102279663,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Courtney_Love_0001.jpg",
+        "image_b": "Paris_Hilton_0001.jpg",
+        "best_score": 0.5053998231887817,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Dariusz_Michalczewski_0001.jpg",
+        "image_b": "Vitali_Klitschko_0004.jpg",
+        "best_score": 0.5053864121437073,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Herb_Sendek_0001.jpg",
+        "image_b": "Vadim_Devyatovskiy_0001.jpg",
+        "best_score": 0.5049223303794861,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Angelina_Jolie_0011.jpg",
+        "image_b": "Jennifer_Garner_0004.jpg",
+        "best_score": 0.5044419169425964,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Stephan_Eberharter_0001.jpg",
+        "image_b": "Stephen_Ebberharter_0001.jpg",
+        "best_score": 0.5042798519134521,
+        "category": "same person under two names"
+      },
+      {
+        "image_a": "Eric_Robert_Rudolph_0002.jpg",
+        "image_b": "Sidney_Poitier_0001.jpg",
+        "best_score": 0.50396329164505,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carolyn_Dawn_Johnson_0002.jpg",
+        "image_b": "Trista_Rehn_0001.jpg",
+        "best_score": 0.5037727355957031,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hilary_Duff_0002.jpg",
+        "image_b": "Teri_Garr_0001.jpg",
+        "best_score": 0.5033066272735596,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Mary_Lou_Markakis_0001.jpg",
+        "image_b": "Sheila_Wellstone_0001.jpg",
+        "best_score": 0.5033047795295715,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Prince_Charles_0001.jpg",
+        "image_b": "Queen_Elizabeth_II_0009.jpg",
+        "best_score": 0.5031005144119263,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carly_Fiorina_0001.jpg",
+        "image_b": "Kimi_Raikkonen_0003.jpg",
+        "best_score": 0.5029410123825073,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Angela_Merkel_0001.jpg",
+        "image_b": "Hilary_McKay_0001.jpg",
+        "best_score": 0.50257408618927,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Carlos_Alberto_Parreira_0001.jpg",
+        "image_b": "George_W_Bush_0409.jpg",
+        "best_score": 0.5025385022163391,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Christopher_Reeve_0004.jpg",
+        "image_b": "Sheikh_Ahmed_Yassin_0001.jpg",
+        "best_score": 0.5021331906318665,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Mark_Everson_0001.jpg",
+        "image_b": "Mark_Foley_0001.jpg",
+        "best_score": 0.5020947456359863,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Aniston_0007.jpg",
+        "image_b": "Stella_Keitel_0001.jpg",
+        "best_score": 0.5019770860671997,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Astrid_Eyzaguirre_0001.jpg",
+        "image_b": "Michelle_Yeoh_0005.jpg",
+        "best_score": 0.5019099116325378,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Rita_Wilson_0002.jpg",
+        "image_b": "Vanessa_Incontrada_0001.jpg",
+        "best_score": 0.5019043684005737,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Capriati_0019.jpg",
+        "image_b": "Suzie_McConnell_Serio_0001.jpg",
+        "best_score": 0.5016958117485046,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "David_Wells_0003.jpg",
+        "image_b": "Randy_Ferbey_0001.jpg",
+        "best_score": 0.5015048384666443,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Jennifer_Capriati_0035.jpg",
+        "image_b": "Lisa_Raymond_0002.jpg",
+        "best_score": 0.5012928247451782,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Izzat_Ibrahim_0001.jpg",
+        "image_b": "Patrick_Stewart_0001.jpg",
+        "best_score": 0.5011534094810486,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Hugo_Chavez_0048.jpg",
+        "image_b": "Jaime_Orti_0001.jpg",
+        "best_score": 0.500893771648407,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Bode_Miller_0002.jpg",
+        "image_b": "Ernie_Els_0001.jpg",
+        "best_score": 0.5008769631385803,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Gray_Davis_0004.jpg",
+        "image_b": "William_Burns_0002.jpg",
+        "best_score": 0.5008240938186646,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Thomas_Malchow_0001.jpg",
+        "image_b": "Tim_Henman_0018.jpg",
+        "best_score": 0.5004155039787292,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Eric_Hinske_0001.jpg",
+        "image_b": "Keith_Foulke_0001.jpg",
+        "best_score": 0.5002003908157349,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Courtney_Love_0001.jpg",
+        "image_b": "Suzanne_Somers_0001.jpg",
+        "best_score": 0.5001962184906006,
+        "category": "not reviewed"
+      },
+      {
+        "image_a": "Emmanuelle_Jagodsinski_0001.jpg",
+        "image_b": "Naomi_Watts_0005.jpg",
+        "best_score": 0.5001391172409058,
+        "category": "not reviewed"
+      }
+    ]
+  }
+}
