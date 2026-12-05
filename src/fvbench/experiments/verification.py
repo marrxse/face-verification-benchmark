@@ -74,6 +74,8 @@ class VerificationResult:
 
     pairs: PairScores
     failed_pairs: tuple[Pair, ...]
+    scored_index: tuple[int, ...]
+    """Position in the input sequence of each scored pair, aligned with ``pairs``."""
 
     @property
     def failure_rate(self) -> float:
@@ -99,27 +101,44 @@ def embed_images(
     return embeddings
 
 
-def score_pairs(pairs: Sequence[Pair], embeddings: Embeddings) -> VerificationResult:
+def score_pairs(
+    pairs: Sequence[Pair],
+    embeddings: Embeddings,
+    *,
+    probe_embeddings: Embeddings | None = None,
+) -> VerificationResult:
     """Cosine similarity for every pair whose two images both have an embedding.
+
+    Args:
+        pairs: Pairs to score, in protocol order.
+        embeddings: Embeddings looked up for ``image_a`` (and for ``image_b`` too,
+            unless ``probe_embeddings`` is given).
+        probe_embeddings: Separate embeddings for ``image_b``, e.g. of degraded
+            copies, so that a clean reference is compared with a modified probe
+            even when the same file appears on both sides of different pairs.
 
     Raises:
         KeyError: If a pair refers to an image missing from ``embeddings``.
         ValueError: If no genuine or no impostor pair is left to score.
     """
-    scores, genuine, folds, failed = [], [], [], []
-    for pair in pairs:
-        first, second = embeddings[pair.image_a], embeddings[pair.image_b]
+    probes = embeddings if probe_embeddings is None else probe_embeddings
+    scores, genuine, folds, failed, scored_index = [], [], [], [], []
+    for position, pair in enumerate(pairs):
+        first, second = embeddings[pair.image_a], probes[pair.image_b]
         if first is None or second is None:
             failed.append(pair)
             continue
         scores.append(cosine_similarity(first, second))
         genuine.append(pair.genuine)
         folds.append(pair.fold)
+        scored_index.append(position)
 
     for label, wanted in (("genuine", True), ("impostor", False)):
         if wanted not in genuine:
             raise ValueError(f"no {label} pairs could be scored")
-    return VerificationResult(PairScores(scores, genuine, folds), tuple(failed))
+    return VerificationResult(
+        PairScores(scores, genuine, folds), tuple(failed), tuple(scored_index)
+    )
 
 
 def save_embeddings(file: Path, embeddings: Embeddings, *, engine_name: str) -> None:

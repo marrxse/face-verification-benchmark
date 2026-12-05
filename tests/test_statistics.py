@@ -6,7 +6,11 @@ import numpy as np
 import pytest
 
 from fvbench.metrics import ScoreSet, roc_auc
-from fvbench.statistics import bootstrap_ci, expected_identification_far
+from fvbench.statistics import (
+    bootstrap_ci,
+    expected_identification_far,
+    paired_bootstrap_difference,
+)
 
 rng = np.random.default_rng(0)
 OVERLAPPING = ScoreSet(
@@ -84,3 +88,50 @@ class TestExpectedIdentificationFar:
     ) -> None:
         with pytest.raises(ValueError, match=message):
             expected_identification_far(single_far, gallery_size)
+
+
+class TestPairedBootstrapDifference:
+    labels = np.r_[np.ones(300, dtype=bool), np.zeros(300, dtype=bool)]
+    clean = np.r_[rng.normal(0.70, 0.1, 300), rng.normal(0.30, 0.1, 300)]
+
+    def test_identical_conditions_give_zero_difference(self) -> None:
+        ci = paired_bootstrap_difference(
+            self.labels, self.clean, self.clean, roc_auc, n_resamples=200, seed=0
+        )
+
+        assert (ci.estimate, ci.low, ci.high) == (0.0, 0.0, 0.0)
+
+    def test_detects_a_real_degradation(self) -> None:
+        degraded = self.clean.copy()
+        degraded[self.labels] -= 0.15  # genuine scores drop, impostors unchanged
+
+        ci = paired_bootstrap_difference(
+            self.labels, self.clean, degraded, roc_auc, n_resamples=300, seed=0
+        )
+
+        assert ci.estimate < 0
+        assert ci.high < 0  # the whole interval is below zero: not noise
+
+    def test_is_reproducible_with_seed(self) -> None:
+        shifted = self.clean + rng.normal(0, 0.02, self.clean.size)
+
+        first = paired_bootstrap_difference(
+            self.labels, self.clean, shifted, roc_auc, n_resamples=100, seed=4
+        )
+        second = paired_bootstrap_difference(
+            self.labels, self.clean, shifted, roc_auc, n_resamples=100, seed=4
+        )
+
+        assert first == second
+
+    def test_rejects_misaligned_inputs(self) -> None:
+        with pytest.raises(ValueError, match="same length"):
+            paired_bootstrap_difference(self.labels, self.clean, self.clean[:-1], roc_auc)
+
+    @pytest.mark.parametrize(
+        ("kwargs", "message"),
+        [({"n_resamples": 0}, "n_resamples"), ({"confidence": 1.5}, "confidence")],
+    )
+    def test_rejects_invalid_parameters(self, kwargs: dict[str, float], message: str) -> None:
+        with pytest.raises(ValueError, match=message):
+            paired_bootstrap_difference(self.labels, self.clean, self.clean, roc_auc, **kwargs)  # type: ignore[arg-type]

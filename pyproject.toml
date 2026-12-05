@@ -26,7 +26,12 @@ dependencies = ["numpy>=1.24", "pillow>=10"]
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8"]
 # InsightFace code is MIT; its pretrained model packs are for non-commercial research only.
-insightface = ["insightface>=0.7.3", "onnxruntime>=1.17", "opencv-python-headless>=4.8"]
+insightface = [
+    "insightface>=0.7.3",
+    "onnxruntime>=1.17",
+    "opencv-python-headless>=4.8",
+    "scikit-image>=0.22",  # example portrait for the defect figure
+]
 dev = [
     "fvbench[plot]",
     "pytest>=8",
@@ -80,7 +85,7 @@ warn_unreachable = true
 files = ["src", "tests", "examples", "experiments"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "insightface.*"]
+module = ["sklearn.*", "insightface.*", "skimage.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest

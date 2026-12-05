@@ -1,0 +1,537 @@
+{
+  "engine": "insightface-buffalo_l",
+  "dataset": "LFW View 2; image_b of every pair degraded, image_a clean",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 0
+  },
+  "conditions": [
+    {
+      "condition": "baseline",
+      "family": "baseline",
+      "level": 0,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.00468384074941452
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.0
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0030060120240480437,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.002999999999999948,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.672811627887313,
+      "mean_impostor_similarity": 0.004142370929051775
+    },
+    {
+      "condition": "rotation 10 deg",
+      "family": "rotation",
+      "level": 10.0,
+      "probe_images_without_face": 9,
+      "pairs_scored": 5982,
+      "pairs_failed": 18,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013381955017825146,
+        0.00467758102238558
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        -0.0003345600535296085,
+        4.918356951373864e-06
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5982,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.003007016371533555,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.002999999999999977,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 7,
+      "mean_genuine_similarity": 0.6723854830513875,
+      "mean_impostor_similarity": 0.004056417184780423
+    },
+    {
+      "condition": "rotation 20 deg",
+      "family": "rotation",
+      "level": 20.0,
+      "probe_images_without_face": 9,
+      "pairs_scored": 5982,
+      "pairs_failed": 18,
+      "eer": 0.0030100334448160534,
+      "eer_ci95": [
+        0.0013377926421404682,
+        0.0050133689839572115
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.000669120107059217
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5981,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0030080213903743713,
+        "frr": 0.0030100334448160534,
+        "far_counting_failures_as_rejections": 0.0030000000000000395,
+        "frr_counting_failures_as_rejections": 0.006333333333333333
+      },
+      "failed_genuine_pairs": 10,
+      "failed_impostor_pairs": 8,
+      "mean_genuine_similarity": 0.67202463238323,
+      "mean_impostor_similarity": 0.004210050233425787
+    },
+    {
+      "condition": "rotation 30 deg",
+      "family": "rotation",
+      "level": 30.0,
+      "probe_images_without_face": 14,
+      "pairs_scored": 5973,
+      "pairs_failed": 27,
+      "eer": 0.0030170968823332216,
+      "eer_ci95": [
+        0.0013409319477036541,
+        0.004693261816962789
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        -0.0003306317153254487,
+        0.0003427694682148664
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5970,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0026755852842809125,
+        "frr": 0.0030170968823332216,
+        "far_counting_failures_as_rejections": 0.0026666666666666427,
+        "frr_counting_failures_as_rejections": 0.008666666666666666
+      },
+      "failed_genuine_pairs": 17,
+      "failed_impostor_pairs": 10,
+      "mean_genuine_similarity": 0.6703561148032091,
+      "mean_impostor_similarity": 0.003990249760692739
+    },
+    {
+      "condition": "resolution 75%",
+      "family": "resolution",
+      "level": 0.75,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.00468384074941452
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.000669120107059217
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0030060120240480437,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.002999999999999948,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.6719758836535407,
+      "mean_impostor_similarity": 0.004106391643905897
+    },
+    {
+      "condition": "resolution 50%",
+      "family": "resolution",
+      "level": 0.5,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.005018400802944129
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.0006747072823018964
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0030060120240480437,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.002999999999999948,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.6670040082130267,
+      "mean_impostor_similarity": 0.004097571138841973
+    },
+    {
+      "condition": "resolution 25%",
+      "family": "resolution",
+      "level": 0.25,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.0026764804282368685,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.004349280695884911
+      ],
+      "eer_change_vs_baseline": -0.0003345600535296085,
+      "eer_change_ci95": [
+        -0.0010070464336725169,
+        0.0010036801605888257
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0013360053440213404,
+        "frr": 0.0036801605888256944,
+        "far_counting_failures_as_rejections": 0.0013333333333332977,
+        "frr_counting_failures_as_rejections": 0.007333333333333333
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.599885470810565,
+      "mean_impostor_similarity": 0.0036712249801118912
+    },
+    {
+      "condition": "overexposure x1.3",
+      "family": "overexposure",
+      "level": 1.3,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.00501002004008011
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.0006691201070592174
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0036740146960587694,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.003666666666666652,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.6660508024894672,
+      "mean_impostor_similarity": 0.004180806204795132
+    },
+    {
+      "condition": "overexposure x1.6",
+      "family": "overexposure",
+      "level": 1.6,
+      "probe_images_without_face": 11,
+      "pairs_scored": 5979,
+      "pairs_failed": 21,
+      "eer": 0.0030080213903743713,
+      "eer_ci95": [
+        0.0013391362571141614,
+        0.0050217609641781055
+      ],
+      "eer_change_vs_baseline": -5.035188132491812e-06,
+      "eer_change_ci95": [
+        -0.0006695681285570809,
+        0.0006695681285570805
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5979,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0030080213903743713,
+        "frr": 0.003013056578506863,
+        "far_counting_failures_as_rejections": 0.0030000000000000395,
+        "frr_counting_failures_as_rejections": 0.007333333333333333
+      },
+      "failed_genuine_pairs": 13,
+      "failed_impostor_pairs": 8,
+      "mean_genuine_similarity": 0.6418967568727697,
+      "mean_impostor_similarity": 0.004089205003937787
+    },
+    {
+      "condition": "overexposure x2",
+      "family": "overexposure",
+      "level": 2.0,
+      "probe_images_without_face": 27,
+      "pairs_scored": 5961,
+      "pairs_failed": 39,
+      "eer": 0.00436388049681101,
+      "eer_ci95": [
+        0.002685464921114468,
+        0.0067069081153587895
+      ],
+      "eer_change_vs_baseline": 0.001342732460557234,
+      "eer_change_ci95": [
+        0.0003356831151393085,
+        0.0030211480362537764
+      ],
+      "eer_change_significant": true,
+      "pairs_in_paired_comparison": 5961,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0023474178403756207,
+        "frr": 0.005706612957368244,
+        "far_counting_failures_as_rejections": 0.002333333333333367,
+        "frr_counting_failures_as_rejections": 0.012666666666666666
+      },
+      "failed_genuine_pairs": 21,
+      "failed_impostor_pairs": 18,
+      "mean_genuine_similarity": 0.5915472349591053,
+      "mean_impostor_similarity": 0.0036644512091372062
+    },
+    {
+      "condition": "noise sigma 10",
+      "family": "noise",
+      "level": 10.0,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5981,
+      "pairs_failed": 19,
+      "eer": 0.002678272514228323,
+      "eer_ci95": [
+        0.0013391362571141614,
+        0.004686976899899564
+      ],
+      "eer_change_vs_baseline": -0.00033489618218352337,
+      "eer_change_ci95": [
+        -0.0006697923643670463,
+        0.0003350304091102505
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5980,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.002672010688042792,
+        "frr": 0.003013056578506863,
+        "far_counting_failures_as_rejections": 0.0026666666666667065,
+        "frr_counting_failures_as_rejections": 0.007333333333333333
+      },
+      "failed_genuine_pairs": 13,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.653975542777989,
+      "mean_impostor_similarity": 0.004673972502019143
+    },
+    {
+      "condition": "noise sigma 25",
+      "family": "noise",
+      "level": 25.0,
+      "probe_images_without_face": 211,
+      "pairs_scored": 5695,
+      "pairs_failed": 305,
+      "eer": 0.0048951048951048955,
+      "eer_ci95": [
+        0.002821869488536133,
+        0.007692307692307693
+      ],
+      "eer_change_vs_baseline": 0.0017488632388947185,
+      "eer_change_ci95": [
+        0.0003377804427121951,
+        0.0038474991255683807
+      ],
+      "eer_change_significant": true,
+      "pairs_in_paired_comparison": 5694,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0031746031746031633,
+        "frr": 0.0048951048951048955,
+        "far_counting_failures_as_rejections": 0.0029999999999999892,
+        "frr_counting_failures_as_rejections": 0.051333333333333335
+      },
+      "failed_genuine_pairs": 140,
+      "failed_impostor_pairs": 165,
+      "mean_genuine_similarity": 0.5961451757079553,
+      "mean_impostor_similarity": 0.004816687023129721
+    },
+    {
+      "condition": "jpeg q30",
+      "family": "jpeg",
+      "level": 30,
+      "probe_images_without_face": 7,
+      "pairs_scored": 5984,
+      "pairs_failed": 16,
+      "eer": 0.0030100334448160534,
+      "eer_ci95": [
+        0.001003344481605351,
+        0.005016722408026756
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        0.0,
+        0.0010036801605888257
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.002672010688042792,
+        "frr": 0.0030100334448160534,
+        "far_counting_failures_as_rejections": 0.0026666666666667065,
+        "frr_counting_failures_as_rejections": 0.006333333333333333
+      },
+      "failed_genuine_pairs": 10,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.6520392033510721,
+      "mean_impostor_similarity": 0.0048902913449072475
+    },
+    {
+      "condition": "jpeg q10",
+      "family": "jpeg",
+      "level": 10,
+      "probe_images_without_face": 14,
+      "pairs_scored": 5973,
+      "pairs_failed": 27,
+      "eer": 0.0033500837520938024,
+      "eer_ci95": [
+        0.0016750418760469012,
+        0.005025125628140704
+      ],
+      "eer_change_vs_baseline": 0.0003351206434316356,
+      "eer_change_ci95": [
+        -0.0003351206434316356,
+        0.0013404825737265416
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5972,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0033467202141901353,
+        "frr": 0.0033500837520938024,
+        "far_counting_failures_as_rejections": 0.0033333333333333747,
+        "frr_counting_failures_as_rejections": 0.008333333333333333
+      },
+      "failed_genuine_pairs": 15,
+      "failed_impostor_pairs": 12,
+      "mean_genuine_similarity": 0.5741818531942371,
+      "mean_impostor_similarity": 0.005072712247922761
+    },
+    {
+      "condition": "motion blur 5px",
+      "family": "motion blur",
+      "level": 5,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0013382402141184342,
+        0.00468384074941452
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        -0.00032842812870079006,
+        0.0006691201070592166
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.002338009352037429,
+        "frr": 0.003011040481766477,
+        "far_counting_failures_as_rejections": 0.002333333333333354,
+        "frr_counting_failures_as_rejections": 0.006666666666666667
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.6533749860327269,
+      "mean_impostor_similarity": 0.004527527642215303
+    },
+    {
+      "condition": "motion blur 9px",
+      "family": "motion blur",
+      "level": 9,
+      "probe_images_without_face": 8,
+      "pairs_scored": 5983,
+      "pairs_failed": 17,
+      "eer": 0.003011040481766477,
+      "eer_ci95": [
+        0.0016700066800267033,
+        0.00468384074941452
+      ],
+      "eer_change_vs_baseline": 0.0,
+      "eer_change_ci95": [
+        -0.0006691201070592172,
+        0.001003680160588826
+      ],
+      "eer_change_significant": false,
+      "pairs_in_paired_comparison": 5983,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.002004008016032066,
+        "frr": 0.0033456005352960855,
+        "far_counting_failures_as_rejections": 0.002000000000000002,
+        "frr_counting_failures_as_rejections": 0.007
+      },
+      "failed_genuine_pairs": 11,
+      "failed_impostor_pairs": 6,
+      "mean_genuine_similarity": 0.5674446838764615,
+      "mean_impostor_similarity": 0.004787686617561107
+    },
+    {
+      "condition": "motion blur 15px",
+      "family": "motion blur",
+      "level": 15,
+      "probe_images_without_face": 12,
+      "pairs_scored": 5975,
+      "pairs_failed": 25,
+      "eer": 0.011394101876675604,
+      "eer_ci95": [
+        0.008684876680981241,
+        0.014075067024128687
+      ],
+      "eer_change_vs_baseline": 0.008380824673147838,
+      "eer_change_ci95": [
+        0.005373344303779603,
+        0.011075283622686168
+      ],
+      "eer_change_significant": true,
+      "pairs_in_paired_comparison": 5974,
+      "at_baseline_threshold": {
+        "threshold": 0.18220437198666908,
+        "far": 0.0023403543965229145,
+        "frr": 0.024463806970509382,
+        "far_counting_failures_as_rejections": 0.0023333333333333457,
+        "frr_counting_failures_as_rejections": 0.029666666666666668
+      },
+      "failed_genuine_pairs": 16,
+      "failed_impostor_pairs": 9,
+      "mean_genuine_similarity": 0.4002104322820903,
+      "mean_impostor_similarity": 0.004534500456060285
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # fvbench: face verification benchmark
 
+**English** | [Русский](README.ru.md)
+
 [![CI](https://github.com/marrxse/face-verification-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/marrxse/face-verification-benchmark/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -12,8 +14,8 @@ erode accuracy.
 The goal is an engine-agnostic benchmark: open models (ArcFace, FaceNet) and vendor REST APIs
 behind one interface, evaluated on public datasets so that every published number can be reproduced.
 
-> **Status:** active development. Metrics, plots, the ArcFace engine and the LFW protocol
-> are done and fully tested; more engines, datasets and experiments follow
+> **Status:** active development. Metrics, plots, the ArcFace engine, the LFW protocol and
+> the robustness experiment are done and fully tested; more engines, datasets and experiments follow
 > (see the [roadmap](#roadmap)).
 
 **First result:** ArcFace (`buffalo_l`) reaches **99.82 % ± 0.19** 10-fold accuracy on LFW
@@ -85,6 +87,69 @@ python experiments/lfw_verification.py
 ```
 
 Per-pair scores are in [`scores.csv`](results/lfw_insightface-buffalo_l/scores.csv).
+
+## Results: robustness to image defects
+
+Experiment 3 asks which camera defects actually hurt recognition. The second photo of every
+LFW pair is degraded while the first stays clean, like a live capture compared with an
+enrolment photo. Genuine and impostor pairs are degraded alike, so the experiment measures
+changes in *discrimination*, not just lower similarity. Sixteen defect conditions are tested
+(examples below on a public-domain NASA portrait), each on all 6000 pairs.
+
+The key statistical tool is a **paired bootstrap**: every condition is compared with the
+clean baseline on the *same* pairs, which gives an interval for the *change* in EER. A
+change counts as real only if that interval excludes zero.
+
+![EER change per defect and error rates at a fixed threshold](docs/img/lfw_robustness_insightface-buffalo_l.png)
+
+| Condition | EER | EER change, 95 % CI | Probe images without a face | FRR at clean threshold, incl. lost pairs |
+|-----------|-----|---------------------|-----------------------------|------------------------------------------|
+| Clean baseline | 0.30 % | | 8 of 4576 | 0.67 % |
+| Motion blur 15 px | 1.14 % | **+0.84 pp** (+0.54 to +1.11) | 12 | 2.97 % |
+| Noise sigma 25 | 0.49 % | **+0.18 pp** (+0.03 to +0.39) | **211** | **5.13 %** |
+| Overexposure x2 | 0.44 % | **+0.13 pp** (+0.03 to +0.30) | 27 | 1.27 % |
+| JPEG quality 10 | 0.34 % | +0.03 pp (-0.03 to +0.13) | 14 | 0.83 % |
+| Resolution 25 % | 0.27 % | -0.03 pp (-0.10 to +0.10) | 8 | 0.73 % |
+| Rotation 30 deg | 0.30 % | 0.00 pp (-0.03 to +0.03) | 14 | 0.87 % |
+
+All 17 conditions are in [`table.csv`](results/lfw_robustness_insightface-buffalo_l/table.csv)
+and [`summary.json`](results/lfw_robustness_insightface-buffalo_l/summary.json).
+
+What the numbers say:
+
+- **Only 3 of 16 defects make a measurable difference.** Strong motion blur, strong noise and
+  double overexposure raise the EER; for the other thirteen the interval includes zero, so
+  any change is within sampling noise on 6000 pairs.
+- **Strong noise hurts mostly through the detector.** At sigma 25 the face is lost in 211
+  probe images instead of 8, so 305 pairs fail (288 more than on clean images). On the
+  remaining pairs EER rises by only 0.18 pp, but a deployed system rejects those people: at
+  the clean threshold the FRR including lost pairs grows from 0.67 % to 5.13 %, almost eight
+  times. Reporting EER alone would hide the main failure.
+- **Lower similarity is not worse recognition.** JPEG at quality 10 lowers the mean genuine
+  similarity from 0.673 to 0.574, and 25 % resolution to 0.600, yet neither changes the EER
+  measurably: impostor similarity stays near zero (0.004 to 0.005), so the gap between the
+  classes stays wide.
+- **Defects make the system reject, not accept.** At the clean-data threshold the FAR never
+  exceeds 0.37 %, while FRR rises (2.45 % on scored pairs for 15 px blur). For access control
+  this means more inconvenience rather than more intruders; a watchlist would miss more targets.
+- **In-plane rotation up to 30 deg is harmless**, most likely because faces are aligned by
+  landmarks before embedding, apart from a few more detection failures (14 images instead of
+  8). Turning the head away from the camera is a different defect and needs profile-face
+  data.
+
+Limits: one model and one dataset; synthetic defects applied to a single side of each pair;
+with about 3000 pairs per class the EER moves in steps of 0.033 pp; detection failures are
+excluded from EER and reported separately.
+
+![The 16 defect conditions on a public-domain NASA portrait](docs/img/degradation_examples.png)
+
+Reproduce (about 4 hours on a laptop CPU; progress is checkpointed every 500 images, so the
+run can be stopped and resumed):
+
+```bash
+python experiments/lfw_verification.py   # clean embeddings, needed first
+python experiments/lfw_robustness.py
+```
 
 ## Installation
 
@@ -169,6 +234,8 @@ fig.savefig("evaluation.png", dpi=150)
 | `datasets.lfw` | Checksum-verified LFW download and the View 2 pair protocol |
 | `experiments.verification` | Embed images once, score pairs, report failures to acquire |
 | `protocols.kfold_accuracy` | LFW-style 10-fold accuracy with thresholds tuned on held-out folds |
+| `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
+| `paired_bootstrap_difference` | Interval for the change in any metric between two conditions on the same pairs |
 
 ## Roadmap
 
@@ -182,7 +249,8 @@ fig.savefig("evaluation.png", dpi=150)
 - [ ] CFP-FP protocol (frontal vs profile)
 - [x] Experiment 1: verification accuracy on LFW with confidence intervals
 - [ ] Experiment 2: false alarms vs gallery size, empirical vs theoretical
-- [ ] Experiment 3: robustness to defects (rotation, resolution, glare, noise, JPEG, blur, head pose)
+- [x] Experiment 3: robustness to 16 image defects with paired confidence intervals
+- [ ] Head pose (yaw and pitch) via a profile-face dataset
 - [ ] Command-line interface and YAML experiment configs
 - [ ] Results report: threshold choice for access control, watchlist screening and targeted search
 - [ ] Docker image for one-command reproduction
