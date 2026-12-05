@@ -8,6 +8,7 @@ import pytest
 from fvbench.metrics import ScoreSet, roc_auc
 from fvbench.statistics import (
     bootstrap_ci,
+    cluster_bootstrap_proportion,
     expected_identification_far,
     paired_bootstrap_difference,
 )
@@ -135,3 +136,61 @@ class TestPairedBootstrapDifference:
     def test_rejects_invalid_parameters(self, kwargs: dict[str, float], message: str) -> None:
         with pytest.raises(ValueError, match=message):
             paired_bootstrap_difference(self.labels, self.clean, self.clean, roc_auc, **kwargs)  # type: ignore[arg-type]
+
+
+class TestClusterBootstrapProportion:
+    def test_estimate_is_total_events_over_total_trials(self) -> None:
+        ci = cluster_bootstrap_proportion([1, 0, 3], [2, 4, 4], seed=0)
+
+        assert ci.estimate == pytest.approx(4 / 10)
+
+    def test_single_trial_clusters_behave_like_a_binomial(self) -> None:
+        events = np.r_[np.ones(100, dtype=int), np.zeros(900, dtype=int)]
+
+        ci = cluster_bootstrap_proportion(events, np.ones(1000, dtype=int), seed=0)
+
+        # binomial 95 % interval for 100 / 1000 is about [0.081, 0.119]
+        assert ci.low == pytest.approx(0.081, abs=0.006)
+        assert ci.high == pytest.approx(0.119, abs=0.006)
+
+    def test_events_concentrated_in_few_people_widen_the_interval(self) -> None:
+        trials = np.full(100, 10)
+        spread = np.full(100, 1)  # 100 events, one per person
+        concentrated = np.r_[np.full(10, 10), np.zeros(90, dtype=int)]  # 100 events, 10 people
+
+        narrow = cluster_bootstrap_proportion(spread, trials, seed=0)
+        wide = cluster_bootstrap_proportion(concentrated, trials, seed=0)
+
+        assert narrow.estimate == wide.estimate
+        assert wide.high - wide.low > 2 * (narrow.high - narrow.low)
+
+    def test_is_reproducible_with_seed(self) -> None:
+        events, trials = [1, 2, 0, 5], [3, 4, 2, 6]
+
+        assert cluster_bootstrap_proportion(events, trials, seed=3) == (
+            cluster_bootstrap_proportion(events, trials, seed=3)
+        )
+
+    @pytest.mark.parametrize(
+        ("events", "trials", "message"),
+        [
+            ([1], [1, 2], "same length"),
+            ([], [], "at least one"),
+            ([1, 0], [1, 0], "at least one trial"),
+            ([3], [2], "between 0 and"),
+            ([-1], [2], "between 0 and"),
+        ],
+    )
+    def test_rejects_impossible_counts(
+        self, events: list[int], trials: list[int], message: str
+    ) -> None:
+        with pytest.raises(ValueError, match=message):
+            cluster_bootstrap_proportion(events, trials)
+
+    @pytest.mark.parametrize(
+        ("kwargs", "message"),
+        [({"n_resamples": 0}, "n_resamples"), ({"confidence": 1.0}, "confidence")],
+    )
+    def test_rejects_invalid_parameters(self, kwargs: dict[str, float], message: str) -> None:
+        with pytest.raises(ValueError, match=message):
+            cluster_bootstrap_proportion([1], [2], **kwargs)  # type: ignore[arg-type]

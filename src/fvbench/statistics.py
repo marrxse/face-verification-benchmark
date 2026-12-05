@@ -14,6 +14,7 @@ __all__ = [
     "ConfidenceInterval",
     "bootstrap_ci",
     "expected_identification_far",
+    "cluster_bootstrap_proportion",
     "paired_bootstrap_difference",
 ]
 
@@ -184,6 +185,64 @@ def paired_bootstrap_difference(
     everything = np.arange(labels.size)
     return ConfidenceInterval(
         estimate=float(difference(everything)),
+        low=float(low),
+        high=float(high),
+        confidence=confidence,
+    )
+
+
+def cluster_bootstrap_proportion(
+    events: npt.ArrayLike,
+    trials: npt.ArrayLike,
+    *,
+    n_resamples: int = 1000,
+    confidence: float = 0.95,
+    seed: int | None = None,
+) -> ConfidenceInterval:
+    """Confidence interval for a proportion when trials come in clusters, e.g. per person.
+
+    When the same person is searched many times, their trials are not
+    independent: a person who resembles someone enrolled raises alarms again
+    and again. Resampling *people* (clusters) with replacement, and then
+    dividing their pooled events by their pooled trials, keeps that
+    dependence and gives an honest interval. With one trial per cluster it
+    reduces to the ordinary bootstrap of a binomial proportion. With no
+    events at all the interval collapses to zero, which signals too little
+    data rather than certainty.
+
+    Args:
+        events: Number of events (e.g. false alarms) for each cluster.
+        trials: Number of trials (e.g. searches) for each cluster, at least 1.
+        n_resamples: Number of bootstrap resamples.
+        confidence: Coverage of the interval, strictly between 0 and 1.
+        seed: Seed for reproducible results.
+
+    Raises:
+        ValueError: If counts are misaligned, empty or impossible, or the
+            parameters are out of range.
+    """
+    hits = np.asarray(events, dtype=np.int64)
+    counts = np.asarray(trials, dtype=np.int64)
+    if hits.shape != counts.shape or hits.ndim != 1:
+        raise ValueError("events and trials must be 1-D and of the same length")
+    if hits.size == 0:
+        raise ValueError("need at least one cluster")
+    if np.any(counts < 1):
+        raise ValueError("every cluster needs at least one trial")
+    if np.any((hits < 0) | (hits > counts)):
+        raise ValueError("events must be between 0 and the number of trials")
+    if n_resamples < 1:
+        raise ValueError(f"n_resamples must be at least 1, got {n_resamples}")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError(f"confidence must be strictly between 0 and 1, got {confidence}")
+
+    rng = np.random.default_rng(seed)
+    picks = rng.multinomial(hits.size, np.full(hits.size, 1 / hits.size), size=n_resamples)
+    resampled = (picks @ hits).astype(np.float64) / (picks @ counts)
+    tail = (1 - confidence) / 2
+    low, high = np.quantile(resampled, [tail, 1 - tail])
+    return ConfidenceInterval(
+        estimate=int(hits.sum()) / int(counts.sum()),
         low=float(low),
         high=float(high),
         confidence=confidence,
