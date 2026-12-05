@@ -14,9 +14,9 @@ erode accuracy.
 The goal is an engine-agnostic benchmark: open models (ArcFace, FaceNet) and vendor REST APIs
 behind one interface, evaluated on public datasets so that every published number can be reproduced.
 
-> **Status:** active development. Metrics, plots, the ArcFace engine, the LFW protocol and
-> the robustness experiment are done and fully tested; more engines, datasets and experiments follow
-> (see the [roadmap](#roadmap)).
+> **Status:** active development. Metrics, plots, the ArcFace engine, the LFW protocol,
+> the gallery-size and robustness experiments are done and fully tested; more engines,
+> datasets and experiments follow (see the [roadmap](#roadmap)).
 
 **First result:** ArcFace (`buffalo_l`) reaches **99.82 % ± 0.19** 10-fold accuracy on LFW
 (5983 of 6000 pairs; 17 excluded because no face was detected), consistent with the
@@ -87,6 +87,81 @@ python experiments/lfw_verification.py
 ```
 
 Per-pair scores are in [`scores.csv`](results/lfw_insightface-buffalo_l/scores.csv).
+
+## Results: false alarms vs gallery size
+
+Experiment 2 moves from 1:1 verification to a **1:N watchlist search**: a probe photo is
+compared with everyone enrolled, and an alarm is raised if the best score reaches the
+threshold. The question is how fast false alarms grow with the gallery, and whether the
+textbook model `FPIR = 1 - (1 - FMR)^N` predicts it.
+
+The experiment uses every LFW photo (13 233 photos of 5 749 people; 18 photos without a
+detected face). In each of 100 random draws, 1000 people are kept out of the gallery and
+search it with one photo each; any alarm they raise is a false positive (FPIR). The rest
+form galleries of 1 to 3000 people, one enrolment photo each, and enrolled people with a
+second photo search for themselves (FNIR, missed matches). FMR is measured on the same
+300 million non-mated comparisons, so the only thing the model can get wrong is its
+independence assumption.
+
+![FPIR against gallery size, the threshold needed for FPIR 1 % and its cost](docs/img/lfw_gallery_size_insightface-buffalo_l.png)
+
+FPIR (false alarms per search by a person who is not enrolled), measured with a 95 %
+bootstrap interval over draws, and the model:
+
+| Threshold | 1:1 FMR | N = 100 | N = 1000 | N = 3000 |
+|-----------|---------|---------|----------|----------|
+| 0.182 (1:1 EER) | 2.1e-3 | 19.1 % (model 19.2 %) | **84.7 %** (model 88.1 %) | **99.1 %** (model 99.8 %) |
+| 0.25 | 1.2e-4 | 1.18 % (1.20 %) | 11.1 % (11.4 %) | 29.1 % (30.4 %) |
+| 0.30 | 1.6e-5 | 0.18 % (0.16 %) | 1.53 % (1.54 %) | 4.53 % (4.56 %) |
+| 0.35 | 3.6e-6 | 0.035 % (0.036 %) | 0.36 % (0.36 %) | 1.06 % (1.07 %) |
+
+The threshold that keeps FPIR at 1 %, and what it costs in missed matches:
+
+| Gallery size N | 1 | 10 | 100 | 1000 | 3000 |
+|----------------|---|----|-----|------|------|
+| Threshold | 0.143 | 0.200 | 0.254 | 0.310 | 0.356 |
+| FNIR, 95 % Wilson interval | | | 0.56 % (0.35 to 0.91) | 0.78 % (0.68 to 0.88) | 1.06 % (0.99 to 1.13) |
+
+All cells are in [`table.csv`](results/lfw_gallery_size_insightface-buffalo_l/table.csv)
+and [`summary.json`](results/lfw_gallery_size_insightface-buffalo_l/summary.json).
+
+What the numbers say:
+
+- **A good 1:1 threshold is useless for search.** At the EER threshold from Experiment 1
+  (0.182, FMR 0.2 %), 85 % of searches by people who are not enrolled raise a false alarm
+  in a gallery of 1000, and 99 % in a gallery of 3000.
+- **The threshold must grow with the gallery.** To hold FPIR at 1 % it rises from 0.143 for
+  a single enrolled person to 0.310 for 1000 people, which is the same as cutting the 1:1
+  FMR budget to about 1 % / N. The price is modest for this model: missed matches rise
+  only to about 1 % at N = 3000.
+- **The independence model works, and errs on the safe side.** In 23 of 30 cells the model
+  lies inside the measured interval, and 6 of the 7 misses are overestimates, mostly where
+  alarms are frequent (e.g. 88.1 % predicted vs 84.7 % measured at N = 1000 and the EER
+  threshold). This is expected when some people resemble many others: averaging the FMR
+  over probes and then applying the formula overstates FPIR (Jensen's inequality). For
+  planning a deployment the formula is therefore a usable upper bound.
+- **At strict thresholds, most false alarms are label errors in LFW.** Sanity check: 44 pairs
+  of *different* identities in LFW match with a score of 0.5 or more, far above the impostor
+  tail. Among them, at least 17 are one person filed under two spellings of a name (Joseph
+  and Sepp Blatter, Hasan Wirayuda and Hassan Wirajuda), 2 are byte-identical files under two
+  names and 4 are twins or sisters. At threshold 0.35 and N = 3000 these scores account for
+  62 % of all false alarms (15 % at 0.30, 2 % at 0.25), and they make the per-draw threshold
+  for FPIR 1 % at N = 3000 range up to 0.59. Results at very low error rates therefore
+  measure the dataset as much as the model.
+
+Limits: one model and one public celebrity dataset; one enrolment photo per person;
+galleries up to 3000 people (larger watchlists can be extrapolated with the model, which
+the data supports as an upper bound); the 100 draws reuse the same 5 747 people, so the
+intervals are approximate; FNIR is left out for galleries under 30 people, where fewer
+than 300 mated searches exist; LFW labels are kept as published, and their errors are quantified rather than fixed.
+
+Reproduce (embedding all 13 233 photos takes about an hour on a laptop CPU, or 25 minutes
+if Experiment 1 has been run, since its embeddings are reused; the analysis takes 20 s):
+
+```bash
+python experiments/lfw_verification.py   # optional: reuses its embeddings
+python experiments/lfw_gallery_size.py
+```
 
 ## Results: robustness to image defects
 
@@ -213,6 +288,8 @@ fig.savefig("evaluation.png", dpi=150)
 | FAR | Share of impostor comparisons accepted (FMR in ISO/IEC 19795-1) |
 | FRR | Share of genuine comparisons rejected (FNMR in ISO/IEC 19795-1) |
 | EER | Error rate at the threshold where FAR equals FRR, interpolated between operating points |
+| FPIR | 1:N search: share of searches by non-enrolled people that raise a false alarm |
+| FNIR | 1:N search: share of searches by enrolled people not returned first at or above the threshold |
 
 ## What is implemented
 
@@ -236,6 +313,8 @@ fig.savefig("evaluation.png", dpi=150)
 | `protocols.kfold_accuracy` | LFW-style 10-fold accuracy with thresholds tuned on held-out folds |
 | `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
 | `paired_bootstrap_difference` | Interval for the change in any metric between two conditions on the same pairs |
+| `wilson_interval` | Confidence interval for a proportion, e.g. FNIR, that stays inside [0, 1] |
+| `identification` | Open-set 1:N search: FPIR, FNIR, best score for every gallery size, threshold for a target rate |
 
 ## Roadmap
 
@@ -248,7 +327,7 @@ fig.savefig("evaluation.png", dpi=150)
 - [x] LFW download and View 2 protocol
 - [ ] CFP-FP protocol (frontal vs profile)
 - [x] Experiment 1: verification accuracy on LFW with confidence intervals
-- [ ] Experiment 2: false alarms vs gallery size, empirical vs theoretical
+- [x] Experiment 2: false alarms vs gallery size, empirical vs theoretical
 - [x] Experiment 3: robustness to 16 image defects with paired confidence intervals
 - [ ] Head pose (yaw and pitch) via a profile-face dataset
 - [ ] Command-line interface and YAML experiment configs
