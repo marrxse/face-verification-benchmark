@@ -236,8 +236,8 @@ python experiments/lfw_robustness.py
 
 All three experiments also run on a second, independent engine: **SFace** with the
 **YuNet** detector from the OpenCV model zoo. It is a lightweight MobileFaceNet-sized
-model (128-D embeddings) that needs nothing but OpenCV, under permissive licences (MIT and
-Apache 2.0). Any experiment takes `--engine opencv-sface`, and a comparison script puts
+model (128-D embeddings) that needs nothing but OpenCV; its weights are under permissive
+licences (MIT and Apache 2.0). Any experiment takes `--engine opencv-sface`, and a comparison script puts
 the two engines side by side; 1:1 differences are measured on the 5983 pairs both engines
 could score, with a paired bootstrap.
 
@@ -245,7 +245,7 @@ could score, with a paired bootstrap.
 
 | | ArcFace (`buffalo_l`) | SFace (OpenCV) | SFace minus ArcFace, 95 % paired CI |
 |---|---|---|---|
-| LFW 10-fold accuracy | 99.82 % ± 0.19 | 99.35 % ± 0.37 (model zoo lists 99.40 %) | |
+| LFW 10-fold accuracy | 99.82 % ± 0.19 | 99.35 % ± 0.37 ([model zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) lists 99.40 %) | |
 | EER, common pairs | 0.30 % | 0.80 % | **+0.50 pp** (+0.27 to +0.74) |
 | FRR at FAR 0.1 %, common pairs | 0.30 % | 1.51 % | **+1.20 pp** (+0.57 to +2.28) |
 | Photos without a detected face (of 7701) | 11 | **0** | |
@@ -254,7 +254,7 @@ could score, with a paired bootstrap.
 | Missed matches at FPIR 1 %, N = 3000 | 1.06 % | **8.03 %** | |
 | Defects that significantly raise EER | 3 of 16 | **9 of 16** | |
 | Worst defect | blur 15 px: EER 1.14 % | rotation 30 deg: EER 8.27 % | |
-| Embedding speed on this laptop's CPU (detection included) | about 4 photos/s | about 80 photos/s | |
+| Embedding speed on this laptop's CPU, rough, from run logs | about 4 photos/s | about 80 photos/s | |
 
 All numbers are in [`engine_comparison/summary.json`](results/engine_comparison/summary.json)
 and in each engine's own result folders.
@@ -264,23 +264,34 @@ What the comparison says:
 - **A small gap in 1:1 becomes a large gap in 1:N.** On LFW the two engines differ by
   half a percentage point of EER. In a 1000-person watchlist with false alarms held at 1 %,
   SFace misses 5.1 % of enrolled people against 0.8 % for ArcFace, more than six times as
-  many, and the gap widens with the gallery (four times at N = 100, seven at N = 3000). A 1:1 benchmark alone would badly understate the
+  many, and the gap widens with the gallery (four times at N = 100, nearly eight at N = 3000). A 1:1 benchmark alone would badly understate the
   difference for a search product.
 - **The lighter model is far less robust.** Nine of the sixteen defects significantly
   raise SFace's EER, against three for ArcFace. A 30-degree in-plane tilt, harmless for
   ArcFace, raises SFace's EER from 0.80 % to 8.27 %, and at the clean threshold it
-  rejects 18.8 % of genuine pairs. A spot check shows the alignment itself works (the
-  crops come out upright), so the drop most likely comes from less precise landmarks on
-  tilted faces and a model more sensitive to the remaining misalignment.
-- **A better detector does not mean a better system.** YuNet finds a face in every LFW
-  photo and loses far fewer probes to strong noise (47 against 211), yet the SFace
-  pipeline still ends up worse under that defect (EER 4.57 % against 0.49 %).
+  rejects 18.8 % of genuine pairs.
+- **The tilt problem is the detector's landmarks, not the recogniser.** A diagnostic on
+  300 LFW photos embeds each tilted photo twice: aligned by YuNet's own landmarks, and by
+  the clean photo's landmarks rotated exactly. With exact landmarks the embedding stays at
+  cosine 0.997 to 0.998 of the clean one at every angle, so SFace itself copes with tilt.
+  YuNet's landmarks drift by 4, 7 and 11 px on average at 10, 20 and 30 degrees, and the
+  cosine with its own landmarks falls to 0.92, 0.79 and 0.59. The fix would be a better
+  landmark detector, not a different recogniser
+  ([`sface_rotation_diagnostic.json`](results/engine_comparison/sface_rotation_diagnostic.json)).
+- **Finding the face is not the same as describing it well.** YuNet finds a face in every
+  clean LFW photo, and under strong noise (sigma 25) it loses far fewer probes than
+  ArcFace's detector (47 against 211), yet the SFace pipeline still ends up worse under
+  that defect (EER 4.57 % against 0.49 %). Under double overexposure YuNet loses slightly
+  more (34 against 27).
 - **The trade-off is speed.** SFace embeds photos about 20 times faster on the same CPU.
   For a phone or a door camera with a small gallery and controlled capture it may be
   enough; for a large watchlist or uncontrolled cameras the numbers above favour ArcFace.
 
-Limits: one run per engine on one dataset; speeds are rough figures from the experiment
-logs on one laptop CPU (both engines use several threads), not a controlled benchmark;
+Limits: one run per engine on one dataset; per-defect EERs exclude pairs lost to the
+detector, so the two engines are scored on slightly different pairs there (the FRR
+counting lost pairs is in each `summary.json`); rotated photos get black corners, which may
+affect the two detectors differently; speeds are rough figures from the experiment logs on
+one laptop CPU (both engines use several threads), not a controlled benchmark;
 the fixed thresholds in Experiment 2's tables were chosen for ArcFace, so the engines are
 compared at the threshold each needs for FPIR 1 % instead.
 
@@ -291,6 +302,7 @@ python experiments/lfw_verification.py --engine opencv-sface
 python experiments/lfw_gallery_size.py --engine opencv-sface
 python experiments/lfw_robustness.py --engine opencv-sface
 python experiments/compare_engines.py
+python experiments/sface_rotation_diagnostic.py
 ```
 
 ## Installation

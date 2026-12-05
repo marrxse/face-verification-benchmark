@@ -53,7 +53,7 @@ from fvbench import expected_identification_far
 from fvbench.datasets.lfw import prepare_lfw
 from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding
-from fvbench.engines.registry import ENGINE_NAMES, create_engine, engine_label
+from fvbench.engines.registry import DEFAULT_ENGINE, ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import embed_images, load_embeddings, save_embeddings
 from fvbench.identification import (
     best_other_running_max,
@@ -556,7 +556,7 @@ def main() -> None:
     """Embed every LFW image, run the repeated draws, analyse and plot."""
     parser = argparse.ArgumentParser(description="False alarms vs gallery size on LFW")
     parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
-    parser.add_argument("--engine", choices=ENGINE_NAMES, default="insightface-buffalo_l")
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default=DEFAULT_ENGINE)
     parser.add_argument("--repeats", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out-dir", type=Path, default=None)

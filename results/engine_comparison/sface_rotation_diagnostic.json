@@ -1,0 +1,31 @@
+{
+  "engine": "opencv-sface",
+  "sample": 300,
+  "seed": 0,
+  "angles": [
+    {
+      "degrees": 10.0,
+      "photos": 300,
+      "tilted_photos_without_face": 0,
+      "mean_cosine_to_clean_detector_landmarks": 0.9188050714184377,
+      "mean_cosine_to_clean_oracle_landmarks": 0.9979788940431251,
+      "mean_landmark_error_px": 4.164302115241687
+    },
+    {
+      "degrees": 20.0,
+      "photos": 300,
+      "tilted_photos_without_face": 0,
+      "mean_cosine_to_clean_detector_landmarks": 0.78687386955648,
+      "mean_cosine_to_clean_oracle_landmarks": 0.9975139204711498,
+      "mean_landmark_error_px": 7.294621804555257
+    },
+    {
+      "degrees": 30.0,
+      "photos": 300,
+      "tilted_photos_without_face": 0,
+      "mean_cosine_to_clean_detector_landmarks": 0.592413070827634,
+      "mean_cosine_to_clean_oracle_landmarks": 0.9966823559411659,
+      "mean_landmark_error_px": 10.920464528401693
+    }
+  ]
+}

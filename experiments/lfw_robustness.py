@@ -45,7 +45,7 @@ from fvbench.datasets.lfw import Pair, prepare_lfw
 from fvbench.degradations import Degradation, standard_conditions
 from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding, RgbImage
-from fvbench.engines.registry import ENGINE_NAMES, create_engine, engine_label
+from fvbench.engines.registry import DEFAULT_ENGINE, ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import (
     VerificationResult,
     embed_images,
@@ -327,7 +327,7 @@ def main() -> None:
     parser.add_argument(
         "--max-pairs", type=int, default=None, help="use N pairs, half of each class (smoke test)"
     )
-    parser.add_argument("--engine", choices=ENGINE_NAMES, default="insightface-buffalo_l")
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default=DEFAULT_ENGINE)
     parser.add_argument("--cache-dir", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()

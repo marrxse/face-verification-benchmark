@@ -75,10 +75,22 @@ def _eer(scores: ScoreSet) -> float:
     return eer(scores).far
 
 
-def verification(seed: int, n_resamples: int) -> dict[str, Any]:
-    """Both engines on the pairs both could score, with paired differences."""
+Scores = tuple[npt.NDArray[np.bool_], npt.NDArray[np.float64], npt.NDArray[np.float64]]
+
+
+def verification(seed: int, n_resamples: int) -> tuple[dict[str, Any], Scores]:
+    """Both engines on the pairs both could score, with paired differences.
+
+    Returns:
+        The summary, and the aligned ground truth and scores of both engines.
+
+    Raises:
+        SystemExit: If the engines disagree on whether a pair is genuine.
+    """
     reference, challenger = read_scores(REFERENCE), read_scores(CHALLENGER)
     common = [key for key in reference if key in challenger]
+    if any(reference[key][0] != challenger[key][0] for key in common):
+        raise SystemExit("the engines' score files disagree on ground truth")
     genuine = np.array([reference[key][0] for key in common])
     first = np.array([reference[key][1] for key in common])
     second = np.array([challenger[key][1] for key in common])
@@ -103,12 +115,12 @@ def verification(seed: int, n_resamples: int) -> dict[str, Any]:
             "ci95": [ci.low, ci.high],
             "significant": not ci.low <= 0 <= ci.high,
         }
-    return {
+    summary = {
         "common_pairs": len(common),
         "engines": per_engine,
         f"{CHALLENGER}_minus_{REFERENCE}": differences,
-        "_scores": (genuine, first, second),
     }
+    return summary, (genuine, first, second)
 
 
 def identification() -> dict[str, list[dict[str, Any]]]:
@@ -204,7 +216,7 @@ def _plot_robustness(ax: Axes, rows: dict[str, list[dict[str, Any]]]) -> None:
     ax.grid(axis="x", alpha=0.3, lw=0.5)
 
 
-def plot(scores: tuple[npt.NDArray[Any], ...], summary: dict[str, Any], path: Path) -> None:
+def plot(scores: Scores, summary: dict[str, Any], path: Path) -> None:
     """DET on common pairs, FNIR at FPIR 1 %, and EER change per defect."""
     genuine, first, second = scores
     fig = plt.figure(figsize=(17, 7))
@@ -237,8 +249,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    verified = verification(args.seed, args.bootstrap)
-    scores = verified.pop("_scores")
+    verified, scores = verification(args.seed, args.bootstrap)
     summary = {
         "reference": REFERENCE,
         "challenger": CHALLENGER,

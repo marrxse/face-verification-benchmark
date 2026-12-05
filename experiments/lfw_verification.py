@@ -32,7 +32,7 @@ from fvbench import ScoreSet, bootstrap_ci, eer, frr_at_far, roc_auc
 from fvbench.datasets.lfw import Pair, prepare_lfw
 from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding
-from fvbench.engines.registry import ENGINE_NAMES, create_engine, engine_label
+from fvbench.engines.registry import DEFAULT_ENGINE, ENGINE_NAMES, create_engine, engine_label
 from fvbench.experiments.verification import (
     VerificationResult,
     embed_images,
@@ -181,7 +181,7 @@ def main() -> None:
     """Run the experiment end to end."""
     parser = argparse.ArgumentParser(description="Face engine accuracy on LFW View 2")
     parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
-    parser.add_argument("--engine", choices=ENGINE_NAMES, default="insightface-buffalo_l")
+    parser.add_argument("--engine", choices=ENGINE_NAMES, default=DEFAULT_ENGINE)
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
