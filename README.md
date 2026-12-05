@@ -15,8 +15,8 @@ The goal is an engine-agnostic benchmark: open models (ArcFace, FaceNet) and ven
 behind one interface, evaluated on public datasets so that every published number can be reproduced.
 
 > **Status:** active development. Metrics, plots, the ArcFace engine, the LFW protocol,
-> the gallery-size and robustness experiments are done and fully tested; more engines,
-> datasets and experiments follow (see the [roadmap](#roadmap)).
+> the gallery-size and robustness experiments, and a second engine compared on all of them,
+> are done and fully tested; more engines, datasets and experiments follow (see the [roadmap](#roadmap)).
 
 **First result:** ArcFace (`buffalo_l`) reaches **99.82 % ± 0.19** 10-fold accuracy on LFW
 (5983 of 6000 pairs; 17 excluded because no face was detected), consistent with the
@@ -232,6 +232,67 @@ python experiments/lfw_verification.py   # clean embeddings, needed first
 python experiments/lfw_robustness.py
 ```
 
+## Results: two engines compared
+
+All three experiments also run on a second, independent engine: **SFace** with the
+**YuNet** detector from the OpenCV model zoo. It is a lightweight MobileFaceNet-sized
+model (128-D embeddings) that needs nothing but OpenCV, under permissive licences (MIT and
+Apache 2.0). Any experiment takes `--engine opencv-sface`, and a comparison script puts
+the two engines side by side; 1:1 differences are measured on the 5983 pairs both engines
+could score, with a paired bootstrap.
+
+![ArcFace and SFace: DET curves, missed matches in 1:N search, robustness to defects](docs/img/engine_comparison.png)
+
+| | ArcFace (`buffalo_l`) | SFace (OpenCV) | SFace minus ArcFace, 95 % paired CI |
+|---|---|---|---|
+| LFW 10-fold accuracy | 99.82 % ± 0.19 | 99.35 % ± 0.37 (model zoo lists 99.40 %) | |
+| EER, common pairs | 0.30 % | 0.80 % | **+0.50 pp** (+0.27 to +0.74) |
+| FRR at FAR 0.1 %, common pairs | 0.30 % | 1.51 % | **+1.20 pp** (+0.57 to +2.28) |
+| Photos without a detected face (of 7701) | 11 | **0** | |
+| Missed matches at FPIR 1 %, N = 100 | 0.56 % | 2.40 % | |
+| Missed matches at FPIR 1 %, N = 1000 | 0.78 % | **5.11 %** | |
+| Missed matches at FPIR 1 %, N = 3000 | 1.06 % | **8.03 %** | |
+| Defects that significantly raise EER | 3 of 16 | **9 of 16** | |
+| Worst defect | blur 15 px: EER 1.14 % | rotation 30 deg: EER 8.27 % | |
+| Embedding speed on this laptop's CPU (detection included) | about 4 photos/s | about 80 photos/s | |
+
+All numbers are in [`engine_comparison/summary.json`](results/engine_comparison/summary.json)
+and in each engine's own result folders.
+
+What the comparison says:
+
+- **A small gap in 1:1 becomes a large gap in 1:N.** On LFW the two engines differ by
+  half a percentage point of EER. In a 1000-person watchlist with false alarms held at 1 %,
+  SFace misses 5.1 % of enrolled people against 0.8 % for ArcFace, more than six times as
+  many, and the gap widens with the gallery (four times at N = 100, seven at N = 3000). A 1:1 benchmark alone would badly understate the
+  difference for a search product.
+- **The lighter model is far less robust.** Nine of the sixteen defects significantly
+  raise SFace's EER, against three for ArcFace. A 30-degree in-plane tilt, harmless for
+  ArcFace, raises SFace's EER from 0.80 % to 8.27 %, and at the clean threshold it
+  rejects 18.8 % of genuine pairs. A spot check shows the alignment itself works (the
+  crops come out upright), so the drop most likely comes from less precise landmarks on
+  tilted faces and a model more sensitive to the remaining misalignment.
+- **A better detector does not mean a better system.** YuNet finds a face in every LFW
+  photo and loses far fewer probes to strong noise (47 against 211), yet the SFace
+  pipeline still ends up worse under that defect (EER 4.57 % against 0.49 %).
+- **The trade-off is speed.** SFace embeds photos about 20 times faster on the same CPU.
+  For a phone or a door camera with a small gallery and controlled capture it may be
+  enough; for a large watchlist or uncontrolled cameras the numbers above favour ArcFace.
+
+Limits: one run per engine on one dataset; speeds are rough figures from the experiment
+logs on one laptop CPU (both engines use several threads), not a controlled benchmark;
+the fixed thresholds in Experiment 2's tables were chosen for ArcFace, so the engines are
+compared at the threshold each needs for FPIR 1 % instead.
+
+Reproduce (after Experiments 1 to 3 for ArcFace; SFace runs take about 25 minutes in total):
+
+```bash
+python experiments/lfw_verification.py --engine opencv-sface
+python experiments/lfw_gallery_size.py --engine opencv-sface
+python experiments/lfw_robustness.py --engine opencv-sface
+python experiments/compare_engines.py
+```
+
 ## Installation
 
 ```bash
@@ -239,7 +300,7 @@ git clone https://github.com/marrxse/face-verification-benchmark.git
 cd face-verification-benchmark
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"                # metrics, plots, tests
-pip install -e ".[dev,insightface]"    # plus the ArcFace engine for experiments
+pip install -e ".[dev,insightface]"    # plus the ArcFace and SFace engines for experiments
 ```
 
 ## Quick start
@@ -314,6 +375,8 @@ fig.savefig("evaluation.png", dpi=150)
 | `plotting.plot_score_distributions` | Genuine and impostor score histograms with an optional threshold |
 | `engines.FaceEngine` | Interface for any engine: image in, embedding (or `None` if no face) out |
 | `engines.insightface_engine.ArcFaceEngine` | InsightFace detection, alignment and ArcFace embedding |
+| `engines.opencv_engine.SFaceEngine` | OpenCV YuNet detection, landmark alignment and SFace embedding |
+| `engines.registry.create_engine` | Any engine by name, so every experiment runs with `--engine` |
 | `datasets.lfw` | Checksum-verified LFW download and the View 2 pair protocol |
 | `experiments.verification` | Embed images once, score pairs, report failures to acquire |
 | `protocols.kfold_accuracy` | LFW-style 10-fold accuracy with thresholds tuned on held-out folds |
@@ -329,6 +392,7 @@ fig.savefig("evaluation.png", dpi=150)
 - [ ] Sanity checks: warn on degenerate or suspicious score distributions
 - [x] Plots: FAR/FRR vs threshold, DET on probit axes, ROC, score distributions
 - [x] Engine interface and InsightFace ArcFace adapter
+- [x] Second engine: OpenCV YuNet + SFace, compared with ArcFace on every experiment
 - [ ] More engines: FaceNet, generic REST API adapter
 - [x] LFW download and View 2 protocol
 - [ ] CFP-FP protocol (frontal vs profile)
@@ -349,7 +413,9 @@ in CI and pre-commit keep them out of version control.
 
 **Model licence.** The InsightFace code is MIT licensed, but its pretrained model packs,
 including `buffalo_l`, are released for non-commercial research only. They are downloaded
-to `~/.insightface` on first use and are not redistributed here.
+to `~/.insightface` on first use and are not redistributed here. The OpenCV zoo weights
+(YuNet: MIT, SFace: Apache 2.0) are downloaded on first use to `~/.cache/fvbench/models`,
+verified by SHA-256, and not redistributed either.
 
 ## Development
 
