@@ -128,3 +128,7 @@ class TestFalseNegativeIdentificationRate:
     def test_rejects_misaligned_inputs(self) -> None:
         with pytest.raises(ValueError, match="same length"):
             false_negative_identification_rate(np.array([0.8]), np.array([0.1, 0.2]), [0.5])
+
+    def test_rejects_empty_inputs(self) -> None:
+        with pytest.raises(ValueError, match="at least one mated probe"):
+            false_negative_identification_rate(np.array([]), np.array([]), [0.5])

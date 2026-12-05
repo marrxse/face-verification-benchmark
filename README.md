@@ -101,12 +101,14 @@ search it with one photo each; any alarm they raise is a false positive (FPIR). 
 form galleries of 1 to 3000 people, one enrolment photo each, and enrolled people with a
 second photo search for themselves (FNIR, missed matches). FMR is measured on the same
 300 million non-mated comparisons, so the only thing the model can get wrong is its
-independence assumption.
+independence assumption. The same 5 747 people appear in many draws, so every interval
+below resamples *people*, not searches: a person who looks like someone enrolled raises
+alarms in every draw, and counting those as independent would make the intervals too narrow.
 
 ![FPIR against gallery size, the threshold needed for FPIR 1 % and its cost](docs/img/lfw_gallery_size_insightface-buffalo_l.png)
 
-FPIR (false alarms per search by a person who is not enrolled), measured with a 95 %
-bootstrap interval over draws, and the model:
+FPIR (false alarms per search by a person who is not enrolled), measured, and in brackets
+the model; 95 % intervals over people are in `table.csv`:
 
 | Threshold | 1:1 FMR | N = 100 | N = 1000 | N = 3000 |
 |-----------|---------|---------|----------|----------|
@@ -120,7 +122,7 @@ The threshold that keeps FPIR at 1 %, and what it costs in missed matches:
 | Gallery size N | 1 | 10 | 100 | 1000 | 3000 |
 |----------------|---|----|-----|------|------|
 | Threshold | 0.143 | 0.200 | 0.254 | 0.310 | 0.356 |
-| FNIR, 95 % Wilson interval | | | 0.56 % (0.35 to 0.91) | 0.78 % (0.68 to 0.88) | 1.06 % (0.99 to 1.13) |
+| FNIR, 95 % CI over people | | | 0.56 % (0.17 to 1.10) | 0.78 % (0.46 to 1.20) | 1.06 % (0.68 to 1.51) |
 
 All cells are in [`table.csv`](results/lfw_gallery_size_insightface-buffalo_l/table.csv)
 and [`summary.json`](results/lfw_gallery_size_insightface-buffalo_l/summary.json).
@@ -132,31 +134,35 @@ What the numbers say:
   in a gallery of 1000, and 99 % in a gallery of 3000.
 - **The threshold must grow with the gallery.** To hold FPIR at 1 % it rises from 0.143 for
   a single enrolled person to 0.310 for 1000 people, which is the same as cutting the 1:1
-  FMR budget to about 1 % / N. The price is modest for this model: missed matches rise
-  only to about 1 % at N = 3000.
-- **The independence model works, and errs on the safe side.** In 23 of 30 cells the model
-  lies inside the measured interval, and 6 of the 7 misses are overestimates, mostly where
-  alarms are frequent (e.g. 88.1 % predicted vs 84.7 % measured at N = 1000 and the EER
-  threshold). This is expected when some people resemble many others: averaging the FMR
-  over probes and then applying the formula overstates FPIR (Jensen's inequality). For
-  planning a deployment the formula is therefore a usable upper bound.
+  FMR budget to about 1 % / N. The price is modest for this model: about 1 % of enrolled
+  people are missed at N = 3000 (0.7 to 1.5 %).
+- **The independence model works, and errs on the safe side.** Of the 30 cells where false
+  alarms were observed, the model lies inside the measured interval in 25. All 5 misses are
+  overestimates at the two lenient thresholds, mostly where alarms are frequent (e.g. 88.1 %
+  predicted vs 84.7 % measured at N = 1000 and the EER threshold). This is expected when
+  some people resemble many others: averaging the FMR over probes and then applying the
+  formula overstates FPIR (Jensen's inequality). In this data the model never significantly
+  underestimated FPIR, so it can serve as an upper bound for planning; heavier label noise
+  or groups of similar-looking people could break that.
 - **At strict thresholds, most false alarms are label errors in LFW.** Sanity check: 44 pairs
   of *different* identities in LFW match with a score of 0.5 or more, far above the impostor
-  tail. Among them, at least 17 are one person filed under two spellings of a name (Joseph
-  and Sepp Blatter, Hasan Wirayuda and Hassan Wirajuda), 2 are byte-identical files under two
-  names and 4 are twins or sisters. At threshold 0.35 and N = 3000 these scores account for
-  62 % of all false alarms (15 % at 0.30, 2 % at 0.25), and they make the per-draw threshold
-  for FPIR 1 % at N = 3000 range up to 0.59. Results at very low error rates therefore
-  measure the dataset as much as the model.
+  tail. A hash check finds 2 byte-identical files under two names, and a manual review
+  finds 17 cases of one person filed under two spellings of a name (Joseph and Sepp Blatter,
+  Hasan Wirayuda and Hassan Wirajuda) and 4 pairs of twins or sisters; the other 21 are not
+  reviewed. Each pair and its category is listed in `summary.json`. At threshold 0.35 and
+  N = 3000, scores of 0.5 or more account for 62 % of all false alarms (15 % at 0.30, 2 % at
+  0.25), and in single draws they push the threshold needed for FPIR 1 % up to 0.59.
+  Results at very low error rates therefore measure the dataset as much as the model.
 
 Limits: one model and one public celebrity dataset; one enrolment photo per person;
-galleries up to 3000 people (larger watchlists can be extrapolated with the model, which
-the data supports as an upper bound); the 100 draws reuse the same 5 747 people, so the
-intervals are approximate; FNIR is left out for galleries under 30 people, where fewer
-than 300 mated searches exist; LFW labels are kept as published, and their errors are quantified rather than fixed.
+galleries up to 3000 people (larger ones can be estimated with the model, which here
+overestimated rather than underestimated); intervals resample people, but all draws come
+from the same 5 747 people, so they describe this population rather than people in general;
+FNIR is left out for galleries under 30 people, where fewer than 300 mated searches exist;
+LFW labels are kept as published, and their errors are quantified rather than fixed.
 
 Reproduce (embedding all 13 233 photos takes about an hour on a laptop CPU, or 25 minutes
-if Experiment 1 has been run, since its embeddings are reused; the analysis takes 20 s):
+if Experiment 1 has been run, since its embeddings are reused; the analysis takes 30 s):
 
 ```bash
 python experiments/lfw_verification.py   # optional: reuses its embeddings
@@ -313,7 +319,7 @@ fig.savefig("evaluation.png", dpi=150)
 | `protocols.kfold_accuracy` | LFW-style 10-fold accuracy with thresholds tuned on held-out folds |
 | `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
 | `paired_bootstrap_difference` | Interval for the change in any metric between two conditions on the same pairs |
-| `wilson_interval` | Confidence interval for a proportion, e.g. FNIR, that stays inside [0, 1] |
+| `cluster_bootstrap_proportion` | Interval for a rate such as FPIR when the same people are searched many times |
 | `identification` | Open-set 1:N search: FPIR, FNIR, best score for every gallery size, threshold for a target rate |
 
 ## Roadmap

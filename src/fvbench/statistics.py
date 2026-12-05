@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from statistics import NormalDist
 
 import numpy as np
 import numpy.typing as npt
@@ -15,8 +14,8 @@ __all__ = [
     "ConfidenceInterval",
     "bootstrap_ci",
     "expected_identification_far",
+    "cluster_bootstrap_proportion",
     "paired_bootstrap_difference",
-    "wilson_interval",
 ]
 
 Statistic = Callable[[ScoreSet], float]
@@ -192,31 +191,59 @@ def paired_bootstrap_difference(
     )
 
 
-def wilson_interval(events: int, trials: int, *, confidence: float = 0.95) -> ConfidenceInterval:
-    """Wilson score interval for a proportion such as FNIR (``events`` out of ``trials``).
+def cluster_bootstrap_proportion(
+    events: npt.ArrayLike,
+    trials: npt.ArrayLike,
+    *,
+    n_resamples: int = 1000,
+    confidence: float = 0.95,
+    seed: int | None = None,
+) -> ConfidenceInterval:
+    """Confidence interval for a proportion when trials come in clusters, e.g. per person.
 
-    Unlike the plain ``p +- z * se`` interval it stays inside [0, 1] and gives
-    a useful upper bound when no events were observed. It treats trials as
-    independent, so it is optimistic when the same person is counted twice.
+    When the same person is searched many times, their trials are not
+    independent: a person who resembles someone enrolled raises alarms again
+    and again. Resampling *people* (clusters) with replacement, and then
+    dividing their pooled events by their pooled trials, keeps that
+    dependence and gives an honest interval. With one trial per cluster it
+    reduces to the ordinary bootstrap of a binomial proportion. With no
+    events at all the interval collapses to zero, which signals too little
+    data rather than certainty.
+
+    Args:
+        events: Number of events (e.g. false alarms) for each cluster.
+        trials: Number of trials (e.g. searches) for each cluster, at least 1.
+        n_resamples: Number of bootstrap resamples.
+        confidence: Coverage of the interval, strictly between 0 and 1.
+        seed: Seed for reproducible results.
 
     Raises:
-        ValueError: If ``trials`` < 1, ``events`` is outside [0, trials], or
-            ``confidence`` is not strictly between 0 and 1.
+        ValueError: If counts are misaligned, empty or impossible, or the
+            parameters are out of range.
     """
-    if trials < 1:
-        raise ValueError(f"trials must be at least 1, got {trials}")
-    if not 0 <= events <= trials:
-        raise ValueError(f"events must be within [0, {trials}], got {events}")
+    hits = np.asarray(events, dtype=np.int64)
+    counts = np.asarray(trials, dtype=np.int64)
+    if hits.shape != counts.shape or hits.ndim != 1:
+        raise ValueError("events and trials must be 1-D and of the same length")
+    if hits.size == 0:
+        raise ValueError("need at least one cluster")
+    if np.any(counts < 1):
+        raise ValueError("every cluster needs at least one trial")
+    if np.any((hits < 0) | (hits > counts)):
+        raise ValueError("events must be between 0 and the number of trials")
+    if n_resamples < 1:
+        raise ValueError(f"n_resamples must be at least 1, got {n_resamples}")
     if not 0.0 < confidence < 1.0:
         raise ValueError(f"confidence must be strictly between 0 and 1, got {confidence}")
-    z = NormalDist().inv_cdf(0.5 + confidence / 2)
-    share = events / trials
-    scale = 1 + z**2 / trials
-    centre = (share + z**2 / (2 * trials)) / scale
-    half = z * np.sqrt(share * (1 - share) / trials + z**2 / (4 * trials**2)) / scale
+
+    rng = np.random.default_rng(seed)
+    picks = rng.multinomial(hits.size, np.full(hits.size, 1 / hits.size), size=n_resamples)
+    resampled = (picks @ hits).astype(np.float64) / (picks @ counts)
+    tail = (1 - confidence) / 2
+    low, high = np.quantile(resampled, [tail, 1 - tail])
     return ConfidenceInterval(
-        estimate=share,
-        low=max(0.0, float(centre - half)),
-        high=min(1.0, float(centre + half)),
+        estimate=int(hits.sum()) / int(counts.sum()),
+        low=float(low),
+        high=float(high),
         confidence=confidence,
     )

@@ -128,12 +128,14 @@ def false_negative_identification_rate(
     strictly higher than every other enrolled identity; a tie is a miss.
 
     Raises:
-        ValueError: If the two score arrays differ in length.
+        ValueError: If the two score arrays differ in length or are empty.
     """
     mate = np.asarray(mate_scores, dtype=np.float64)
     other = np.asarray(best_other_scores, dtype=np.float64)
     if mate.shape != other.shape or mate.ndim != 1:
         raise ValueError("mate_scores and best_other_scores must be 1-D and of the same length")
+    if mate.size == 0:
+        raise ValueError("need at least one mated probe")
     cut = np.asarray(thresholds, dtype=np.float64)
     ranked_first = mate > other
     found = (mate[np.newaxis, :] >= cut[:, np.newaxis]) & ranked_first[np.newaxis, :]
