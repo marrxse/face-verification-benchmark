@@ -56,13 +56,16 @@ from fvbench.identification import (
     running_max,
     threshold_for_rate,
 )
+from fvbench.statistics import wilson_interval
 
 GALLERY_SIZES = (1, 3, 10, 30, 100, 300, 1000, 3000)
 NONMATED_PEOPLE = 1000
 FPIR_TARGET = 0.01
+MIN_MATED_PLOTTED = 300  # fewer mated probes give an FNIR too noisy to plot
 STRICTER_THRESHOLDS = (0.25, 0.30, 0.35)
 CHECKPOINT_EVERY = 500
 BOOTSTRAP = 1000
+SUSPICIOUS_SCORE = 0.5  # far above the impostor tail: almost surely the same face
 # Sequential blue, light to dark = lenient to strict threshold.
 THRESHOLD_COLOURS = ("#84b9f3", "#519ced", "#2370cd", "#0f4a96")
 SINGLE_COLOUR = "#257de0"
@@ -138,6 +141,28 @@ def people(embeddings: dict[Path, Embedding | None]) -> list[Person]:
         vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
         result.append(Person(name, vectors))
     return result
+
+
+def suspicious_pairs(population: list[Person]) -> list[dict[str, Any]]:
+    """Pairs of *different* identities whose best photo match reaches ``SUSPICIOUS_SCORE``.
+
+    At this level impostor scores are vanishingly rare, so such pairs are
+    worth inspecting as possible label errors: one person filed under two
+    names, the same file twice, twins.
+    """
+    vectors = np.concatenate([person.vectors for person in population])
+    owner = np.repeat(np.arange(len(population)), [len(p.vectors) for p in population])
+    best: dict[tuple[int, int], float] = {}
+    for start in range(0, len(vectors), CHECKPOINT_EVERY):
+        block = vectors[start : start + CHECKPOINT_EVERY] @ vectors.T
+        for row, column in zip(*np.nonzero(block >= SUSPICIOUS_SCORE), strict=True):
+            a, b = int(owner[start + row]), int(owner[column])
+            if a < b:
+                best[(a, b)] = max(best.get((a, b), -1.0), float(block[row, column]))
+    return [
+        {"identity_a": population[a].name, "identity_b": population[b].name, "best_score": score}
+        for (a, b), score in sorted(best.items(), key=lambda item: -item[1])
+    ]
 
 
 def draw(population: list[Person], rng: np.random.Generator, gallery_size: int) -> Draw:
@@ -225,6 +250,7 @@ def analyse(acc: Accumulator, thresholds: list[Threshold], seed: int) -> dict[st
             ]
             predicted = float(expected_identification_far(float(fmr[t]), size))
             fpir = _mean_ci(per_repeat, rng)
+            suspicious = np.mean([np.mean(b[:, k] >= SUSPICIOUS_SCORE) for b in acc.nonmated_best])
             grid.append(
                 {
                     "gallery_size": size,
@@ -236,25 +262,38 @@ def analyse(acc: Accumulator, thresholds: list[Threshold], seed: int) -> dict[st
                     "fpir_ratio_to_predicted": fpir["mean"] / predicted if predicted else None,
                     "fnir": float(fnir[t]),
                     "mated_probes": int(mate.size),
+                    "fpir_from_scores_above_suspicious": float(suspicious),
                 }
             )
 
+    return {
+        "grid": grid,
+        "fpir_target": FPIR_TARGET,
+        "required_threshold": _required_thresholds(acc),
+    }
+
+
+def _required_thresholds(acc: Accumulator) -> list[dict[str, Any]]:
+    """Per gallery size: the threshold holding FPIR at the target, and the FNIR it costs."""
     required = []
     for k, size in enumerate(GALLERY_SIZES):
         pooled = np.concatenate([best[:, k] for best in acc.nonmated_best])
         value = threshold_for_rate(pooled, FPIR_TARGET)
         per_repeat = [threshold_for_rate(best[:, k], FPIR_TARGET) for best in acc.nonmated_best]
         mate, other = _mated_at(acc, k)
+        missed = float(false_negative_identification_rate(mate, other, [value])[0])
+        missed_ci = wilson_interval(round(missed * mate.size), mate.size)
         required.append(
             {
                 "gallery_size": size,
                 "threshold": value,
                 "threshold_range95": [float(v) for v in np.percentile(per_repeat, [2.5, 97.5])],
-                "fnir": float(false_negative_identification_rate(mate, other, [value])[0]),
+                "fnir": missed,
+                "fnir_ci95": [missed_ci.low, missed_ci.high],
                 "mated_probes": int(mate.size),
             }
         )
-    return {"grid": grid, "fpir_target": FPIR_TARGET, "required_threshold": required}
+    return required
 
 
 def plot(summary: dict[str, Any], thresholds: list[Threshold], path: Path) -> None:
@@ -321,6 +360,16 @@ def plot(summary: dict[str, Any], thresholds: list[Threshold], path: Path) -> No
         fontsize=8,
         color="0.35",
     )
+    thr_ax.annotate(
+        "wide: duplicate identities\nin LFW (sanity check)",
+        (sizes[-1], band[-1, 1]),
+        xytext=(-12, -4),
+        textcoords="offset points",
+        ha="right",
+        va="top",
+        fontsize=8,
+        color="0.35",
+    )
     thr_ax.set(
         xscale="log",
         xlabel="Gallery size N",
@@ -329,13 +378,24 @@ def plot(summary: dict[str, Any], thresholds: list[Threshold], path: Path) -> No
     )
     thr_ax.grid(alpha=0.3, lw=0.5)
 
-    fnir = np.array([r["fnir"] for r in required]) * 100
-    fnir_ax.plot(sizes, fnir, "o-", color=SINGLE_COLOUR, lw=2, ms=6)
+    plotted = [r for r in required if r["mated_probes"] >= MIN_MATED_PLOTTED]
+    fnir = np.array([r["fnir"] for r in plotted]) * 100
+    fnir_ci = np.array([r["fnir_ci95"] for r in plotted]) * 100
+    fnir_ax.errorbar(
+        [r["gallery_size"] for r in plotted],
+        fnir,
+        yerr=[fnir - fnir_ci[:, 0], fnir_ci[:, 1] - fnir],
+        fmt="o-",
+        color=SINGLE_COLOUR,
+        lw=2,
+        ms=6,
+        capsize=3,
+    )
     fnir_ax.set(
         xscale="log",
         xlabel="Gallery size N",
         ylabel="FNIR: enrolled people missed, %",
-        title=f"Its price: missed matches at FPIR {FPIR_TARGET:.0%}",
+        title=f"Its price: missed matches at FPIR {FPIR_TARGET:.0%}\n(95 % Wilson interval)",
     )
     fnir_ax.set_ylim(bottom=0)
     fnir_ax.grid(alpha=0.3, lw=0.5)
@@ -425,6 +485,10 @@ def main() -> None:
             "nonmated_comparisons": acc.comparisons,
         },
         **analyse(acc, thresholds, args.seed),
+        "sanity_check": {
+            "suspicious_score": SUSPICIOUS_SCORE,
+            "different_identity_pairs_at_or_above": suspicious_pairs(population),
+        },
     }
     out_dir = args.out_dir or Path("results") / f"lfw_gallery_size_{engine.name}"
     out_dir.mkdir(parents=True, exist_ok=True)

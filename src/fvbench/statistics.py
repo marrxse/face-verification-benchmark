@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from statistics import NormalDist
 
 import numpy as np
 import numpy.typing as npt
@@ -15,6 +16,7 @@ __all__ = [
     "bootstrap_ci",
     "expected_identification_far",
     "paired_bootstrap_difference",
+    "wilson_interval",
 ]
 
 Statistic = Callable[[ScoreSet], float]
@@ -186,5 +188,35 @@ def paired_bootstrap_difference(
         estimate=float(difference(everything)),
         low=float(low),
         high=float(high),
+        confidence=confidence,
+    )
+
+
+def wilson_interval(events: int, trials: int, *, confidence: float = 0.95) -> ConfidenceInterval:
+    """Wilson score interval for a proportion such as FNIR (``events`` out of ``trials``).
+
+    Unlike the plain ``p +- z * se`` interval it stays inside [0, 1] and gives
+    a useful upper bound when no events were observed. It treats trials as
+    independent, so it is optimistic when the same person is counted twice.
+
+    Raises:
+        ValueError: If ``trials`` < 1, ``events`` is outside [0, trials], or
+            ``confidence`` is not strictly between 0 and 1.
+    """
+    if trials < 1:
+        raise ValueError(f"trials must be at least 1, got {trials}")
+    if not 0 <= events <= trials:
+        raise ValueError(f"events must be within [0, {trials}], got {events}")
+    if not 0.0 < confidence < 1.0:
+        raise ValueError(f"confidence must be strictly between 0 and 1, got {confidence}")
+    z = NormalDist().inv_cdf(0.5 + confidence / 2)
+    share = events / trials
+    scale = 1 + z**2 / trials
+    centre = (share + z**2 / (2 * trials)) / scale
+    half = z * np.sqrt(share * (1 - share) / trials + z**2 / (4 * trials**2)) / scale
+    return ConfidenceInterval(
+        estimate=share,
+        low=max(0.0, float(centre - half)),
+        high=min(1.0, float(centre + half)),
         confidence=confidence,
     )

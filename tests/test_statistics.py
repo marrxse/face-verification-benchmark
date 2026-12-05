@@ -10,6 +10,7 @@ from fvbench.statistics import (
     bootstrap_ci,
     expected_identification_far,
     paired_bootstrap_difference,
+    wilson_interval,
 )
 
 rng = np.random.default_rng(0)
@@ -135,3 +136,36 @@ class TestPairedBootstrapDifference:
     def test_rejects_invalid_parameters(self, kwargs: dict[str, float], message: str) -> None:
         with pytest.raises(ValueError, match=message):
             paired_bootstrap_difference(self.labels, self.clean, self.clean, roc_auc, **kwargs)  # type: ignore[arg-type]
+
+
+class TestWilsonInterval:
+    def test_matches_textbook_value(self) -> None:
+        # 10 events in 100 trials: Wilson 95 % interval is about [0.0552, 0.1744]
+        ci = wilson_interval(10, 100)
+
+        assert ci.estimate == pytest.approx(0.1)
+        assert ci.low == pytest.approx(0.0552, abs=1e-4)
+        assert ci.high == pytest.approx(0.1744, abs=1e-4)
+
+    def test_zero_events_still_has_a_positive_upper_bound(self) -> None:
+        ci = wilson_interval(0, 50)
+
+        assert ci.low == 0.0
+        assert 0.0 < ci.high < 0.1
+
+    def test_narrows_with_more_trials(self) -> None:
+        small, large = wilson_interval(5, 100), wilson_interval(50, 1000)
+
+        assert large.high - large.low < small.high - small.low
+
+    @pytest.mark.parametrize(
+        ("events", "trials", "message"),
+        [(1, 0, "trials"), (-1, 10, "events"), (11, 10, "events")],
+    )
+    def test_rejects_impossible_counts(self, events: int, trials: int, message: str) -> None:
+        with pytest.raises(ValueError, match=message):
+            wilson_interval(events, trials)
+
+    def test_rejects_invalid_confidence(self) -> None:
+        with pytest.raises(ValueError, match="confidence"):
+            wilson_interval(1, 10, confidence=1.0)

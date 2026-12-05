@@ -1,0 +1,880 @@
+{
+  "engine": "insightface-buffalo_l",
+  "dataset": "LFW, all images; identities split into non-mated probes and gallery",
+  "images": {
+    "total": 13233,
+    "no_face_detected": 18,
+    "people": 5747,
+    "people_with_two_or_more_photos": 1676
+  },
+  "protocol": {
+    "repeats": 100,
+    "seed": 0,
+    "nonmated_probes_per_draw": 1000,
+    "gallery_sizes": [
+      1,
+      3,
+      10,
+      30,
+      100,
+      300,
+      1000,
+      3000
+    ],
+    "nonmated_comparisons": 300000000
+  },
+  "grid": [
+    {
+      "gallery_size": 1,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.0018000000000000002,
+        "ci95_low": 0.0015297500000000003,
+        "ci95_high": 0.00210025
+      },
+      "fpir_predicted": 0.0021278933333333337,
+      "fpir_ratio_to_predicted": 0.8459070630106772,
+      "fnir": 0.0,
+      "mated_probes": 24,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.00013000000000000002,
+        "ci95_low": 6e-05,
+        "ci95_high": 0.00020999999999999998
+      },
+      "fpir_predicted": 0.00012064333333333334,
+      "fpir_ratio_to_predicted": 1.0775564335645016,
+      "fnir": 0.0,
+      "mated_probes": 24,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 2e-05,
+        "ci95_low": 0.0,
+        "ci95_high": 5e-05
+      },
+      "fpir_predicted": 1.555e-05,
+      "fpir_ratio_to_predicted": 1.2861736334405147,
+      "fnir": 0.0,
+      "mated_probes": 24,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 1,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fpir_predicted": 3.58e-06,
+      "fpir_ratio_to_predicted": 0.0,
+      "fnir": 0.0,
+      "mated_probes": 24,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.005960000000000001,
+        "ci95_low": 0.00550975,
+        "ci95_high": 0.006480250000000001
+      },
+      "fpir_predicted": 0.006370105844838009,
+      "fpir_ratio_to_predicted": 0.9356202463778,
+      "fnir": 0.012345679012345734,
+      "mated_probes": 81,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.0004100000000000001,
+        "ci95_low": 0.00029,
+        "ci95_high": 0.0005400000000000001
+      },
+      "fpir_predicted": 0.00036188633731430795,
+      "fpir_ratio_to_predicted": 1.1329524155091386,
+      "fnir": 0.012345679012345734,
+      "mated_probes": 81,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 4e-05,
+        "ci95_low": 1e-05,
+        "ci95_high": 8e-05
+      },
+      "fpir_predicted": 4.664927459626003e-05,
+      "fpir_ratio_to_predicted": 0.8574624224318996,
+      "fnir": 0.012345679012345734,
+      "mated_probes": 81,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 3,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fpir_predicted": 1.0739961550845882e-05,
+      "fpir_ratio_to_predicted": 0.0,
+      "fnir": 0.012345679012345734,
+      "mated_probes": 81,
+      "fpir_from_scores_above_suspicious": 0.0
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.020909999999999995,
+        "ci95_low": 0.02005,
+        "ci95_high": 0.021920250000000002
+      },
+      "fpir_predicted": 0.021076328381401135,
+      "fpir_ratio_to_predicted": 0.9921082847832302,
+      "fnir": 0.0035460992907800915,
+      "mated_probes": 282,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.00125,
+        "ci95_low": 0.0010400000000000001,
+        "ci95_high": 0.0014700000000000002
+      },
+      "fpir_predicted": 0.0012057785773773044,
+      "fpir_ratio_to_predicted": 1.0366745797714219,
+      "fnir": 0.0035460992907800915,
+      "mated_probes": 282,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.00022000000000000003,
+        "ci95_low": 0.00013975,
+        "ci95_high": 0.00030000000000000003
+      },
+      "fpir_predicted": 0.00015548911933869117,
+      "fpir_ratio_to_predicted": 1.4148899996069133,
+      "fnir": 0.007092198581560294,
+      "mated_probes": 282,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 10,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 3e-05,
+        "ci95_low": 0.0,
+        "ci95_high": 7.000000000000001e-05
+      },
+      "fpir_predicted": 3.579942326750589e-05,
+      "fpir_ratio_to_predicted": 0.8380023269042476,
+      "fnir": 0.007092198581560294,
+      "mated_probes": 282,
+      "fpir_from_scores_above_suspicious": 2e-05
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.06276999999999999,
+        "ci95_low": 0.061119749999999994,
+        "ci95_high": 0.06431999999999999
+      },
+      "fpir_predicted": 0.06190571264001409,
+      "fpir_ratio_to_predicted": 1.0139613506270704,
+      "fnir": 0.007109004739336511,
+      "mated_probes": 844,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.003630000000000001,
+        "ci95_low": 0.0032500000000000007,
+        "ci95_high": 0.00398
+      },
+      "fpir_predicted": 0.0036129757792827855,
+      "fpir_ratio_to_predicted": 1.0047119664667652,
+      "fnir": 0.007109004739336511,
+      "mated_probes": 844,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.00057,
+        "ci95_low": 0.00043000000000000004,
+        "ci95_high": 0.0007202499999999999
+      },
+      "fpir_predicted": 0.00046639483117661497,
+      "fpir_ratio_to_predicted": 1.2221404739027901,
+      "fnir": 0.011848341232227444,
+      "mated_probes": 844,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 30,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 9e-05,
+        "ci95_low": 3e-05,
+        "ci95_high": 0.00016
+      },
+      "fpir_predicted": 0.0001073944250522793,
+      "fpir_ratio_to_predicted": 0.838032327620249,
+      "fnir": 0.013033175355450233,
+      "mated_probes": 844,
+      "fpir_from_scores_above_suspicious": 3e-05
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.19138000000000002,
+        "ci95_low": 0.1893495,
+        "ci95_high": 0.19361
+      },
+      "fpir_predicted": 0.19185683480873741,
+      "fpir_ratio_to_predicted": 0.9975146321515584,
+      "fnir": 0.0052761167780513984,
+      "mated_probes": 2843,
+      "fpir_from_scores_above_suspicious": 0.00017
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.011779999999999997,
+        "ci95_low": 0.011139749999999999,
+        "ci95_high": 0.01242025
+      },
+      "fpir_predicted": 0.011992570111578399,
+      "fpir_ratio_to_predicted": 0.9822748493775181,
+      "fnir": 0.0052761167780513984,
+      "mated_probes": 2843,
+      "fpir_from_scores_above_suspicious": 0.00017
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.00184,
+        "ci95_low": 0.0015700000000000002,
+        "ci95_high": 0.00217
+      },
+      "fpir_predicted": 0.0015538036853924694,
+      "fpir_ratio_to_predicted": 1.1841907811766075,
+      "fnir": 0.007034822370735161,
+      "mated_probes": 2843,
+      "fpir_from_scores_above_suspicious": 0.00017
+    },
+    {
+      "gallery_size": 100,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.00035000000000000005,
+        "ci95_low": 0.00023000000000000003,
+        "ci95_high": 0.00049
+      },
+      "fpir_predicted": 0.00035793656623859046,
+      "fpir_ratio_to_predicted": 0.9778268917255576,
+      "fnir": 0.008793527963418923,
+      "mated_probes": 2843,
+      "fpir_from_scores_above_suspicious": 0.00017
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.4577400000000001,
+        "ci95_low": 0.45444825,
+        "ci95_high": 0.46092050000000007
+      },
+      "fpir_predicted": 0.472205436115817,
+      "fpir_ratio_to_predicted": 0.9693662228143664,
+      "fnir": 0.004755277197865948,
+      "mated_probes": 8622,
+      "fpir_from_scores_above_suspicious": 0.00051
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.03506,
+        "ci95_low": 0.03395975,
+        "ci95_high": 0.03620024999999999
+      },
+      "fpir_predicted": 0.03554796991336693,
+      "fpir_ratio_to_predicted": 0.9862729175658653,
+      "fnir": 0.005451171421943846,
+      "mated_probes": 8622,
+      "fpir_from_scores_above_suspicious": 0.00051
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.00486,
+        "ci95_low": 0.00439975,
+        "ci95_high": 0.00529025
+      },
+      "fpir_predicted": 0.004654171889856585,
+      "fpir_ratio_to_predicted": 1.0442244324048284,
+      "fnir": 0.007306889352818424,
+      "mated_probes": 8622,
+      "fpir_from_scores_above_suspicious": 0.00051
+    },
+    {
+      "gallery_size": 300,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.001,
+        "ci95_low": 0.0008000000000000001,
+        "ci95_high": 0.0012100000000000001
+      },
+      "fpir_predicted": 0.0010734253888177458,
+      "fpir_ratio_to_predicted": 0.9315971192943224,
+      "fnir": 0.008466713059614883,
+      "mated_probes": 8622,
+      "fpir_from_scores_above_suspicious": 0.00051
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.8474299999999999,
+        "ci95_low": 0.84501,
+        "ci95_high": 0.8499199999999998
+      },
+      "fpir_predicted": 0.8811817798012891,
+      "fpir_ratio_to_predicted": 0.961697142888156,
+      "fnir": 0.005468427569129131,
+      "mated_probes": 29076,
+      "fpir_from_scores_above_suspicious": 0.0021100000000000003
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.11122,
+        "ci95_low": 0.10957900000000002,
+        "ci95_high": 0.11289999999999999
+      },
+      "fpir_predicted": 0.11365641609007826,
+      "fpir_ratio_to_predicted": 0.9785633211578018,
+      "fnir": 0.006259457972210725,
+      "mated_probes": 29076,
+      "fpir_from_scores_above_suspicious": 0.0021100000000000003
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.01529,
+        "ci95_low": 0.014540000000000003,
+        "ci95_high": 0.016080749999999998
+      },
+      "fpir_predicted": 0.01542984202985476,
+      "fpir_ratio_to_predicted": 0.9909369111113268,
+      "fnir": 0.007738340899711149,
+      "mated_probes": 29076,
+      "fpir_from_scores_above_suspicious": 0.0021100000000000003
+    },
+    {
+      "gallery_size": 1000,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.0035800000000000003,
+        "ci95_low": 0.0031900000000000006,
+        "ci95_high": 0.003980249999999999
+      },
+      "fpir_predicted": 0.0035736058255942723,
+      "fpir_ratio_to_predicted": 1.001789278033949,
+      "fnir": 0.00873572706011827,
+      "mated_probes": 29076,
+      "fpir_from_scores_above_suspicious": 0.0021100000000000003
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "1:1 EER threshold 0.182",
+      "threshold": 0.18220437198666908,
+      "fmr_1to1": 0.002127893333333333,
+      "fpir": {
+        "mean": 0.9908000000000002,
+        "ci95_low": 0.99017,
+        "ci95_high": 0.9913902500000001
+      },
+      "fpir_predicted": 0.998322551760634,
+      "fpir_ratio_to_predicted": 0.992464808345392,
+      "fnir": 0.007783170039373677,
+      "mated_probes": 87368,
+      "fpir_from_scores_above_suspicious": 0.00657
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.25",
+      "threshold": 0.25,
+      "fmr_1to1": 0.00012064333333333334,
+      "fpir": {
+        "mean": 0.29134,
+        "ci95_low": 0.2890695,
+        "ci95_high": 0.29370024999999994
+      },
+      "fpir_predicted": 0.30368409419793857,
+      "fpir_ratio_to_predicted": 0.9593521872439825,
+      "fnir": 0.00842413698379274,
+      "mated_probes": 87368,
+      "fpir_from_scores_above_suspicious": 0.00657
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.30",
+      "threshold": 0.3,
+      "fmr_1to1": 1.555e-05,
+      "fpir": {
+        "mean": 0.045250000000000005,
+        "ci95_low": 0.044109999999999996,
+        "ci95_high": 0.04642999999999999
+      },
+      "fpir_predicted": 0.0455789595515427,
+      "fpir_ratio_to_predicted": 0.9927826445627681,
+      "fnir": 0.009397033238714436,
+      "mated_probes": 87368,
+      "fpir_from_scores_above_suspicious": 0.00657
+    },
+    {
+      "gallery_size": 3000,
+      "threshold_label": "threshold 0.35",
+      "threshold": 0.35,
+      "fmr_1to1": 3.58e-06,
+      "fpir": {
+        "mean": 0.01057,
+        "ci95_low": 0.009939749999999999,
+        "ci95_high": 0.011209999999999996
+      },
+      "fpir_predicted": 0.01068255113829261,
+      "fpir_ratio_to_predicted": 0.9894640206411781,
+      "fnir": 0.010335591978756553,
+      "mated_probes": 87368,
+      "fpir_from_scores_above_suspicious": 0.00657
+    }
+  ],
+  "fpir_target": 0.01,
+  "required_threshold": [
+    {
+      "gallery_size": 1,
+      "threshold": 0.14293028414249423,
+      "threshold_range95": [
+        0.12483892217278482,
+        0.15809555873274805
+      ],
+      "fnir": 0.0,
+      "fnir_ci95": [
+        0.0,
+        0.13797620467498012
+      ],
+      "mated_probes": 24
+    },
+    {
+      "gallery_size": 3,
+      "threshold": 0.16894775629043582,
+      "threshold_range95": [
+        0.15038806907832625,
+        0.18492300584912302
+      ],
+      "fnir": 0.012345679012345734,
+      "fnir_ci95": [
+        0.0021826500585387792,
+        0.06666881598048345
+      ],
+      "mated_probes": 81
+    },
+    {
+      "gallery_size": 10,
+      "threshold": 0.19976201653480533,
+      "threshold_range95": [
+        0.1843031503260136,
+        0.21641594953835014
+      ],
+      "fnir": 0.0035460992907800915,
+      "fnir_ci95": [
+        0.0006262481030310397,
+        0.01980976158147879
+      ],
+      "mated_probes": 282
+    },
+    {
+      "gallery_size": 30,
+      "threshold": 0.22518013417720797,
+      "threshold_range95": [
+        0.21082476601004604,
+        0.23994581140577795
+      ],
+      "fnir": 0.007109004739336511,
+      "fnir_ci95": [
+        0.0032620745769986227,
+        0.01542238424001749
+      ],
+      "mated_probes": 844
+    },
+    {
+      "gallery_size": 100,
+      "threshold": 0.25377982854843145,
+      "threshold_range95": [
+        0.2410836607217789,
+        0.26887923553586013
+      ],
+      "fnir": 0.005627857896588151,
+      "fnir_ci95": [
+        0.0034671662207408534,
+        0.009122737129739883
+      ],
+      "mated_probes": 2843
+    },
+    {
+      "gallery_size": 300,
+      "threshold": 0.2814244627952576,
+      "threshold_range95": [
+        0.26740448176860815,
+        0.2979993954300881
+      ],
+      "fnir": 0.006610995128740416,
+      "fnir_ci95": [
+        0.0051064901480217,
+        0.008554954869634021
+      ],
+      "mated_probes": 8622
+    },
+    {
+      "gallery_size": 1000,
+      "threshold": 0.310132384300232,
+      "threshold_range95": [
+        0.29717432558536533,
+        0.32787599563598635
+      ],
+      "fnir": 0.007772733525931996,
+      "fnir_ci95": [
+        0.006826308287138433,
+        0.008849205606780174
+      ],
+      "mated_probes": 29076
+    },
+    {
+      "gallery_size": 3000,
+      "threshold": 0.3561352491378785,
+      "threshold_range95": [
+        0.3279458567500115,
+        0.5907625302672387
+      ],
+      "fnir": 0.010587400421206872,
+      "fnir_ci95": [
+        0.009929927457933188,
+        0.011287909179908876
+      ],
+      "mated_probes": 87368
+    }
+  ],
+  "sanity_check": {
+    "suspicious_score": 0.5,
+    "different_identity_pairs_at_or_above": [
+      {
+        "identity_a": "Carlos_Beltran",
+        "identity_b": "Raul_Ibanez",
+        "best_score": 1.0000001192092896
+      },
+      {
+        "identity_a": "Bart_Hendricks",
+        "identity_b": "Ricky_Ray",
+        "best_score": 1.0
+      },
+      {
+        "identity_a": "Emmy_Rossum",
+        "identity_b": "Eva_Amurri",
+        "best_score": 0.9608830213546753
+      },
+      {
+        "identity_a": "Gabrielle_Rose",
+        "identity_b": "Martha_Bowen",
+        "best_score": 0.9594188928604126
+      },
+      {
+        "identity_a": "Andrew_Caldecott",
+        "identity_b": "Andrew_Gilligan",
+        "best_score": 0.9583109617233276
+      },
+      {
+        "identity_a": "Shinya_Taniguchi",
+        "identity_b": "Takahiro_Mori",
+        "best_score": 0.8616693615913391
+      },
+      {
+        "identity_a": "Carlos_Ruckauf",
+        "identity_b": "Eduardo_Duhalde",
+        "best_score": 0.8173105716705322
+      },
+      {
+        "identity_a": "Abdullah_Gul",
+        "identity_b": "Recep_Tayyip_Erdogan",
+        "best_score": 0.8132907152175903
+      },
+      {
+        "identity_a": "Choi_Sung-hong",
+        "identity_b": "Sung_Hong_Choi",
+        "best_score": 0.8046150207519531
+      },
+      {
+        "identity_a": "Diana_Taurasi",
+        "identity_b": "Shavon_Earp",
+        "best_score": 0.7706347703933716
+      },
+      {
+        "identity_a": "Noer_Moeis",
+        "identity_b": "Noer_Muis",
+        "best_score": 0.7620720267295837
+      },
+      {
+        "identity_a": "Carolina_Moraes",
+        "identity_b": "Isabela_Moraes",
+        "best_score": 0.7526443600654602
+      },
+      {
+        "identity_a": "Harold_Scott",
+        "identity_b": "Jeff_Roehm",
+        "best_score": 0.7467058897018433
+      },
+      {
+        "identity_a": "Claire_Hentzen",
+        "identity_b": "Morgan_Hentzen",
+        "best_score": 0.7453129887580872
+      },
+      {
+        "identity_a": "Anja_Paerson",
+        "identity_b": "Janica_Kostelic",
+        "best_score": 0.741361677646637
+      },
+      {
+        "identity_a": "Joseph_Blatter",
+        "identity_b": "Sepp_Blatter",
+        "best_score": 0.7250529527664185
+      },
+      {
+        "identity_a": "Michael_Schumacher",
+        "identity_b": "Rubens_Barrichello",
+        "best_score": 0.7236581444740295
+      },
+      {
+        "identity_a": "John_Barnett",
+        "identity_b": "John_Burnett",
+        "best_score": 0.7223799824714661
+      },
+      {
+        "identity_a": "Hasan_Wirayuda",
+        "identity_b": "Hassan_Wirajuda",
+        "best_score": 0.722055196762085
+      },
+      {
+        "identity_a": "Nan_Wang",
+        "identity_b": "Wang_Nan",
+        "best_score": 0.718274712562561
+      },
+      {
+        "identity_a": "Bison_Dele",
+        "identity_b": "Brian_Williams",
+        "best_score": 0.717287540435791
+      },
+      {
+        "identity_a": "Ruano_Pascual",
+        "identity_b": "Virgina_Ruano_Pascal",
+        "best_score": 0.7064701318740845
+      },
+      {
+        "identity_a": "Wang_Yingfan",
+        "identity_b": "Yingfan_Wang",
+        "best_score": 0.6970783472061157
+      },
+      {
+        "identity_a": "Jason_Kapono",
+        "identity_b": "Ray_Young",
+        "best_score": 0.6931098699569702
+      },
+      {
+        "identity_a": "Chyung_Dai-chul",
+        "identity_b": "Dai_Chul_Chyung",
+        "best_score": 0.6925715208053589
+      },
+      {
+        "identity_a": "Doc_Rivers",
+        "identity_b": "Glenn_Rivers",
+        "best_score": 0.6920214295387268
+      },
+      {
+        "identity_a": "Mireya_Elisa_Moscoso_Rodriguez",
+        "identity_b": "Mireya_Moscoso",
+        "best_score": 0.6629147529602051
+      },
+      {
+        "identity_a": "Bill_Pryor",
+        "identity_b": "William_Pryor_Jr",
+        "best_score": 0.6583462953567505
+      },
+      {
+        "identity_a": "Felipe_De_Borbon",
+        "identity_b": "Prince_Felipe",
+        "best_score": 0.6417486071586609
+      },
+      {
+        "identity_a": "Tamara_Mowry",
+        "identity_b": "Tia_Mowry",
+        "best_score": 0.6353263258934021
+      },
+      {
+        "identity_a": "Ashley_Olsen",
+        "identity_b": "Mary-Kate_Olsen",
+        "best_score": 0.6305876970291138
+      },
+      {
+        "identity_a": "Hamad_Bin_Isa_al-Khalifa",
+        "identity_b": "Mahmoud_Abbas",
+        "best_score": 0.6246930956840515
+      },
+      {
+        "identity_a": "Flor_Montulo",
+        "identity_b": "Nora_Bendijo",
+        "best_score": 0.6217591762542725
+      },
+      {
+        "identity_a": "John_Gruden",
+        "identity_b": "Jon_Gruden",
+        "best_score": 0.6202269196510315
+      },
+      {
+        "identity_a": "Talisa_Bratt",
+        "identity_b": "Talisa_Soto",
+        "best_score": 0.6145808696746826
+      },
+      {
+        "identity_a": "Cristina_Fernandez",
+        "identity_b": "Cristina_Kirchner",
+        "best_score": 0.5993366837501526
+      },
+      {
+        "identity_a": "James_Phelps",
+        "identity_b": "Oliver_Phelps",
+        "best_score": 0.5951024293899536
+      },
+      {
+        "identity_a": "Odai_Hussein",
+        "identity_b": "Uday_Hussein",
+        "best_score": 0.5931552052497864
+      },
+      {
+        "identity_a": "Donald_Rumsfeld",
+        "identity_b": "Richard_Myers",
+        "best_score": 0.5922922492027283
+      },
+      {
+        "identity_a": "Lane_Bryant",
+        "identity_b": "Roseanne_Barr",
+        "best_score": 0.5776557922363281
+      },
+      {
+        "identity_a": "Stephan_Eberharter",
+        "identity_b": "Stephen_Ebberharter",
+        "best_score": 0.5690975189208984
+      },
+      {
+        "identity_a": "Jaqueline_Godoy",
+        "identity_b": "Kelly_Santos",
+        "best_score": 0.5296849608421326
+      },
+      {
+        "identity_a": "Pauline_Landers",
+        "identity_b": "Pauline_Phillips",
+        "best_score": 0.5142107605934143
+      },
+      {
+        "identity_a": "Serena_Williams",
+        "identity_b": "Venus_Williams",
+        "best_score": 0.504241943359375
+      }
+    ]
+  }
+}
