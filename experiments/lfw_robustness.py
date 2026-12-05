@@ -256,7 +256,8 @@ def plot_examples(conditions: tuple[Degradation, ...], path: Path) -> None:
     """All conditions applied to one public-domain portrait (NASA astronaut Eileen Collins)."""
     from skimage import data  # ships with scikit-image, pulled in by the insightface extra
 
-    astronaut = data.astronaut()  # type: ignore[no-untyped-call]
+    # Untyped where scikit-image is installed, missing (Any) where it is not, e.g. in CI.
+    astronaut = data.astronaut()  # type: ignore[no-untyped-call,unused-ignore]
     portrait = np.asarray(astronaut[0:300, 100:350], dtype=np.uint8)
     columns = 4
     rows = -(-len(conditions) // columns)
