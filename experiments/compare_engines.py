@@ -5,10 +5,12 @@ Run the three experiments for every engine first, for example:
     python experiments/lfw_verification.py --engine opencv-sface
     python experiments/lfw_gallery_size.py --engine opencv-sface
     python experiments/lfw_robustness.py --engine opencv-sface
+    python experiments/lfw_verification.py --dataset cplfw --engine opencv-sface
     python experiments/compare_engines.py
 
-Verification is compared on the pairs that *both* engines could score, with a
-paired bootstrap for the difference in EER and in FRR at FAR 0.1 %. Writes
+Verification (on LFW and on Cross-Pose LFW) is compared on the pairs that *both*
+engines could score, with a paired bootstrap for the difference in EER and in FRR
+at FAR 0.1 %. Writes
 ``results/engine_comparison/summary.json`` and ``docs/img/engine_comparison.png``.
 """
 
@@ -39,6 +41,7 @@ ENGINES = (REFERENCE, CHALLENGER)
 # Categorical slots 1 and 2 of the validated chart palette.
 COLOURS = {REFERENCE: "#257de0", CHALLENGER: "#f47230"}
 FAR_TARGET = 0.001
+DATASETS = ("lfw", "cplfw")
 RESULTS = Path("results")
 
 PairKey = tuple[str, str]
@@ -51,14 +54,16 @@ def _read_json(path: Path) -> dict[str, Any]:
     return data
 
 
-def read_scores(engine: str) -> dict[PairKey, tuple[bool, float]]:
+def read_scores(engine: str, dataset: str = "lfw") -> dict[PairKey, tuple[bool, float]]:
     """Per-pair ground truth and score from Experiment 1's ``scores.csv``.
 
     Pairs the engine could not score (no face found) have an empty score and are skipped.
     """
-    path = RESULTS / f"lfw_{engine}" / "scores.csv"
+    path = RESULTS / f"{dataset}_{engine}" / "scores.csv"
     if not path.exists():
-        raise SystemExit(f"{path} not found: run lfw_verification.py --engine {engine}")
+        raise SystemExit(
+            f"{path} not found: run lfw_verification.py --dataset {dataset} --engine {engine}"
+        )
     with path.open(encoding="utf-8") as file:
         return {
             (row["image_a"], row["image_b"]): (row["genuine"] == "1", float(row["score"]))
@@ -75,11 +80,24 @@ def _eer(scores: ScoreSet) -> float:
     return eer(scores).far
 
 
+def _frr_counting_lost(summary: dict[str, Any]) -> float:
+    """FRR at FAR 0.1 % on the engine's own scored pairs, plus genuine pairs it could not score.
+
+    A genuine pair lost because no face was found is a rejected person in practice. This
+    is an approximation: the threshold still comes from the scored pairs only, and lost
+    impostor pairs (correct rejections in practice) are left out of the FAR.
+    """
+    scored = summary["pairs"]["scored_genuine"]
+    lost = sum(1 for _, _, genuine in summary["pairs"]["failed_to_acquire"] if genuine)
+    rejected = summary["frr_at_far"][str(FAR_TARGET)]["estimate"] * scored
+    return float((rejected + lost) / (scored + lost))
+
+
 Scores = tuple[npt.NDArray[np.bool_], npt.NDArray[np.float64], npt.NDArray[np.float64]]
 
 
-def verification(seed: int, n_resamples: int) -> tuple[dict[str, Any], Scores]:
-    """Both engines on the pairs both could score, with paired differences.
+def verification(dataset: str, seed: int, n_resamples: int) -> tuple[dict[str, Any], Scores]:
+    """Both engines on the pairs of ``dataset`` both could score, with paired differences.
 
     Returns:
         The summary, and the aligned ground truth and scores of both engines.
@@ -87,7 +105,7 @@ def verification(seed: int, n_resamples: int) -> tuple[dict[str, Any], Scores]:
     Raises:
         SystemExit: If the engines disagree on whether a pair is genuine.
     """
-    reference, challenger = read_scores(REFERENCE), read_scores(CHALLENGER)
+    reference, challenger = read_scores(REFERENCE, dataset), read_scores(CHALLENGER, dataset)
     common = [key for key in reference if key in challenger]
     if any(reference[key][0] != challenger[key][0] for key in common):
         raise SystemExit("the engines' score files disagree on ground truth")
@@ -96,14 +114,15 @@ def verification(seed: int, n_resamples: int) -> tuple[dict[str, Any], Scores]:
     second = np.array([challenger[key][1] for key in common])
     per_engine = {}
     for engine, scores in ((REFERENCE, first), (CHALLENGER, second)):
-        summary = _read_json(RESULTS / f"lfw_{engine}" / "summary.json")
+        summary = _read_json(RESULTS / f"{dataset}_{engine}" / "summary.json")
         score_set = ScoreSet(genuine=scores[genuine], impostor=scores[~genuine])
         per_engine[engine] = {
-            "lfw_10fold_accuracy": summary["lfw_10fold_accuracy"]["mean"],
+            "tenfold_accuracy": summary["lfw_10fold_accuracy"]["mean"],
             "pairs_failed_to_acquire": len(summary["pairs"]["failed_to_acquire"]),
             "images_without_face": len(summary["images"]["no_face_detected"]),
             "eer_on_common_pairs": _eer(score_set),
             "frr_at_far_0.1%_on_common_pairs": _frr_at_target(score_set),
+            "frr_at_far_0.1%_counting_lost_genuine_pairs": _frr_counting_lost(summary),
         }
     differences = {}
     for name, statistic in (("eer", _eer), ("frr_at_far_0.1%", _frr_at_target)):
@@ -216,23 +235,26 @@ def _plot_robustness(ax: Axes, rows: dict[str, list[dict[str, Any]]]) -> None:
     ax.grid(axis="x", alpha=0.3, lw=0.5)
 
 
-def plot(scores: Scores, summary: dict[str, Any], path: Path) -> None:
-    """DET on common pairs, FNIR at FPIR 1 %, and EER change per defect."""
+def _plot_det(ax: Axes, scores: Scores, title: str, common_pairs: int) -> None:
     genuine, first, second = scores
-    fig = plt.figure(figsize=(17, 7))
-    det_ax, id_ax, rob_ax = (fig.add_subplot(1, 3, i) for i in (1, 2, 3))
     systems = {
         engine_label(engine): ScoreSet(genuine=values[genuine], impostor=values[~genuine])
         for engine, values in ((REFERENCE, first), (CHALLENGER, second))
     }
-    plot_det(systems, ax=det_ax)
-    for line, engine in zip(det_ax.get_lines(), ENGINES, strict=True):
+    plot_det(systems, ax=ax)
+    for line, engine in zip(ax.get_lines(), ENGINES, strict=True):
         line.set_color(COLOURS[engine])
         line.set_linewidth(2)
-    det_ax.legend(fontsize=9)
-    det_ax.set_title(
-        f"1:1 verification on LFW\n({summary['verification']['common_pairs']} pairs scored by both)"
-    )
+    ax.legend(fontsize=9)
+    ax.set_title(f"1:1 verification on {title}\n({common_pairs} pairs scored by both)")
+
+
+def plot(scores: dict[str, Scores], summary: dict[str, Any], path: Path) -> None:
+    """DET per dataset on common pairs, FNIR at FPIR 1 %, and EER change per defect."""
+    fig, axes = plt.subplots(2, 2, figsize=(15, 13))
+    (lfw_ax, cplfw_ax), (id_ax, rob_ax) = axes
+    for ax, dataset, title in ((lfw_ax, "lfw", "LFW"), (cplfw_ax, "cplfw", "CPLFW (head pose)")):
+        _plot_det(ax, scores[dataset], title, summary["verification"][dataset]["common_pairs"])
     _plot_identification(id_ax, summary["identification"])
     _plot_robustness(rob_ax, summary["robustness"])
     fig.suptitle("Two face engines on the same benchmark", fontsize=14)
@@ -249,7 +271,9 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    verified, scores = verification(args.seed, args.bootstrap)
+    verified, scores = {}, {}
+    for dataset in DATASETS:
+        verified[dataset], scores[dataset] = verification(dataset, args.seed, args.bootstrap)
     summary = {
         "reference": REFERENCE,
         "challenger": CHALLENGER,

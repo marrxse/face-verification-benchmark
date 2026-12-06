@@ -1,11 +1,15 @@
-"""Experiment 1: verification accuracy of a face engine on the LFW View 2 protocol.
+"""Experiment 1: verification accuracy of a face engine on LFW or Cross-Pose LFW.
 
-Downloads LFW (checksum-verified), embeds every protocol image with an
-InsightFace model pack, scores the 6000 pairs and writes:
+Prepares the dataset (checksum-verified), embeds every protocol image with the
+chosen engine, scores the 6000 pairs of the 10-fold protocol and writes:
 
-* ``results/lfw_<engine>/summary.json``: metrics with 95 % bootstrap intervals
-* ``results/lfw_<engine>/scores.csv``: one row per pair, for re-analysis
-* ``docs/img/lfw_<engine>.png``: the four standard plots
+* ``results/<dataset>_<engine>/summary.json``: metrics with 95 % bootstrap intervals
+* ``results/<dataset>_<engine>/scores.csv``: one row per pair, for re-analysis
+* ``docs/img/<dataset>_<engine>.png``: the four standard plots
+
+``--dataset cplfw`` runs the same protocol on CPLFW, whose genuine pairs differ
+in head pose; its archive has to be downloaded by hand first (see
+``fvbench.datasets.cplfw``).
 
 Embeddings are cached in ``results/raw/`` (git-ignored), so re-runs only
 recompute metrics. Run from the repository root:
@@ -19,6 +23,8 @@ import argparse
 import csv
 import json
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +35,7 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 
 from fvbench import ScoreSet, bootstrap_ci, eer, frr_at_far, roc_auc
+from fvbench.datasets.cplfw import prepare_cplfw
 from fvbench.datasets.lfw import Pair, prepare_lfw
 from fvbench.engines import FaceEngine
 from fvbench.engines.base import Embedding
@@ -42,6 +49,27 @@ from fvbench.experiments.verification import (
 )
 from fvbench.plotting import plot_det, plot_error_rates, plot_roc, plot_score_distributions
 from fvbench.protocols import kfold_accuracy
+
+
+@dataclass(frozen=True)
+class Dataset:
+    """A pair protocol: how to prepare it and where its images live under the data dir."""
+
+    title: str
+    description: str
+    images: str
+    prepare: Callable[[Path], list[Pair]]
+
+
+DATASETS = {
+    "lfw": Dataset("LFW", "LFW View 2 (pairs.txt, 10 folds)", "lfw", prepare_lfw),
+    "cplfw": Dataset(
+        "CPLFW",
+        "Cross-Pose LFW (pairs_CPLFW.txt, 10 folds with LFW's identities)",
+        "cplfw/images",
+        prepare_cplfw,
+    ),
+}
 
 FAR_TARGETS = (0.01, 0.001)
 PROGRESS_EVERY = 250
@@ -179,17 +207,20 @@ def plot(scores: ScoreSet, title: str, path: Path) -> None:
 
 def main() -> None:
     """Run the experiment end to end."""
-    parser = argparse.ArgumentParser(description="Face engine accuracy on LFW View 2")
-    parser.add_argument("--data-dir", type=Path, default=Path("data/lfw"))
+    parser = argparse.ArgumentParser(description="Face engine accuracy on LFW or CPLFW")
+    parser.add_argument("--dataset", choices=tuple(DATASETS), default="lfw")
+    parser.add_argument("--data-dir", type=Path, default=None, help="default: data/<dataset>")
     parser.add_argument("--engine", choices=ENGINE_NAMES, default=DEFAULT_ENGINE)
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
     engine = create_engine(args.engine)
-    tag = f"lfw_{engine.name}"
-    pairs = prepare_lfw(args.data_dir)
-    image_root = args.data_dir / "lfw"
+    dataset = DATASETS[args.dataset]
+    data_dir = args.data_dir or Path("data") / args.dataset
+    tag = f"{args.dataset}_{engine.name}"
+    pairs = dataset.prepare(data_dir)
+    image_root = data_dir / dataset.images
     print(f"{len(pairs)} protocol pairs")
 
     embeddings = _embeddings(pairs, engine, Path("results/raw") / f"{tag}_embeddings.npz")
@@ -198,7 +229,7 @@ def main() -> None:
     out_dir = Path("results") / tag
     summary = {
         "engine": engine.name,
-        "dataset": "LFW View 2 (pairs.txt, 10 folds)",
+        "dataset": dataset.description,
         "images": {
             "embedded": len(embeddings),
             "no_face_detected": sorted(
@@ -213,7 +244,7 @@ def main() -> None:
     write_scores(out_dir / "scores.csv", pairs, result, image_root)
     plot(
         result.pairs.score_set(),
-        f"{engine_label(engine.name)} on LFW",
+        f"{engine_label(engine.name)} on {dataset.title}",
         Path("docs/img") / f"{tag}.png",
     )
 

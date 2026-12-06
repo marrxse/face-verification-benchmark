@@ -215,8 +215,8 @@ What the numbers say:
   this means more inconvenience rather than more intruders; a watchlist would miss more targets.
 - **In-plane rotation up to 30 deg is harmless**, most likely because faces are aligned by
   landmarks before embedding, apart from a few more detection failures (14 images instead of
-  8). Turning the head away from the camera is a different defect and needs profile-face
-  data.
+  8). Turning the head away from the camera is a different defect; it is tested on
+  Cross-Pose LFW [below](#results-head-pose-cross-pose-lfw).
 
 Limits: one model and one dataset; synthetic defects applied to a single side of each pair;
 with about 3000 pairs per class the EER moves in steps of 0.033 pp; detection failures are
@@ -232,6 +232,68 @@ python experiments/lfw_verification.py   # clean embeddings, needed first
 python experiments/lfw_robustness.py
 ```
 
+## Results: head pose (Cross-Pose LFW)
+
+Image defects can be synthesised from one photo; turning the head away from the camera
+cannot. Head pose is therefore tested on **Cross-Pose LFW** (CPLFW, Zheng and Deng, 2018):
+the same people and the same 10-fold protocol of 3000 genuine and 3000 impostor pairs as
+LFW, but the genuine pairs are chosen with a large difference in pose, often frontal
+against profile. Experiment 1 runs on it unchanged with `--dataset cplfw`, for both engines.
+
+One caveat matters for reading the numbers: CPLFW also makes the impostor pairs harder (the
+two people always share gender and ethnicity), so the drop from LFW to CPLFW combines pose
+with harder impostors and is not a pure pose effect.
+
+| | ArcFace, LFW | ArcFace, CPLFW | SFace, LFW | SFace, CPLFW |
+|---|---|---|---|---|
+| 10-fold accuracy | 99.82 % ± 0.19 | **96.31 % ± 0.96** | 99.35 % ± 0.37 | **85.10 % ± 1.70** |
+| EER, 95 % CI | 0.30 % (0.13 to 0.47) | **4.59 %** (3.87 to 5.18) | 0.80 % (0.47 to 1.03) | **16.96 %** (15.69 to 17.92) |
+| FRR at FAR 0.1 %, 95 % CI | 0.30 % (0.1 to 0.5) | 15.50 % (8.9 to 24.5) | 1.50 % (0.8 to 2.7) | 53.28 % (49.0 to 61.0) |
+| the same, counting genuine pairs lost to the detector | 0.67 % | **17.83 %** | 1.50 % | **53.73 %** |
+| Photos without a detected face | 11 of 7701 | 94 of 5984 | 0 of 7701 | 33 of 5984 |
+
+Per-pair scores and failures are in `results/cplfw_<engine>/`, the paired comparison in
+[`engine_comparison/summary.json`](results/engine_comparison/summary.json).
+
+What the numbers say:
+
+- **Pose (with harder impostors) is the hardest condition in this benchmark.** ArcFace's EER
+  grows fifteen times,
+  from 0.30 % to 4.59 %, far beyond any of the sixteen synthetic defects (the worst, a
+  15 px motion blur, reached 1.14 %). SFace's grows more than twenty times, to 16.96 %.
+- **At a strict operating point the effect is dramatic.** With FAR held at 0.1 %, ArcFace
+  rejects about one genuine cross-pose pair in six (17.8 % counting pairs its detector
+  lost), and SFace more than half (53.7 %). The interval is wide (8.9 % to 24.5 % for
+  ArcFace) because at FAR 0.1 % only about three impostor pairs set the threshold. A system enrolled with frontal photos and fed
+  by cameras that see faces at an angle should expect this.
+- **The newer ArcFace model scores higher than the one in the original paper.** The CPLFW
+  report lists 92.08 % for ArcFace in 2018; `buffalo_l` reaches 96.31 % here. The two are
+  not like for like: this is a newer model with other training data and another detector,
+  and 96.31 % is measured on the 5833 pairs the detector could score. Counting the 83 lost
+  genuine pairs as errors would lower it by about 1.4 points.
+- **On profiles the detectors swap places.** On LFW ArcFace's detector missed 11 photos and
+  YuNet none; on CPLFW ArcFace's misses 94 (1.6 %) and YuNet 33. Counting those lost pairs
+  as rejections changes ArcFace's FRR noticeably (15.5 % to 17.8 %), which is why both
+  numbers are reported.
+- **The gap between the engines widens with pose.** On the 5803 CPLFW pairs both engines
+  scored, SFace's EER is higher by 11.8 percentage points (11.0 to 12.9), against 0.5 on
+  LFW.
+
+Limits: CPLFW changes impostors as well as pose; no pose angle per pair is available, so
+error cannot be plotted against yaw; one run per engine; photos are the authors' 250 x 250
+crops, padded with black where the original image ended.
+
+Reproduce: download `cplfw.zip` by hand from the
+[CPLFW page](http://www.whdeng.cn/CPLFW/index.html) into `data/cplfw/` (it is shared via
+Google Drive and Baidu Pan); the code verifies its SHA-256 and extracts only the photos and
+the pair list. Then:
+
+```bash
+python experiments/lfw_verification.py --dataset cplfw
+python experiments/lfw_verification.py --dataset cplfw --engine opencv-sface
+python experiments/compare_engines.py
+```
+
 ## Results: two engines compared
 
 All three experiments also run on a second, independent engine: **SFace** with the
@@ -241,13 +303,15 @@ licences (MIT and Apache 2.0). Any experiment takes `--engine opencv-sface`, and
 the two engines side by side; 1:1 differences are measured on the 5983 pairs both engines
 could score, with a paired bootstrap.
 
-![ArcFace and SFace: DET curves, missed matches in 1:N search, robustness to defects](docs/img/engine_comparison.png)
+![ArcFace and SFace: DET curves on LFW and CPLFW, missed matches in 1:N search, robustness to defects](docs/img/engine_comparison.png)
 
 | | ArcFace (`buffalo_l`) | SFace (OpenCV) | SFace minus ArcFace, 95 % paired CI |
 |---|---|---|---|
 | LFW 10-fold accuracy | 99.82 % ± 0.19 | 99.35 % ± 0.37 ([model zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) lists 99.40 %) | |
 | EER, common pairs | 0.30 % | 0.80 % | **+0.50 pp** (+0.27 to +0.74) |
 | FRR at FAR 0.1 %, common pairs | 0.30 % | 1.51 % | **+1.20 pp** (+0.57 to +2.28) |
+| CPLFW (head pose) 10-fold accuracy | 96.31 % ± 0.96 | 85.10 % ± 1.70 | |
+| CPLFW EER, common pairs | 4.58 % | 16.40 % | **+11.8 pp** (+11.0 to +12.9) |
 | Photos without a detected face (of 7701) | 11 | **0** | |
 | Missed matches at FPIR 1 %, N = 100 | 0.56 % | 2.40 % | |
 | Missed matches at FPIR 1 %, N = 1000 | 0.78 % | **5.11 %** | |
@@ -390,6 +454,7 @@ fig.savefig("evaluation.png", dpi=150)
 | `engines.opencv_engine.SFaceEngine` | OpenCV YuNet detection, landmark alignment and SFace embedding |
 | `engines.registry.create_engine` | Any engine by name, so every experiment runs with `--engine` |
 | `datasets.lfw` | Checksum-verified LFW download and the View 2 pair protocol |
+| `datasets.cplfw` | Cross-Pose LFW: checksum check, safe extraction and the 10-fold pair protocol |
 | `experiments.verification` | Embed images once, score pairs, report failures to acquire |
 | `protocols.kfold_accuracy` | LFW-style 10-fold accuracy with thresholds tuned on held-out folds |
 | `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
@@ -411,7 +476,7 @@ fig.savefig("evaluation.png", dpi=150)
 - [x] Experiment 1: verification accuracy on LFW with confidence intervals
 - [x] Experiment 2: false alarms vs gallery size, empirical vs theoretical
 - [x] Experiment 3: robustness to 16 image defects with paired confidence intervals
-- [ ] Head pose (yaw and pitch) via a profile-face dataset
+- [x] Head pose via Cross-Pose LFW, both engines
 - [ ] Command-line interface and YAML experiment configs
 - [ ] Results report: threshold choice for access control, watchlist screening and targeted search
 - [ ] Docker image for one-command reproduction
@@ -419,7 +484,8 @@ fig.savefig("evaluation.png", dpi=150)
 ## Data and privacy
 
 Face images are personal data. This repository contains **no images, no credentials
-and no access tokens**: datasets are downloaded by the user from their official sources,
+and no access tokens**: datasets are downloaded by the user from their official sources (CPLFW by hand,
+then verified by checksum),
 API keys are read from environment variables, and `.gitignore` plus a secret scanner
 in CI and pre-commit keep them out of version control.
 
