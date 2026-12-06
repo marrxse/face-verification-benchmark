@@ -1,0 +1,61 @@
+seed,engine,scenario,rule,threshold,cost
+0,insightface-buffalo_l,access control,FMR at most 0.01%,0.253,FNMR 0.18% (0.00% to 0.43%)
+0,insightface-buffalo_l,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.305,FNIR 0.31% (0.09% to 0.58%)
+0,insightface-buffalo_l,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.358,FNIR 0.31% (0.09% to 0.60%)
+0,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.310,FNIR 0.70% (0.36% to 1.11%)
+0,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.693,FNIR 52.74% (24.59% to 66.79%)
+0,insightface-buffalo_l,targeted search of 5667,at most 1% of searches miss the true identity,0.409,"candidates per search: median 1 (1 to 1), 95th percentile 1 (1 to 1)"
+0,opencv-sface,access control,FMR at most 0.01%,0.413,FNMR 1.81% (1.20% to 2.51%)
+0,opencv-sface,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.458,FNIR 3.68% (2.68% to 4.74%)
+0,opencv-sface,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.507,FNIR 7.58% (5.82% to 9.61%)
+0,opencv-sface,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.465,FNIR 4.80% (3.67% to 6.09%)
+0,opencv-sface,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.705,FNIR 62.56% (31.33% to 84.51%)
+0,opencv-sface,targeted search of 5669,at most 1% of searches miss the true identity,0.370,"candidates per search: median 4 (2 to 13), 95th percentile 11 (5 to 32)"
+1,insightface-buffalo_l,access control,FMR at most 0.01%,0.254,FNMR 0.24% (0.06% to 0.49%)
+1,insightface-buffalo_l,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.306,FNIR 0.48% (0.12% to 0.96%)
+1,insightface-buffalo_l,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.357,FNIR 0.64% (0.21% to 1.13%)
+1,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.310,FNIR 0.76% (0.39% to 1.20%)
+1,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.692,FNIR 52.98% (25.47% to 66.03%)
+1,insightface-buffalo_l,targeted search of 5667,at most 1% of searches miss the true identity,0.408,"candidates per search: median 1 (1 to 1), 95th percentile 1 (1 to 1)"
+1,opencv-sface,access control,FMR at most 0.01%,0.413,FNMR 2.24% (1.54% to 3.02%)
+1,opencv-sface,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.461,FNIR 4.63% (3.58% to 5.82%)
+1,opencv-sface,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.507,FNIR 9.18% (7.45% to 11.28%)
+1,opencv-sface,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.467,FNIR 4.98% (3.86% to 6.16%)
+1,opencv-sface,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.692,FNIR 57.63% (37.55% to 84.56%)
+1,opencv-sface,targeted search of 5669,at most 1% of searches miss the true identity,0.353,"candidates per search: median 7 (2 to 13), 95th percentile 18 (7 to 33)"
+2,insightface-buffalo_l,access control,FMR at most 0.01%,0.254,FNMR 0.30% (0.06% to 0.61%)
+2,insightface-buffalo_l,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.307,FNIR 0.41% (0.10% to 0.79%)
+2,insightface-buffalo_l,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.368,FNIR 0.72% (0.26% to 1.24%)
+2,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.314,FNIR 0.42% (0.17% to 0.77%)
+2,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.697,FNIR 53.80% (33.46% to 73.83%)
+2,insightface-buffalo_l,targeted search of 5667,at most 1% of searches miss the true identity,0.406,"candidates per search: median 1 (1 to 1), 95th percentile 1 (1 to 1)"
+2,opencv-sface,access control,FMR at most 0.01%,0.413,FNMR 2.05% (1.39% to 2.81%)
+2,opencv-sface,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.461,FNIR 4.45% (3.44% to 5.63%)
+2,opencv-sface,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.507,FNIR 8.69% (6.64% to 10.51%)
+2,opencv-sface,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.466,FNIR 5.83% (4.60% to 7.10%)
+2,opencv-sface,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.682,FNIR 54.24% (44.27% to 78.47%)
+2,opencv-sface,targeted search of 5669,at most 1% of searches miss the true identity,0.357,"candidates per search: median 6 (2 to 13), 95th percentile 16 (6 to 34)"
+3,insightface-buffalo_l,access control,FMR at most 0.01%,0.254,FNMR 0.36% (0.12% to 0.69%)
+3,insightface-buffalo_l,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.305,FNIR 0.34% (0.12% to 0.60%)
+3,insightface-buffalo_l,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.373,FNIR 0.48% (0.18% to 0.82%)
+3,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.309,FNIR 0.82% (0.37% to 1.34%)
+3,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.693,FNIR 52.15% (24.80% to 66.62%)
+3,insightface-buffalo_l,targeted search of 5667,at most 1% of searches miss the true identity,0.399,"candidates per search: median 1 (1 to 1), 95th percentile 1 (1 to 1)"
+3,opencv-sface,access control,FMR at most 0.01%,0.413,FNMR 2.11% (1.49% to 2.84%)
+3,opencv-sface,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.460,FNIR 4.86% (3.75% to 6.28%)
+3,opencv-sface,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.503,FNIR 8.07% (6.59% to 10.63%)
+3,opencv-sface,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.466,FNIR 5.29% (4.08% to 6.39%)
+3,opencv-sface,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.682,FNIR 54.69% (34.19% to 79.20%)
+3,opencv-sface,targeted search of 5669,at most 1% of searches miss the true identity,0.353,"candidates per search: median 7 (2 to 19), 95th percentile 18 (5 to 45)"
+4,insightface-buffalo_l,access control,FMR at most 0.01%,0.254,FNMR 0.36% (0.12% to 0.66%)
+4,insightface-buffalo_l,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.306,FNIR 0.52% (0.12% to 1.01%)
+4,insightface-buffalo_l,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.376,FNIR 0.77% (0.29% to 1.38%)
+4,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.314,FNIR 0.82% (0.33% to 1.39%)
+4,insightface-buffalo_l,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.706,FNIR 58.93% (35.87% to 76.17%)
+4,insightface-buffalo_l,targeted search of 5667,at most 1% of searches miss the true identity,0.412,"candidates per search: median 1 (1 to 1), 95th percentile 1 (1 to 1)"
+4,opencv-sface,access control,FMR at most 0.01%,0.413,FNMR 2.18% (1.53% to 2.96%)
+4,opencv-sface,watchlist of 1000,FPIR 1.0% (500 alarms a day),0.459,FNIR 4.53% (3.49% to 5.87%)
+4,opencv-sface,watchlist of 1000,FPIR 0.1% (50 alarms a day),0.503,FNIR 8.72% (6.93% to 11.15%)
+4,opencv-sface,"watchlist of 1000, labels as published",FPIR 1.0% (500 alarms a day),0.468,FNIR 5.62% (4.35% to 7.02%)
+4,opencv-sface,"watchlist of 1000, labels as published",FPIR 0.1% (50 alarms a day),0.720,FNIR 70.16% (38.53% to 85.06%)
+4,opencv-sface,targeted search of 5669,at most 1% of searches miss the true identity,0.377,"candidates per search: median 3 (2 to 10), 95th percentile 9 (5 to 26)"

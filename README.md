@@ -15,8 +15,8 @@ The goal is an engine-agnostic benchmark: open models (ArcFace, FaceNet) and ven
 behind one interface, evaluated on public datasets so that every published number can be reproduced.
 
 > **Status:** active development. Metrics, plots, the ArcFace engine, the LFW protocol,
-> the gallery-size and robustness experiments, and a second engine compared on all of them,
-> are done and fully tested; more engines, datasets and experiments follow (see the [roadmap](#roadmap)).
+> the gallery-size and robustness experiments, a second engine compared on all of them,
+> and a threshold-choice report for three deployments are done and fully tested; more engines, datasets and experiments follow (see the [roadmap](#roadmap)).
 
 **First result:** ArcFace (`buffalo_l`) reaches **99.82 % ± 0.19** 10-fold accuracy on LFW
 (5983 of 6000 pairs; 17 excluded because no face was detected), consistent with the
@@ -369,6 +369,98 @@ python experiments/compare_engines.py
 python experiments/sface_rotation_diagnostic.py
 ```
 
+## Results: choosing a threshold for the deployment
+
+The experiments above report error rates; a deployment needs one number, the threshold.
+The right one depends on which error the deployment cannot afford, so this report
+fixes that error and reads off what the other one costs, for three typical uses:
+
+| Deployment | Search | Error that is fixed | Cost that follows |
+|---|---|---|---|
+| **Access control**: a turnstile checks a pass against its owner's photo | 1:1 | strangers let in: FMR at most 0.01 % (1 in 10 000) | owners rejected (FNMR) |
+| **Watchlist screening**: every passer-by is searched against 1000 wanted people | 1:N | false alarms a guard must check: FPIR 1 % or 0.1 % | wanted people missed (FNIR) |
+| **Targeted search**: an investigator searches one photo against everyone and reviews a candidate list | 1:N | suspect not on the list: at most 1 % of searches | length of the list to review |
+
+It uses every LFW photo (cached by Experiment 2) and both engines. Each person gets one
+random enrolment photo and, if they have two or more photos, one random probe photo.
+The 80 people in Experiment 2's 40 suspicious pairs of names (19 confirmed as one person
+under two names, 21 not reviewed; twins and siblings are kept) are left out, and the
+watchlist is also run with the labels as published, on the same photos, to show why.
+For ArcFace that leaves 5667 people and 1651 probes (SFace, which finds a face for two
+more people: 5669 and 1655), which gives 16 million impostor comparisons for access
+control, 20 random watchlists of 1000 people searched by the other 4667 people each
+(93 340 searches by passers-by), and a search of every probe against everyone. Every
+interval resamples people and re-derives the threshold in each resample, so it includes
+the uncertainty of the threshold itself. To turn FPIR into a workload, a station with
+50 000 passers-by a day is assumed.
+
+Which photo of a person is enrolled also matters, so the whole analysis was repeated for
+five random choices of photos. The table shows the first choice with its 95 % interval
+over people, and then the range over all five.
+
+![Threshold choice: access control, watchlist screening and targeted search for both engines](docs/img/threshold_scenarios.png)
+
+| Deployment and rule | ArcFace threshold | ArcFace cost (95 % CI) | over 5 photo choices | SFace threshold | SFace cost (95 % CI) | over 5 photo choices |
+|---|---|---|---|---|---|---|
+| Access control, FMR 0.01 % | 0.253 | FNMR **0.18 %** (0.00 to 0.43) | 0.18 to 0.36 % | 0.413 | FNMR **1.81 %** (1.20 to 2.51) | 1.81 to 2.24 % |
+| Watchlist of 1000, FPIR 1 % (500 alarms a day) | 0.305 | FNIR **0.31 %** (0.09 to 0.58) | 0.31 to 0.52 % | 0.458 | FNIR **3.68 %** (2.68 to 4.74) | 3.68 to 4.86 % |
+| Watchlist of 1000, FPIR 0.1 % (50 alarms a day) | 0.358 | FNIR **0.31 %** (0.09 to 0.60) | 0.31 to 0.77 % | 0.507 | FNIR **7.58 %** (5.82 to 9.61) | 7.58 to 9.18 % |
+| same, labels as published | 0.693 | FNIR 53 % (25 to 67) | 52 to 59 % | 0.705 | FNIR 63 % (31 to 85) | 54 to 70 % |
+| Targeted search, miss at most 1 %: candidates per search, median | 0.409 | **1** (1 to 1) | 1 | 0.370 | **4** (2 to 13) | 3 to 7 |
+| same, 95th percentile of the list | | 1 (1 to 1) | 1 | | 11 (5 to 32) | 9 to 18 |
+
+The search also gives the classic rank statistics: the true identity is first in
+99.5 to 99.8 % of ArcFace searches and 97.6 to 97.9 % of SFace searches, and within the
+top ten in 99.7 to 99.9 % and 99.1 to 99.3 % (ranges over the five photo choices). The
+first choice is in [`table.csv`](results/threshold_scenarios/table.csv) and
+[`summary.json`](results/threshold_scenarios/summary.json), all five in
+[`photo_choices.csv`](results/threshold_scenarios/photo_choices.csv).
+
+What the numbers say:
+
+- **A threshold belongs to a deployment and an engine, not to a model card.** For ArcFace
+  the three rules give thresholds from 0.25 to 0.41. The same rule gives very different
+  thresholds for the two engines: FMR 0.01 % needs 0.253 for ArcFace and 0.413 for SFace,
+  because SFace gives pairs of different people higher cosine scores. Copying a threshold
+  from one engine, or from one deployment, to another silently changes both error rates.
+- **Screening is stricter than access control.** A list of only 1000 people, at a
+  modest 50 alarms a day, needs a higher ArcFace threshold (0.36 to 0.38 over the photo
+  choices) than a turnstile that accepts one stranger in 10 000 (0.25), because every
+  passer-by is compared with all 1000 wanted people at once. ArcFace still misses under
+  1 % of wanted people there; SFace misses 8 to 9 %.
+- **At low alarm rates the reference data, not the model, sets the threshold.** With
+  LFW's labels as published, about 40 pairs of names that are, or are suspected to be,
+  one person raise an alarm whenever one name is on the list and the other passes by.
+  Below about 0.3 % FPIR they use up the whole alarm budget, the threshold jumps to
+  about 0.7, and both engines miss more than half of the wanted people. In a real system
+  this is the cost of duplicates in the watchlist or the enrolment database:
+  deduplication is part of choosing the threshold.
+- **In a search, a weaker engine costs reviewer time rather than misses.** Both engines
+  can keep misses at 1 %, but an investigator using SFace reviews a median of 3 to 7
+  candidates per search instead of 1, and up to 9 to 18 in the worst 5 % of searches.
+- **For ArcFace, a 1 % miss rate in search is lenient.** Only 1 % of its genuine scores
+  fall below about 0.41, so that rule allows a threshold stricter than the access-control
+  one and lists of a single candidate. A real investigation would set a stricter miss
+  target, which this data (1651 searches) cannot measure well below about 0.5 %.
+
+Limits: LFW is a public dataset of celebrities photographed by the press, not passers-by
+under a station camera, so the absolute rates are optimistic and the relative ones are
+the lesson; one enrolment photo per person and no repeated attempts at the turnstile;
+the choice of photos moves several results by about as much as their intervals, so the
+ranges over five choices are the safer reading; the 50 000 passers-by a day are an
+illustration, and the rate per search is the result; the 21 unreviewed pairs left out
+may include genuine look-alikes, which would make the cleaned rates slightly
+optimistic; the watchlist numbers with labels as published agree with Experiment 2
+(FNIR at FPIR 1 %, N = 1000: 0.42 to 0.82 % here and 0.78 % there for ArcFace, 4.80 to
+5.83 % and 5.11 % for SFace).
+
+Reproduce (after Experiment 2 for both engines; a few minutes per photo choice):
+
+```bash
+python experiments/threshold_scenarios.py
+python experiments/threshold_scenarios.py --seed 1 --out-dir results/threshold_scenarios/seed1  # other photo choices
+```
+
 ## Installation
 
 ```bash
@@ -460,7 +552,7 @@ fig.savefig("evaluation.png", dpi=150)
 | `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
 | `paired_bootstrap_difference` | Interval for the change in any metric between two conditions on the same pairs |
 | `cluster_bootstrap_proportion` | Interval for a rate such as FPIR when the same people are searched many times |
-| `identification` | Open-set 1:N search: FPIR, FNIR, best score for every gallery size, threshold for a target rate |
+| `identification` | Open-set 1:N search: FPIR, FNIR, best score for every gallery size, mate rank and CMC, thresholds for a target false-alarm or miss rate (optionally weighted, for bootstrap resamples) |
 
 ## Roadmap
 
@@ -478,7 +570,7 @@ fig.savefig("evaluation.png", dpi=150)
 - [x] Experiment 3: robustness to 16 image defects with paired confidence intervals
 - [x] Head pose via Cross-Pose LFW, both engines
 - [ ] Command-line interface and YAML experiment configs
-- [ ] Results report: threshold choice for access control, watchlist screening and targeted search
+- [x] Results report: threshold choice for access control, watchlist screening and targeted search
 - [ ] Docker image for one-command reproduction
 
 ## Data and privacy
