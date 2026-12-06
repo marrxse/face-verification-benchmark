@@ -473,6 +473,39 @@ pip install -e ".[dev,insightface]"    # plus the ArcFace and SFace engines for 
 
 ## Quick start
 
+### Evaluate any system from the command line
+
+Run any system, open or commercial, on pairs of photos and save one row per
+comparison: `genuine` (1 for the same person, 0 for different people) and `score`
+(higher means more similar; leave it empty when the system found no face). Here it runs on
+the published ArcFace scores from Experiment 1:
+
+```bash
+fvbench evaluate results/lfw_insightface-buffalo_l/scores.csv --far 0.001 --out report
+```
+
+```text
+scores
+  comparisons: 2989 genuine, 2994 impostor (not scored: 11 genuine, 6 impostor)
+  EER  0.301%  95 % CI 0.134% to 0.468%  threshold 0.1822
+  AUC  0.99939  95 % CI 0.99875 to 0.99985
+  FRR at FAR 0.100%: 0.301%  95 % CI 0.134% to 0.502%  threshold 0.2286  (unreliable: the FAR budget allows only about 3 impostor scores)
+results written to report
+```
+
+Several files are compared side by side on one DET plot; `--out` also writes a
+`summary.json` per file, including FRR with the unscored genuine pairs counted as
+rejections. The warning appears when the FAR target leaves fewer than ten impostor
+scores beyond the threshold, as here: 3000 impostor pairs cannot measure FAR 0.1 %
+reliably. The same works without installing Python, in Docker:
+
+```bash
+docker build -t fvbench .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" fvbench evaluate scores.csv --out report
+```
+
+### From Python
+
 ![Standard plots on synthetic scores](docs/img/synthetic_demo.png)
 
 *The four standard plots on synthetic scores (not a real model), drawn by
@@ -552,6 +585,7 @@ fig.savefig("evaluation.png", dpi=150)
 | `degradations` | Rotation, resolution, overexposure, noise, JPEG and motion blur at set strengths |
 | `paired_bootstrap_difference` | Interval for the change in any metric between two conditions on the same pairs |
 | `cluster_bootstrap_proportion` | Interval for a rate such as FPIR when the same people are searched many times |
+| `cli` (`fvbench evaluate`) | EER, AUC and FRR at FAR with intervals for CSV score files of any system, a DET plot, warnings for unreliable FAR targets |
 | `identification` | Open-set 1:N search: FPIR, FNIR, best score for every gallery size, mate rank and CMC, thresholds for a target false-alarm or miss rate (optionally weighted, for bootstrap resamples) |
 
 ## Roadmap
@@ -569,9 +603,10 @@ fig.savefig("evaluation.png", dpi=150)
 - [x] Experiment 2: false alarms vs gallery size, empirical vs theoretical
 - [x] Experiment 3: robustness to 16 image defects with paired confidence intervals
 - [x] Head pose via Cross-Pose LFW, both engines
-- [ ] Command-line interface and YAML experiment configs
+- [x] Command-line interface: evaluate any system's scores from a CSV file
+- [ ] YAML experiment configs
 - [x] Results report: threshold choice for access control, watchlist screening and targeted search
-- [ ] Docker image for one-command reproduction
+- [x] Docker image for the command line, built and run in CI
 
 ## Data and privacy
 

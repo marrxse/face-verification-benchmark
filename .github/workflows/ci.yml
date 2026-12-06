@@ -52,3 +52,17 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: pytest
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --tag fvbench .
+      - name: Evaluate the published scores inside the container
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/work" fvbench evaluate \
+            results/lfw_insightface-buffalo_l/scores.csv results/lfw_opencv-sface/scores.csv \
+            --bootstrap 200 --out report
+          test -s report/det.png
+          python3 -c "import json; r = json.load(open('report/lfw_insightface-buffalo_l.summary.json')); assert abs(r['eer']['estimate'] - 0.003011) < 1e-5, r['eer']"

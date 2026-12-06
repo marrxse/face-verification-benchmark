@@ -43,6 +43,9 @@ dev = [
     "pre-commit>=3.7",
 ]
 
+[project.scripts]
+fvbench = "fvbench.cli:main"
+
 [project.urls]
 Repository = "https://github.com/marrxse/face-verification-benchmark"
 
